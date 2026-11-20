@@ -14,16 +14,14 @@ function propertyEquals(pRule, pDependency, pProperty) {
 function propertyMatches(pRule, pDependency, pRuleProperty, pProperty) {
   return Boolean(
     !pRule.to[pRuleProperty] ||
-      (pDependency[pProperty] &&
-        pDependency[pProperty].match(pRule.to[pRuleProperty]))
+    (pDependency[pProperty] && pDependency[pProperty].match(pRule.to[pRuleProperty])),
   );
 }
 
 function propertyMatchesNot(pRule, pDependency, pRuleProperty, pProperty) {
   return Boolean(
     !pRule.to[pRuleProperty] ||
-      (pDependency[pProperty] &&
-        !pDependency[pProperty].match(pRule.to[pRuleProperty]))
+    (pDependency[pProperty] && !pDependency[pProperty].match(pRule.to[pRuleProperty])),
   );
 }
 
@@ -32,9 +30,7 @@ function fromPath(pRule, pModule) {
 }
 
 function fromPathNot(pRule, pModule) {
-  return Boolean(
-    !pRule.from.pathNot || !pModule.source.match(pRule.from.pathNot)
-  );
+  return Boolean(!pRule.from.pathNot || !pModule.source.match(pRule.from.pathNot));
 }
 
 function modulePath(pRule, pModule) {
@@ -42,16 +38,11 @@ function modulePath(pRule, pModule) {
 }
 
 function modulePathNot(pRule, pModule) {
-  return Boolean(
-    !pRule.module.pathNot || !pModule.source.match(pRule.module.pathNot)
-  );
+  return Boolean(!pRule.module.pathNot || !pModule.source.match(pRule.module.pathNot));
 }
 
 function _toPath(pRule, pString, pGroups = []) {
-  return Boolean(
-    !pRule.to.path ||
-      pString.match(replaceGroupPlaceholders(pRule.to.path, pGroups))
-  );
+  return Boolean(!pRule.to.path || pString.match(replaceGroupPlaceholders(pRule.to.path, pGroups)));
 }
 
 function toPath(pRule, pDependency, pGroups) {
@@ -63,10 +54,7 @@ function toModulePath(pRule, pModule, pGroups) {
 }
 
 function _toPathNot(pRule, pString, pGroups = []) {
-  return (
-    !pRule.to.pathNot ||
-    !pString.match(replaceGroupPlaceholders(pRule.to.pathNot, pGroups))
-  );
+  return !pRule.to.pathNot || !pString.match(replaceGroupPlaceholders(pRule.to.pathNot, pGroups));
 }
 
 function toPathNot(pRule, pDependency, pGroups) {
@@ -79,63 +67,61 @@ function toModulePathNot(pRule, pModule, pGroups) {
 
 function toDependencyTypes(pRule, pDependency) {
   return Boolean(
-    !pRule.to.dependencyTypes ||
-      intersects(pDependency.dependencyTypes, pRule.to.dependencyTypes)
+    !pRule.to.dependencyTypes || intersects(pDependency.dependencyTypes, pRule.to.dependencyTypes),
   );
 }
 
 function toDependencyTypesNot(pRule, pDependency) {
   return Boolean(
     !pRule.to.dependencyTypesNot ||
-      !intersects(pDependency.dependencyTypes, pRule.to.dependencyTypesNot)
+    !intersects(pDependency.dependencyTypes, pRule.to.dependencyTypesNot),
   );
 }
 
 function toVia(pRule, pDependency, pGroups) {
   return Boolean(
     !pRule.to.via ||
-      (pDependency.cycle &&
-        pDependency.cycle.some((pVia) =>
-          pVia.match(replaceGroupPlaceholders(pRule.to.via, pGroups))
-        ))
+    (pDependency.cycle &&
+      pDependency.cycle.some((pVia) =>
+        pVia.match(replaceGroupPlaceholders(pRule.to.via, pGroups)),
+      )),
   );
 }
 
 function toViaOnly(pRule, pDependency, pGroups) {
   return Boolean(
     !pRule.to.viaOnly ||
-      (pDependency.cycle &&
-        pDependency.cycle.every((pVia) =>
-          pVia.match(replaceGroupPlaceholders(pRule.to.viaOnly, pGroups))
-        ))
+    (pDependency.cycle &&
+      pDependency.cycle.every((pVia) =>
+        pVia.match(replaceGroupPlaceholders(pRule.to.viaOnly, pGroups)),
+      )),
   );
 }
 
 function toViaNot(pRule, pDependency, pGroups) {
   return Boolean(
     !pRule.to.viaNot ||
-      (pDependency.cycle &&
-        !pDependency.cycle.some((pVia) =>
-          pVia.match(replaceGroupPlaceholders(pRule.to.viaNot, pGroups))
-        ))
+    (pDependency.cycle &&
+      !pDependency.cycle.some((pVia) =>
+        pVia.match(replaceGroupPlaceholders(pRule.to.viaNot, pGroups)),
+      )),
   );
 }
 
 function toviaSomeNot(pRule, pDependency, pGroups) {
   return Boolean(
     !pRule.to.viaSomeNot ||
-      (pDependency.cycle &&
-        !pDependency.cycle.every((pVia) =>
-          pVia.match(replaceGroupPlaceholders(pRule.to.viaSomeNot, pGroups))
-        ))
+    (pDependency.cycle &&
+      !pDependency.cycle.every((pVia) =>
+        pVia.match(replaceGroupPlaceholders(pRule.to.viaSomeNot, pGroups)),
+      )),
   );
 }
 
 function toIsMoreUnstable(pRule, pModule, pDependency) {
   if (has(pRule, "to.moreUnstable")) {
     return (
-      (pRule.to.moreUnstable &&
-        pModule.instability < pDependency.instability) ||
+      (pRule.to.moreUnstable && pModule.instability < pDependency.instability) ||
       (!pRule.to.moreUnstable && pModule.instability >= pDependency.instability)
     );
   }
@@ -144,10 +130,7 @@ function toIsMoreUnstable(pRule, pModule, pDependency) {
 
 function matchesMoreThanOneDependencyType(pRule, pDependency) {
   if (has(pRule.to, "moreThanOneDependencyType")) {
-    return (
-      pRule.to.moreThanOneDependencyType ===
-      pDependency.dependencyTypes.length > 1
-    );
+    return pRule.to.moreThanOneDependencyType === pDependency.dependencyTypes.length > 1;
   }
   return true;
 }

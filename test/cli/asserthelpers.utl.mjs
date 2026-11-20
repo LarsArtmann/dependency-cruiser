@@ -12,8 +12,6 @@ export function assertFileEqual(pActualFileName, pExpectedFileName) {
 export function assertJSONFileEqual(pActualFileName, pExpectedFileName) {
   deepEqual(
     JSON.parse(readFileSync(pActualFileName, { encoding: "utf8" })),
-    normBaseDirectory(
-      JSON.parse(readFileSync(pExpectedFileName, { encoding: "utf8" })),
-    ),
+    normBaseDirectory(JSON.parse(readFileSync(pExpectedFileName, { encoding: "utf8" }))),
   );
 }

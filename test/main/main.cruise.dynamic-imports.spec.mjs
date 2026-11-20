@@ -7,16 +7,10 @@ import normBaseDirectory from "./norm-base-directory.utl.mjs";
 
 const requireJSON = createRequireJSON(import.meta.url);
 
-const esOut = normBaseDirectory(
-  requireJSON("./__mocks__/dynamic-imports/es/output.json"),
-);
-const tsOut = normBaseDirectory(
-  requireJSON("./__mocks__/dynamic-imports/typescript/output.json"),
-);
+const esOut = normBaseDirectory(requireJSON("./__mocks__/dynamic-imports/es/output.json"));
+const tsOut = normBaseDirectory(requireJSON("./__mocks__/dynamic-imports/typescript/output.json"));
 const tsOutpre = normBaseDirectory(
-  requireJSON(
-    "./__mocks__/dynamic-imports/typescript/output-pre-compilation-deps.json",
-  ),
+  requireJSON("./__mocks__/dynamic-imports/typescript/output-pre-compilation-deps.json"),
 );
 
 const ajv = new Ajv();

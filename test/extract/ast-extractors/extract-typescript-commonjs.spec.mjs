@@ -3,19 +3,14 @@ import extractTypescript from "./extract-typescript.utl.mjs";
 
 describe("[U] ast-extractors/extract-typescript - regular commonjs require", () => {
   it("extracts require of a module that uses an export-equals'", () => {
-    deepEqual(
-      extractTypescript(
-        "import thing = require('./thing-that-uses-export-equals');",
-      ),
-      [
-        {
-          module: "./thing-that-uses-export-equals",
-          moduleSystem: "cjs",
-          dynamic: false,
-          exoticallyRequired: false,
-        },
-      ],
-    );
+    deepEqual(extractTypescript("import thing = require('./thing-that-uses-export-equals');"), [
+      {
+        module: "./thing-that-uses-export-equals",
+        moduleSystem: "cjs",
+        dynamic: false,
+        exoticallyRequired: false,
+      },
+    ]);
   });
 
   it("extracts regular require as a const, let or var", () => {

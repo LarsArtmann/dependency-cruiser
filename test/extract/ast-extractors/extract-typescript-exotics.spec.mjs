@@ -4,10 +4,7 @@ import extractTypescript from "./extract-typescript.utl.mjs";
 describe("[U] ast-extractors/extract-typescript - exotics", () => {
   it("doesn't detects 'exotic' dependencies when no exoticRequireStrings were passed", () => {
     deepEqual(
-      extractTypescript(
-        "const want = require; const yo = want('./required-with-want');",
-        [],
-      ),
+      extractTypescript("const want = require; const yo = want('./required-with-want');", []),
       [],
     );
   });
@@ -32,10 +29,9 @@ describe("[U] ast-extractors/extract-typescript - exotics", () => {
 
   it("detects dependencies declared with member expression passed as exoticRequireStrings", () => {
     deepEqual(
-      extractTypescript(
-        "const yo = window.require('./required-with-window-require')",
-        ["window.require"],
-      ),
+      extractTypescript("const yo = window.require('./required-with-window-require')", [
+        "window.require",
+      ]),
       [
         {
           module: "./required-with-window-require",

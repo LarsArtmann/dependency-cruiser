@@ -1,8 +1,4 @@
-import {
-  formatPerfLine,
-  formatHeader,
-  formatDividerLine,
-} from "./format-helpers.mjs";
+import { formatPerfLine, formatHeader, formatDividerLine } from "./format-helpers.mjs";
 
 export function getHeader(pLevel, pMaxLevel) {
   if (pLevel <= pMaxLevel) {

@@ -3,11 +3,7 @@ function isStringLiteral(pArgument) {
 }
 
 function firstArgumentIsAString(pArgumentsNode) {
-  return (
-    Boolean(pArgumentsNode) &&
-    pArgumentsNode[0] &&
-    isStringLiteral(pArgumentsNode[0])
-  );
+  return Boolean(pArgumentsNode) && pArgumentsNode[0] && isStringLiteral(pArgumentsNode[0]);
 }
 
 function isPlaceholderlessTemplateLiteral(pArgument) {
@@ -53,8 +49,7 @@ function isLikelyAMDDefineOrRequire(pNode) {
   return (
     pNode.expression.type === "CallExpression" &&
     pNode.expression.callee.type === "Identifier" &&
-    (pNode.expression.callee.name === "define" ||
-      pNode.expression.callee.name === "require")
+    (pNode.expression.callee.name === "define" || pNode.expression.callee.name === "require")
   );
 }
 

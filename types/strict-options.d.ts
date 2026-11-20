@@ -1,8 +1,4 @@
-import {
-  ICruiseOptions,
-  IFormatOptions,
-  ExternalModuleResolutionStrategyType,
-} from "./options";
+import { ICruiseOptions, IFormatOptions, ExternalModuleResolutionStrategyType } from "./options";
 import { ModuleSystemType, OutputType } from "./shared-types";
 import { IStrictRuleSet } from "./strict-rule-set";
 import {

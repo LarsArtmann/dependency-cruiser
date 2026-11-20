@@ -12,10 +12,7 @@ describe("[U] utl/pathToPosix on win32", () => {
   });
 
   it("leaves win32 style paths alone: C:\\root\\sub\\file.txt", () => {
-    equal(
-      pathToPosix("C:\\root\\sub\\file.txt", win32),
-      "C:/root/sub/file.txt",
-    );
+    equal(pathToPosix("C:\\root\\sub\\file.txt", win32), "C:/root/sub/file.txt");
   });
 
   it("keep posix style paths alone: /root/sub/file.txt", () => {
@@ -33,10 +30,7 @@ describe("[U] utl/pathToPosix  on posix", () => {
   });
 
   it("leaves win32 style paths alone: C:\\root\\sub\\file.txt", () => {
-    equal(
-      pathToPosix("C:\\root\\sub\\file.txt", posix),
-      "C:\\root\\sub\\file.txt",
-    );
+    equal(pathToPosix("C:\\root\\sub\\file.txt", posix), "C:\\root\\sub\\file.txt");
   });
 
   it("keeps posix style paths as-is: /root/sub/file.txt", () => {

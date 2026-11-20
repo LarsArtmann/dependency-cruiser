@@ -9,29 +9,22 @@ function mergeModule(pLeftModule, pRightModule) {
     ...pRightModule,
     dependencies: uniqBy(
       pLeftModule.dependencies.concat(pRightModule.dependencies),
-      (pDependency) => pDependency.resolved
+      (pDependency) => pDependency.resolved,
     ),
-    rules: pLeftModule.rules
-      .concat(pRightModule?.rules ?? [])
-      .sort(compare.rules),
+    rules: pLeftModule.rules.concat(pRightModule?.rules ?? []).sort(compare.rules),
     valid: pLeftModule.valid && pRightModule.valid,
-    consolidated:
-      Boolean(pLeftModule.consolidated) || Boolean(pRightModule.consolidated),
+    consolidated: Boolean(pLeftModule.consolidated) || Boolean(pRightModule.consolidated),
   };
 }
 
 function mergeModules(pSourceString, pModules) {
   return pModules
     .filter((pModule) => pModule.source === pSourceString)
-    .reduce(
-      (pMergedModule, pCurrentModule) =>
-        mergeModule(pMergedModule, pCurrentModule),
-      {
-        dependencies: [],
-        rules: [],
-        valid: true,
-      }
-    );
+    .reduce((pMergedModule, pCurrentModule) => mergeModule(pMergedModule, pCurrentModule), {
+      dependencies: [],
+      rules: [],
+      valid: true,
+    });
 }
 
 export default function consolidateModules(pModules) {

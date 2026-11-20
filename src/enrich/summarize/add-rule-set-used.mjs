@@ -19,6 +19,6 @@ export default function addRuleSetUsed(pOptions) {
     lForbidden ? { forbidden: lForbidden } : {},
     lAllowed ? { allowed: lAllowed.map(removeNames) } : {},
     lAllowedSeverity ? { allowedSeverity: lAllowedSeverity } : {},
-    lRequired ? { required: lRequired } : {}
+    lRequired ? { required: lRequired } : {},
   );
 }

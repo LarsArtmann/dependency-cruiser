@@ -4,9 +4,7 @@ import format from "../../src/main/format.mjs";
 import { createRequireJSON } from "../backwards.utl.mjs";
 
 const requireJSON = createRequireJSON(import.meta.url);
-const cruiseResult = requireJSON(
-  "./__mocks__/cruise-results-dc-2020-08-30-src-cli.json",
-);
+const cruiseResult = requireJSON("./__mocks__/cruise-results-dc-2020-08-30-src-cli.json");
 
 const MINIMAL_RESULT = {
   modules: [],
@@ -33,11 +31,7 @@ describe("[E] main.format - format", () => {
     } catch (pError) {
       lErrorMessage = pError.message;
     }
-    ok(
-      lErrorMessage.includes(
-        "'not-a-valid-reporter' is not a valid output type.",
-      ),
-    );
+    ok(lErrorMessage.includes("'not-a-valid-reporter' is not a valid output type."));
   });
 
   it("barfs when it gets a result passed that is invalid json", async () => {
@@ -47,11 +41,7 @@ describe("[E] main.format - format", () => {
     } catch (pError) {
       lErrorMessage = pError.message;
     }
-    ok(
-      lErrorMessage.includes(
-        "The supplied dependency-cruiser result is not valid:",
-      ),
-    );
+    ok(lErrorMessage.includes("The supplied dependency-cruiser result is not valid:"));
   });
 
   it("barfs when it gets a result passed that doesn't comply to the result schema", async () => {
@@ -71,9 +61,7 @@ describe("[E] main.format - format", () => {
   it("returns an error reporter formatted report when presented with a legal result", async () => {
     const lResult = await format(MINIMAL_RESULT, { outputType: "err" });
     ok(
-      lResult.output.includes(
-        "no dependency violations found (0 modules, 0 dependencies cruised)",
-      ),
+      lResult.output.includes("no dependency violations found (0 modules, 0 dependencies cruised)"),
     );
   });
 

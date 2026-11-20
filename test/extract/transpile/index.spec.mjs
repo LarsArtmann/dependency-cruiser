@@ -2,9 +2,7 @@ import { deepEqual, ok, equal } from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import transpile, {
-  getWrapper,
-} from "../../../src/extract/transpile/index.mjs";
+import transpile, { getWrapper } from "../../../src/extract/transpile/index.mjs";
 import normalizeSource from "../normalize-source.utl.mjs";
 
 import jsWrap from "../../../src/extract/transpile/javascript-wrap.mjs";
@@ -16,10 +14,7 @@ const __dirname = fileURLToPath(new URL(".", import.meta.url));
 
 describe("[I] transpile", () => {
   it("As the 'livescript' transpiler is not available, returns the original source", () => {
-    equal(
-      transpile({ extension: ".ls", source: "whatever the bever" }),
-      "whatever the bever",
-    );
+    equal(transpile({ extension: ".ls", source: "whatever the bever" }), "whatever the bever");
   });
 
   it("As the 'bf-script' transpiler is not supported at all, returns the original source", () => {
@@ -33,10 +28,7 @@ describe("[I] transpile", () => {
   });
 
   it("Returns svelte compiled down to js", async () => {
-    const lInput = readFileSync(
-      join(__dirname, "__mocks__", "svelte-ts.svelte"),
-      "utf8",
-    );
+    const lInput = readFileSync(join(__dirname, "__mocks__", "svelte-ts.svelte"), "utf8");
     const lObservedOutput = await normalizeSource(
       transpile({ extension: ".svelte", source: lInput }),
     );
@@ -53,16 +45,11 @@ describe("[I] transpile", () => {
       "utf8",
     );
     const lTranspiledFixture = readFileSync(
-      join(
-        __dirname,
-        "__mocks__/dontconfuse_ts_for_tsx/transpiled/Observable.js",
-      ),
+      join(__dirname, "__mocks__/dontconfuse_ts_for_tsx/transpiled/Observable.js"),
       "utf8",
     );
     const lExpected = await normalizeSource(lTranspiledFixture);
-    const lFound = await normalizeSource(
-      transpile({ extension: ".ts", source: lInputFixture }),
-    );
+    const lFound = await normalizeSource(transpile({ extension: ".ts", source: lInputFixture }));
     equal(lExpected, lFound);
   });
 
@@ -72,10 +59,7 @@ describe("[I] transpile", () => {
       "utf8",
     );
     const lTranspiledFixture = readFileSync(
-      join(
-        __dirname,
-        "__mocks__/dontconfuse_ts_for_tsx/transpiled/Observable.js",
-      ),
+      join(__dirname, "__mocks__/dontconfuse_ts_for_tsx/transpiled/Observable.js"),
       "utf8",
     );
 
@@ -89,10 +73,7 @@ describe("[I] transpile", () => {
       types: ["foo", "bar", "baz"],
     };
     const lExpected = await normalizeSource(
-      transpile(
-        { extension: ".ts", source: lInputFixture },
-        lTranspilerOptions,
-      ),
+      transpile({ extension: ".ts", source: lInputFixture }, lTranspilerOptions),
     );
     equal(lExpected, lTranspiledFixture);
   });
@@ -120,24 +101,15 @@ describe("[I] transpile/wrapper", () => {
   });
 
   it("returns the 'babel' wrapper for javascript when the babel config is not empty", () => {
-    deepEqual(
-      getWrapper(".js", { babelConfig: { babelrc: false } }),
-      babelWrap,
-    );
+    deepEqual(getWrapper(".js", { babelConfig: { babelrc: false } }), babelWrap);
   });
 
   it("returns the 'babel' wrapper for typescript when the babel config is not empty", () => {
-    deepEqual(
-      getWrapper(".ts", { babelConfig: { babelrc: false } }),
-      babelWrap,
-    );
+    deepEqual(getWrapper(".ts", { babelConfig: { babelrc: false } }), babelWrap);
   });
 
   it("returns the 'vue' wrapper for vue templates even when the babel config is not empty", () => {
-    deepEqual(
-      getWrapper(".vue", { babelConfig: { babelrc: false } }),
-      vueTemplateWrap,
-    );
+    deepEqual(getWrapper(".vue", { babelConfig: { babelrc: false } }), vueTemplateWrap);
   });
 
   it("returns the 'svelte' wrapper for svelte even when the babel config is not empty", () => {

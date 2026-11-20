@@ -10,16 +10,11 @@ describe("[I] extract/transpile/babel-wrap", () => {
 
   it("transpiles with babel when no babel options are passed", async () => {
     const lOutput = await normalizeSource(
-      wrap.transpile(
-        readFileSync("./test/extract/transpile/__mocks__/babel-in.js", "utf8"),
-      ),
+      wrap.transpile(readFileSync("./test/extract/transpile/__mocks__/babel-in.js", "utf8")),
     );
     equal(
       lOutput,
-      readFileSync(
-        "./test/extract/transpile/__fixtures__/babel-out-no-options.js",
-        "utf8",
-      ),
+      readFileSync("./test/extract/transpile/__fixtures__/babel-out-no-options.js", "utf8"),
     );
   });
 

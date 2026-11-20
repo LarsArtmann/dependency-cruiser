@@ -33,12 +33,7 @@ function match(pFrom, pTo) {
       matchers.propertyMatches(pRule, pTo, "license", "license") &&
       matchers.propertyMatchesNot(pRule, pTo, "licenseNot", "license") &&
       matchers.propertyMatches(pRule, pTo, "exoticRequire", "exoticRequire") &&
-      matchers.propertyMatchesNot(
-        pRule,
-        pTo,
-        "exoticRequireNot",
-        "exoticRequire"
-      ) &&
+      matchers.propertyMatchesNot(pRule, pTo, "exoticRequireNot", "exoticRequire") &&
       matchers.toVia(pRule, pTo, lGroups) &&
       matchers.toViaOnly(pRule, pTo, lGroups) &&
       matchers.toViaNot(pRule, pTo, lGroups) &&
@@ -52,8 +47,7 @@ function match(pFrom, pTo) {
  * @param {any} pRule
  * @returns boolean
  */
-const isInteresting = (pRule) =>
-  !isModuleOnlyRule(pRule) && !isFolderScope(pRule);
+const isInteresting = (pRule) => !isModuleOnlyRule(pRule) && !isFolderScope(pRule);
 
 export default {
   match,

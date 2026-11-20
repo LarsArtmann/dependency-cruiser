@@ -15,10 +15,7 @@ describe("[I] svelte transpiler", () => {
     [
       "js",
       (pSource) =>
-        pSource.replace(
-          'import "./Header.svelte";',
-          'import Header from "./Header.svelte";',
-        ),
+        pSource.replace('import "./Header.svelte";', 'import Header from "./Header.svelte";'),
     ],
   ].forEach(([variant, transformExpected]) => {
     it(`'transpiles' svelte with "<script lang='${variant}'>"'`, async () => {
@@ -28,12 +25,7 @@ describe("[I] svelte transpiler", () => {
       );
       const lObserved = await normalizeSource(wrap.transpile(lSource));
       const lExpected = await normalizeSource(
-        transformExpected(
-          readFileSync(
-            "./test/extract/transpile/__fixtures__/svelte.js",
-            "utf8",
-          ),
-        ),
+        transformExpected(readFileSync("./test/extract/transpile/__fixtures__/svelte.js", "utf8")),
       );
 
       equal(lObserved, lExpected);

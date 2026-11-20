@@ -22,9 +22,7 @@ describe("[I] report/text", () => {
     const lResult = renderText(dependencies);
     const lExpectedOutput = normalizeNewline(
       readFileSync(
-        fileURLToPath(
-          new URL("__fixtures__/dependencies.txt", import.meta.url),
-        ),
+        fileURLToPath(new URL("__fixtures__/dependencies.txt", import.meta.url)),
         "utf8",
       ),
     );

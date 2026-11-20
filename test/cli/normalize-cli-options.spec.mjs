@@ -50,17 +50,14 @@ describe("[I] cli/normalizeCliOptions - regular normalizations", () => {
 
   it("-c / --config with something gets translated to -v/ --validate.", async () => {
     process.chdir("test/cli/__fixtures__/normalize-config/json-only");
-    deepEqual(
-      await normalizeCliOptions({ config: ".dependency-cruiser.json" }),
-      {
-        outputTo: "-",
-        outputType: "err",
-        rulesFile: ".dependency-cruiser.json",
-        ruleSet: {},
-        config: ".dependency-cruiser.json",
-        validate: true,
-      },
-    );
+    deepEqual(await normalizeCliOptions({ config: ".dependency-cruiser.json" }), {
+      outputTo: "-",
+      outputType: "err",
+      rulesFile: ".dependency-cruiser.json",
+      ruleSet: {},
+      config: ".dependency-cruiser.json",
+      validate: true,
+    });
   });
 
   it("-v argument assumes .dependency-cruiser.json for rules (and borks if it doesn't exist)", async () => {
@@ -376,9 +373,7 @@ describe("[I] cli/normalizeCliOptions - known violations", () => {
       lError = pError.toString();
     }
     equal(
-      lError.includes(
-        `Can't open 'this-file-does-not-exist' for reading. Does it exist?`,
-      ),
+      lError.includes(`Can't open 'this-file-does-not-exist' for reading. Does it exist?`),
       true,
     );
   });

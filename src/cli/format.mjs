@@ -29,14 +29,11 @@ export default async function format(pResultFile, pOptions) {
         /* c8 ignore start */
         (pError) => {
           pReject(pError);
-        }
+        },
         /* c8 ignore stop */
       )
       .on("end", async () => {
-        const lReportingResult = await _format(
-          JSON.parse(lInputAsString),
-          lOptions
-        );
+        const lReportingResult = await _format(JSON.parse(lInputAsString), lOptions);
 
         write(lOptions.outputTo, lReportingResult.output);
         pResolve(lReportingResult.exitCode);

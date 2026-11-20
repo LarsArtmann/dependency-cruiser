@@ -5,16 +5,12 @@ export function addLicenseAttribute(
   pModuleName,
   pResolvedModuleName,
   { baseDirectory, fileDirectory },
-  pResolveOptions
+  pResolveOptions,
 ) {
   let lReturnValue = {};
   if (
     pResolveOptions.resolveLicenses &&
-    isExternalModule(
-      pResolvedModuleName,
-      pResolveOptions.modules,
-      baseDirectory
-    )
+    isExternalModule(pResolvedModuleName, pResolveOptions.modules, baseDirectory)
   ) {
     const lLicense = getLicense(pModuleName, fileDirectory, pResolveOptions);
 

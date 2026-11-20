@@ -7,8 +7,7 @@ the bottom of this tutorial.
 
 This tutorial takes you step by step through writing a rule for
 dependency-cruiser. If you're one of those 'quick-to-grasp' types, or you're
-just looking for a reference there's a **[rules
-reference](./rules-reference.md)** that might better suit your needs.
+just looking for a reference there's a **[rules reference](./rules-reference.md)** that might better suit your needs.
 
 ## Basics
 
@@ -34,10 +33,10 @@ with a `path` that contains the string `http`.
 You run a depcruise with these rules and lo and behold it comes up with
 something:
 
-_warn_ unnamed: **src/secure/index.ts** → **node_modules/@supsec/http/index.js**  
-_warn_ unnamed: **src/secure/knappekop.ts** → **node_modules/@supsec/http/index.js**  
-_warn_ unnamed: **node_modules/yudelyo/index.js** → **http**  
-_warn_ unnamed: **src/secure/index.ts** → **http**  
+_warn_ unnamed: **src/secure/index.ts** → **node_modules/@supsec/http/index.js**\
+_warn_ unnamed: **src/secure/knappekop.ts** → **node_modules/@supsec/http/index.js**\
+_warn_ unnamed: **node_modules/yudelyo/index.js** → **http**\
+_warn_ unnamed: **src/secure/index.ts** → **http**\
 _warn_ unnamed: **src/secure/index.ts** → **https**
 
 There's a few things you notice:
@@ -67,10 +66,10 @@ Let's see how we can fix that - name and severity first.
 }
 ```
 
-_error_ not-to-core-http: **src/secure/index.ts** → **node_modules/@supsec/http/index.js**  
-_error_ not-to-core-http: **src/secure/knappekop.ts** → **node_modules/@supsec/http/index.js**  
-_error_ not-to-core-http: **node_modules/yudelyo/index.js** → **http**  
-_error_ not-to-core-http: **src/secure/index.ts** → **http**  
+_error_ not-to-core-http: **src/secure/index.ts** → **node_modules/@supsec/http/index.js**\
+_error_ not-to-core-http: **src/secure/knappekop.ts** → **node_modules/@supsec/http/index.js**\
+_error_ not-to-core-http: **node_modules/yudelyo/index.js** → **http**\
+_error_ not-to-core-http: **src/secure/index.ts** → **http**\
 _error_ not-to-core-http: **src/secure/index.ts** → **https**
 
 That's a lot easier to understand - _and_ it will stop the build from happening.
@@ -98,7 +97,7 @@ specifying we want to also match the _dependencyType_ `core`:
 
 The result:
 
-_error_ not-to-core-http: **node_modules/yudelyo/index.js** → **http**  
+_error_ not-to-core-http: **node_modules/yudelyo/index.js** → **http**\
 _error_ not-to-core-http: **src/secure/index.ts** → **http**
 
 Now you can go about fixing so `src/secure/index.ts` relies on the internal
@@ -142,8 +141,8 @@ You realise there might be more npm packages using http too, so ...
 }
 ```
 
-_warn_ node*mods-not-to-http: **node_modules/yudelyo/index.js** → **http**  
-\_error* not-to-core-http: **src/secure/index.ts** → **http**
+_warn_ node_mods-not-to-http: **node_modules/yudelyo/index.js** → **http**\
+\_error_ not-to-core-http: **src/secure/index.ts** → **http**
 
 ## {} over { "path": ".+" }
 
@@ -349,8 +348,6 @@ const KNOWN_DEPRECATED_THINGY_DEPENDENTS = [
     }
   ]
 }
-
-
 ```
 
 #### Recipe 2: Use the numberOfDependentsMoreThan attribute

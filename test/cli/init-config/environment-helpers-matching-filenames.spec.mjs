@@ -17,27 +17,19 @@ describe("[U] cli/init-config/environment-helpers - getBabelConfigCandidates", (
     process.chdir(WORKINGDIR);
   });
   it("Returns an empty array when the folder is empty", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-empty",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-empty");
     deepEqual(getBabelConfigCandidates(), []);
   });
   it("Returns an empty array when there's only ts configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-ts",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-ts");
     deepEqual(getBabelConfigCandidates(), []);
   });
   it("Returns an empty array when there's only webpack configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-webpack",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-webpack");
     deepEqual(getBabelConfigCandidates(), []);
   });
   it("Returns all babel config variants present in a folder", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-babel",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-babel");
     deepEqual(getBabelConfigCandidates(), [
       ".babelrc",
       ".babelrc.json",
@@ -47,9 +39,7 @@ describe("[U] cli/init-config/environment-helpers - getBabelConfigCandidates", (
     ]);
   });
   it("Returns all babel config variants present in a folder (including package.json if that contains a babel key)", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-babel-manifest",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-babel-manifest");
     deepEqual(getBabelConfigCandidates(), [
       "package.json",
       ".babelrc",
@@ -67,27 +57,19 @@ describe("[U] cli/init-config/environment-helpers - hasBabelConfigCandidates", (
     process.chdir(WORKINGDIR);
   });
   it("Returns false when the folder is empty", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-empty",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-empty");
     equal(hasBabelConfigCandidates(), false);
   });
   it("Returns false when there's only ts configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-ts",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-ts");
     equal(hasBabelConfigCandidates(), false);
   });
   it("Returns false when there's only webpack configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-webpack",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-webpack");
     equal(hasBabelConfigCandidates(), false);
   });
   it("Returns true when there's only babel configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-babel",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-babel");
     equal(hasBabelConfigCandidates(), true);
   });
 });
@@ -98,27 +80,19 @@ describe("[U] cli/init-config/environment-helpers - getTSConfigCandidates", () =
     process.chdir(WORKINGDIR);
   });
   it("Returns an empty array when the folder is empty", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-empty",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-empty");
     deepEqual(getTSConfigCandidates(), []);
   });
   it("Returns an empty array when there's only ts configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-babel",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-babel");
     deepEqual(getTSConfigCandidates(), []);
   });
   it("Returns an empty array when there's only webpack configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-webpack",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-webpack");
     deepEqual(getTSConfigCandidates(), []);
   });
   it("Returns all ts config variants present in a folder", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-ts",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-ts");
     deepEqual(getTSConfigCandidates(), [
       "extended-tsconfig-from-base.json",
       "tsconfig.base.json",
@@ -133,31 +107,20 @@ describe("[U] cli/init-config/environment-helpers - getJSConfigCandidates", () =
     process.chdir(WORKINGDIR);
   });
   it("Returns an empty array when the folder is empty", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-empty",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-empty");
     deepEqual(getJSConfigCandidates(), []);
   });
   it("Returns an empty array when there's only babel configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-babel",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-babel");
     deepEqual(getJSConfigCandidates(), []);
   });
   it("Returns an empty array when there's only webpack configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-webpack",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-webpack");
     deepEqual(getJSConfigCandidates(), []);
   });
   it("Returns all js config variants present in a folder", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-ts",
-    );
-    deepEqual(getJSConfigCandidates(), [
-      "jsconfig.json",
-      "thingie-jsconfig.json",
-    ]);
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-ts");
+    deepEqual(getJSConfigCandidates(), ["jsconfig.json", "thingie-jsconfig.json"]);
   });
 });
 
@@ -167,27 +130,19 @@ describe("[U] cli/init-config/environment-helpers - hasTSConfigCandidates", () =
     process.chdir(WORKINGDIR);
   });
   it("Returns an empty array when the folder is empty", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-empty",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-empty");
     equal(hasTSConfigCandidates(), false);
   });
   it("Returns true when there's only ts configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-ts",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-ts");
     equal(hasTSConfigCandidates(), true);
   });
   it("Returns false when there's only webpack configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-webpack",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-webpack");
     equal(hasTSConfigCandidates(), false);
   });
   it("Returns false when there's only babel configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-babel",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-babel");
     equal(hasTSConfigCandidates(), false);
   });
 });
@@ -198,21 +153,15 @@ describe("[U] cli/init-config/environment-helpers - getWebpackConfigCandidates",
     process.chdir(WORKINGDIR);
   });
   it("Returns an empty array when the folder is empty", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-empty",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-empty");
     deepEqual(getWebpackConfigCandidates(), []);
   });
   it("Returns an empty array when there's only ts configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-ts",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-ts");
     deepEqual(getWebpackConfigCandidates(), []);
   });
   it("Returns an empty array when there's only webpack configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-webpack",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-webpack");
     deepEqual(getWebpackConfigCandidates(), [
       "spiderwebpackconfig.cjs",
       "webpack-base-config.js",
@@ -221,9 +170,7 @@ describe("[U] cli/init-config/environment-helpers - getWebpackConfigCandidates",
     ]);
   });
   it("Returns an empty array when there's only babel configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-babel",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-babel");
     deepEqual(getWebpackConfigCandidates(), []);
   });
 });
@@ -234,27 +181,19 @@ describe("[U] cli/init-config/environment-helpers - hasWebpackConfigCandidates",
     process.chdir(WORKINGDIR);
   });
   it("Returns false the folder is empty", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-empty",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-empty");
     equal(hasWebpackConfigCandidates(), false);
   });
   it("Returns false when there's only ts configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-ts",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-ts");
     equal(hasWebpackConfigCandidates(), false);
   });
   it("Returns true when there's only webpack configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-webpack",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-webpack");
     equal(hasWebpackConfigCandidates(), true);
   });
   it("Returns false when there's only babel configs", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/get-matching-filenames-babel",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/get-matching-filenames-babel");
     equal(hasWebpackConfigCandidates(), false);
   });
 });
@@ -269,9 +208,7 @@ describe("[U] cli/init-config/environment-helpers - isTypeModule", () => {
     equal(isTypeModule(), false);
   });
   it("Returns false when there's no type in the manifest", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/is-type-module-not-present",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/is-type-module-not-present");
     equal(isTypeModule(), false);
   });
   it("Returns false when the type in the manifest equals commonjs", () => {
@@ -294,9 +231,7 @@ describe("[U] cli/init-config/environment-helpers - getDefaultConfigFileName", (
     equal(getDefaultConfigFileName(), ".dependency-cruiser.js");
   });
   it("Returns false when there's no type in the manifest", () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/is-type-module-not-present",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/is-type-module-not-present");
     equal(getDefaultConfigFileName(), ".dependency-cruiser.js");
   });
   it("Returns false when the type in the manifest equals commonjs", () => {

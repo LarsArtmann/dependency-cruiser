@@ -17,10 +17,7 @@ function getHoverHandler(pTitle2ElementMap) {
     var closestNodeOrEdge = pMouseEvent.target.closest(".edge, .node");
     var closestTitleText = getTitleText(closestNodeOrEdge);
 
-    if (
-      !(currentHighlightedTitle === closestTitleText) &&
-      gMode.get() === gMode.HOVER
-    ) {
+    if (!(currentHighlightedTitle === closestTitleText) && gMode.get() === gMode.HOVER) {
       resetNodesAndEdges();
       addHighlight(closestNodeOrEdge);
       pTitle2ElementMap.get(closestTitleText).forEach(addHighlight);
@@ -187,9 +184,7 @@ function nodeListToArray(pNodeList) {
 }
 
 function resetNodesAndEdges() {
-  nodeListToArray(document.querySelectorAll(".current")).forEach(
-    removeHighlight,
-  );
+  nodeListToArray(document.querySelectorAll(".current")).forEach(removeHighlight);
 }
 
 /**

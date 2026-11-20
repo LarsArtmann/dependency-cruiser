@@ -12,9 +12,7 @@ import has from "lodash/has.js";
  * @return {import("../../types/rule-set").IForbiddenRuleType|undefined} - a rule (or 'undefined' if nothing found)
  */
 export function findRuleByName(pRuleSet, pName) {
-  return (pRuleSet?.forbidden ?? []).find(
-    (pForbiddenRule) => pForbiddenRule.name === pName
-  );
+  return (pRuleSet?.forbidden ?? []).find((pForbiddenRule) => pForbiddenRule.name === pName);
 }
 
 /**
@@ -29,10 +27,10 @@ export function findRuleByName(pRuleSet, pName) {
 export function ruleSetHasLicenseRule(pRuleSet) {
   return (
     (pRuleSet?.forbidden ?? []).some(
-      (pRule) => has(pRule, "to.license") || has(pRule, "to.licenseNot")
+      (pRule) => has(pRule, "to.license") || has(pRule, "to.licenseNot"),
     ) ||
     (pRuleSet?.allowed ?? []).some(
-      (pRule) => has(pRule, "to.license") || has(pRule, "to.licenseNot")
+      (pRule) => has(pRule, "to.license") || has(pRule, "to.licenseNot"),
     )
   );
 }
@@ -44,10 +42,10 @@ export function ruleSetHasLicenseRule(pRuleSet) {
 export function ruleSetHasDeprecationRule(pRuleSet) {
   return (
     (pRuleSet?.forbidden ?? []).some((pRule) =>
-      (pRule?.to?.dependencyTypes ?? []).includes("deprecated")
+      (pRule?.to?.dependencyTypes ?? []).includes("deprecated"),
     ) ||
     (pRuleSet?.allowed ?? []).some((pRule) =>
-      (pRule?.to?.dependencyTypes ?? []).includes("deprecated")
+      (pRule?.to?.dependencyTypes ?? []).includes("deprecated"),
     )
   );
 }

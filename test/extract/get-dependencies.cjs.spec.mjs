@@ -48,10 +48,7 @@ function runFixture(pFixture, pParser = "acorn") {
 
 /* eslint-disable mocha/no-top-level-hooks */
 before((pCallback) => {
-  symlinkDir(
-    join(__dirname, "__mocks__", "symlinkTarget"),
-    symlinkDirectory,
-  ).then(
+  symlinkDir(join(__dirname, "__mocks__", "symlinkTarget"), symlinkDirectory).then(
     () => pCallback(),
     (pError) => pCallback(pError),
   );
@@ -74,17 +71,10 @@ describe("[I] extract/getDependencies - CommonJS - ", () => {
 describe("[I] extract/getDependencies - CommonJS - with bangs", () => {
   it("strips the inline loader prefix from the module name when resolving", async () => {
     const lOptions = normalizeCruiseOptions({ moduleSystems: ["cjs"] });
-    const lResolveOptions = await normalizeResolveOptions(
-      { bustTheCache: true },
-      lOptions,
-    );
+    const lResolveOptions = await normalizeResolveOptions({ bustTheCache: true }, lOptions);
 
     deepEqual(
-      getDependencies(
-        "test/extract/__mocks__/cjs-bangs/index.js",
-        lOptions,
-        lResolveOptions,
-      ),
+      getDependencies("test/extract/__mocks__/cjs-bangs/index.js", lOptions, lResolveOptions),
       [
         {
           resolved: "test/extract/__mocks__/cjs-bangs/dependency.js",
@@ -104,17 +94,10 @@ describe("[I] extract/getDependencies - CommonJS - with bangs", () => {
 
   it("strips multiple inline loader prefixes from the module name when resolving", async () => {
     const lOptions = normalizeCruiseOptions({ moduleSystems: ["cjs"] });
-    const lResolveOptions = await normalizeResolveOptions(
-      { bustTheCache: true },
-      lOptions,
-    );
+    const lResolveOptions = await normalizeResolveOptions({ bustTheCache: true }, lOptions);
 
     deepEqual(
-      getDependencies(
-        "test/extract/__mocks__/cjs-multi-bangs/index.js",
-        lOptions,
-        lResolveOptions,
-      ),
+      getDependencies("test/extract/__mocks__/cjs-multi-bangs/index.js", lOptions, lResolveOptions),
       [
         {
           resolved: "test/extract/__mocks__/cjs-multi-bangs/dependency.js",

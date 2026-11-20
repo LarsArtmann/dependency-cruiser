@@ -33,10 +33,7 @@ function writeToStdOut(pString, pBufferSize = PIPE_BUFFER_SIZE) {
   /* eslint no-plusplus: 0 */
   for (lIndex = 0; lIndex < lNumberOfChunks; lIndex++) {
     const lChunkStart = lIndex * pBufferSize;
-    process.stdout.write(
-      pString.substring(lChunkStart, lChunkStart + pBufferSize),
-      "utf8"
-    );
+    process.stdout.write(pString.substring(lChunkStart, lChunkStart + pBufferSize), "utf8");
   }
 }
 export function write(pOutputTo, pContent) {

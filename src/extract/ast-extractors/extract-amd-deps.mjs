@@ -16,7 +16,7 @@ function extractRegularAMDDependencies(pNode, pDependencies) {
               exoticallyRequired: false,
             });
           }
-        })
+        }),
       );
   }
 }
@@ -29,26 +29,16 @@ function extractCommonJSWrappers(pNode, pDependencies, pExoticRequireStrings) {
           pArgument.type === "FunctionExpression" &&
           pArgument.params.some(
             (pParameter) =>
-              pParameter.name === "require" ||
-              pExoticRequireStrings.includes(pParameter.name)
-          )
+              pParameter.name === "require" || pExoticRequireStrings.includes(pParameter.name),
+          ),
       )
       .forEach((pFunction) =>
-        extractCommonJSDependencies(
-          pFunction.body,
-          pDependencies,
-          "amd",
-          pExoticRequireStrings
-        )
+        extractCommonJSDependencies(pFunction.body, pDependencies, "amd", pExoticRequireStrings),
       );
   }
 }
 
-export default function extractAMDDependencies(
-  pAST,
-  pDependencies,
-  pExoticRequireStrings
-) {
+export default function extractAMDDependencies(pAST, pDependencies, pExoticRequireStrings) {
   walk_simple(
     pAST,
     {
@@ -67,6 +57,6 @@ export default function extractAMDDependencies(
       },
     },
     // see https://github.com/acornjs/acorn/issues/746
-    walk_base
+    walk_base,
   );
 }

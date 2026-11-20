@@ -17,17 +17,15 @@ import setUpNDJSONListener from "./listeners/ndjson.mjs";
 
 async function extractResolveOptions(pCruiseOptions) {
   let lResolveOptions = {};
-  const lWebPackConfigFileName =
-    pCruiseOptions?.ruleSet?.options?.webpackConfig?.fileName ?? null;
+  const lWebPackConfigFileName = pCruiseOptions?.ruleSet?.options?.webpackConfig?.fileName ?? null;
 
   if (lWebPackConfigFileName) {
-    const { default: extractWebpackResolveConfig } = await import(
-      "../config-utl/extract-webpack-resolve-config.mjs"
-    );
+    const { default: extractWebpackResolveConfig } =
+      await import("../config-utl/extract-webpack-resolve-config.mjs");
     lResolveOptions = await extractWebpackResolveConfig(
       lWebPackConfigFileName,
       pCruiseOptions?.ruleSet?.options?.webpackConfig?.env ?? null,
-      pCruiseOptions?.ruleSet?.options?.webpackConfig?.arguments ?? null
+      pCruiseOptions?.ruleSet?.options?.webpackConfig?.arguments ?? null,
     );
   }
   return lResolveOptions;
@@ -35,12 +33,9 @@ async function extractResolveOptions(pCruiseOptions) {
 
 async function addKnownViolations(pCruiseOptions) {
   if (pCruiseOptions.knownViolationsFile) {
-    const { default: extractKnownViolations } = await import(
-      "../config-utl/extract-known-violations.mjs"
-    );
-    const lKnownViolations = await extractKnownViolations(
-      pCruiseOptions.knownViolationsFile
-    );
+    const { default: extractKnownViolations } =
+      await import("../config-utl/extract-known-violations.mjs");
+    const lKnownViolations = await extractKnownViolations(pCruiseOptions.knownViolationsFile);
 
     // Check against json schema is already done in src/main/options/validate
     // so here we can just concentrate on the io
@@ -53,13 +48,10 @@ async function addKnownViolations(pCruiseOptions) {
 
 async function extractTSConfigOptions(pCruiseOptions) {
   let lReturnValue = {};
-  const lTSConfigFileName =
-    pCruiseOptions?.ruleSet?.options?.tsConfig?.fileName ?? null;
+  const lTSConfigFileName = pCruiseOptions?.ruleSet?.options?.tsConfig?.fileName ?? null;
 
   if (lTSConfigFileName) {
-    const { default: extractTSConfig } = await import(
-      "../config-utl/extract-ts-config.mjs"
-    );
+    const { default: extractTSConfig } = await import("../config-utl/extract-ts-config.mjs");
     lReturnValue = extractTSConfig(lTSConfigFileName);
   }
 
@@ -68,12 +60,9 @@ async function extractTSConfigOptions(pCruiseOptions) {
 
 async function extractBabelConfigOptions(pCruiseOptions) {
   let lReturnValue = {};
-  const lBabelConfigFileName =
-    pCruiseOptions?.ruleSet?.options?.babelConfig?.fileName ?? null;
+  const lBabelConfigFileName = pCruiseOptions?.ruleSet?.options?.babelConfig?.fileName ?? null;
   if (lBabelConfigFileName) {
-    const { default: extractBabelConfig } = await import(
-      "../config-utl/extract-babel-config.mjs"
-    );
+    const { default: extractBabelConfig } = await import("../config-utl/extract-babel-config.mjs");
     lReturnValue = extractBabelConfig(lBabelConfigFileName);
   }
 
@@ -86,31 +75,24 @@ function setUpListener(pCruiseOptions) {
     ["performance-log", setUpPerformanceLogListener],
     ["ndjson", setUpNDJSONListener],
   ]);
-  const lListenerID =
-    pCruiseOptions?.progress ??
-    pCruiseOptions?.ruleSet?.options?.progress?.type;
+  const lListenerID = pCruiseOptions?.progress ?? pCruiseOptions?.ruleSet?.options?.progress?.type;
 
   const lListenerFunction = lString2Listener.get(lListenerID);
   /* c8 ignore next 6 */
   if (lListenerFunction) {
-    lListenerFunction(
-      bus,
-      pCruiseOptions?.ruleSet?.options?.progress?.maximumLevel ?? INFO
-    );
+    lListenerFunction(bus, pCruiseOptions?.ruleSet?.options?.progress?.maximumLevel ?? INFO);
   }
 }
 
 async function runCruise(pFileDirectoryArray, pCruiseOptions) {
-  const lCruiseOptions = await addKnownViolations(
-    await normalizeCliOptions(pCruiseOptions)
-  );
+  const lCruiseOptions = await addKnownViolations(await normalizeCliOptions(pCruiseOptions));
 
   pFileDirectoryArray
     .filter((pFileOrDirectory) => !glob.hasMagic(pFileOrDirectory))
     .map((pFileOrDirectory) =>
       lCruiseOptions?.ruleSet?.options?.baseDir
         ? join(lCruiseOptions.ruleSet.options.baseDir, pFileOrDirectory)
-        : pFileOrDirectory
+        : pFileOrDirectory,
     )
     .forEach(validateFileExistence);
 
@@ -122,12 +104,10 @@ async function runCruise(pFileDirectoryArray, pCruiseOptions) {
     extractTSConfigOptions(lCruiseOptions),
     extractBabelConfigOptions(lCruiseOptions),
   ]);
-  const lReportingResult = await cruise(
-    pFileDirectoryArray,
-    lCruiseOptions,
-    lResolveOptions,
-    { tsConfig, babelConfig }
-  );
+  const lReportingResult = await cruise(pFileDirectoryArray, lCruiseOptions, lResolveOptions, {
+    tsConfig,
+    babelConfig,
+  });
 
   bus.progress("cli: writing results", { complete: 1 });
   bus.emit("write-start");
@@ -151,21 +131,19 @@ export default async function executeCli(pFileDirectoryArray, pCruiseOptions) {
     if (isInstalledGlobally) {
       process.stderr.write(
         `\n  ${chalk.yellow(
-          "WARNING"
+          "WARNING",
         )}: You're running a globally installed dependency-cruiser.\n\n` +
           `           We recommend to ${chalk.bold.italic.underline(
-            "install and run it as a local devDependency"
+            "install and run it as a local devDependency",
           )} in\n` +
           `           your project instead. There it has your project's environment and\n` +
           `           transpilers at its disposal. That will ensure it can find e.g.\n` +
-          `           TypeScript, Vue or Svelte modules and dependencies.\n\n`
+          `           TypeScript, Vue or Svelte modules and dependencies.\n\n`,
       );
     }
     /* c8 ignore stop */
     if (lCruiseOptions.info === true) {
-      const { default: formatMetaInfo } = await import(
-        "./format-meta-info.mjs"
-      );
+      const { default: formatMetaInfo } = await import("./format-meta-info.mjs");
       process.stdout.write(await formatMetaInfo());
     } else if (lCruiseOptions.init) {
       const { default: initConfig } = await import("./init-config/index.mjs");

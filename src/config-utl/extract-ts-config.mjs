@@ -2,10 +2,7 @@ import { dirname, resolve } from "node:path";
 import tryImport from "semver-try-require";
 import meta from "../meta.js";
 
-const typescript = await tryImport(
-  "typescript",
-  meta.supportedTranspilers.typescript
-);
+const typescript = await tryImport("typescript", meta.supportedTranspilers.typescript);
 
 const FORMAT_DIAGNOSTICS_HOST = {
   getCanonicalFileName(pFileName) {
@@ -42,31 +39,21 @@ export default function extractTSConfig(pTSConfigFileName) {
   let lReturnValue = {};
 
   if (typescript) {
-    const lConfig = typescript.readConfigFile(
-      pTSConfigFileName,
-      typescript.sys.readFile
-    );
+    const lConfig = typescript.readConfigFile(pTSConfigFileName, typescript.sys.readFile);
 
     if (typeof lConfig.error !== "undefined") {
-      throw new TypeError(
-        typescript.formatDiagnostics([lConfig.error], FORMAT_DIAGNOSTICS_HOST)
-      );
+      throw new TypeError(typescript.formatDiagnostics([lConfig.error], FORMAT_DIAGNOSTICS_HOST));
     }
     lReturnValue = typescript.parseJsonConfigFileContent(
       lConfig.config,
       typescript.sys,
       dirname(resolve(pTSConfigFileName)),
       {},
-      pTSConfigFileName
+      pTSConfigFileName,
     );
 
     if (lReturnValue.errors.length > 0) {
-      throw new Error(
-        typescript.formatDiagnostics(
-          lReturnValue.errors,
-          FORMAT_DIAGNOSTICS_HOST
-        )
-      );
+      throw new Error(typescript.formatDiagnostics(lReturnValue.errors, FORMAT_DIAGNOSTICS_HOST));
     }
     // lRetval.fileNames; // all files included in the project
     // lRetval.options; // CompilerOptions

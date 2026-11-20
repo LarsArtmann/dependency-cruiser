@@ -20,16 +20,14 @@ export default {
       additionalProperties: false,
       properties: {
         doNotFollow: {
-          description:
-            "a regular expression for modules to include, but not follow further",
+          description: "a regular expression for modules to include, but not follow further",
           oneOf: [
             { $ref: "#/definitions/REAsStringsType" },
             { $ref: "#/definitions/CompoundDoNotFollowType" },
           ],
         },
         exclude: {
-          description:
-            "a regular expression for modules to exclude from being cruised",
+          description: "a regular expression for modules to exclude from being cruised",
           oneOf: [
             { $ref: "#/definitions/REAsStringsType" },
             { $ref: "#/definitions/CompoundExcludeType" },
@@ -37,8 +35,7 @@ export default {
         },
         includeOnly: {
           description:
-            "a regular expression for modules to cruise; anything outside it will " +
-            "be skipped",
+            "a regular expression for modules to cruise; anything outside it will " + "be skipped",
           oneOf: [
             { $ref: "#/definitions/REAsStringsType" },
             { $ref: "#/definitions/CompoundIncludeOnlyType" },
@@ -88,10 +85,7 @@ export default {
             "When passed a regex collapses to that pattern " +
             "E.g. ^packages/[^/]+/ would collapse to modules/ folders directly " +
             "under your packages folder.",
-          oneOf: [
-            { type: "string" },
-            { type: "integer", minimum: 1, maximum: 9 },
-          ],
+          oneOf: [{ type: "string" }, { type: "integer", minimum: 1, maximum: 9 }],
         },
         maxDepth: {
           type: "integer",
@@ -179,8 +173,7 @@ export default {
         webpackConfig: {
           type: "object",
           additionalProperties: false,
-          description:
-            "Webpack configuration to use to get resolve options from",
+          description: "Webpack configuration to use to get resolve options from",
           properties: {
             fileName: {
               type: "string",
@@ -190,8 +183,7 @@ export default {
                 "directory. When not provided defaults to './webpack.conf.js'.",
             },
             env: {
-              description:
-                "Environment to pass if your config file returns a function",
+              description: "Environment to pass if your config file returns a function",
               oneOf: [
                 {
                   type: "object",
@@ -320,8 +312,7 @@ export default {
         },
         parser: {
           type: "string",
-          description:
-            "overrides the parser dependency-cruiser will use - EXPERIMENTAL",
+          description: "overrides the parser dependency-cruiser will use - EXPERIMENTAL",
           enum: ["acorn", "swc", "tsc"],
         },
         exoticRequireStrings: {

@@ -1,9 +1,7 @@
 /* eslint-disable security/detect-object-injection */
 export default class IndexedModuleGraph {
   init(pModules, pIndexAttribute) {
-    this.indexedGraph = new Map(
-      pModules.map((pModule) => [pModule[pIndexAttribute], pModule])
-    );
+    this.indexedGraph = new Map(pModules.map((pModule) => [pModule[pIndexAttribute], pModule]));
   }
 
   constructor(pModules, pIndexAttribute = "source") {
@@ -29,12 +27,7 @@ export default class IndexedModuleGraph {
    * @param {Set<string>} pVisited - technical parameter - best to leave out of direct calls
    * @returns {Array<string>}
    */
-  findTransitiveDependents(
-    pName,
-    pMaxDepth = 0,
-    pDepth = 0,
-    pVisited = new Set()
-  ) {
+  findTransitiveDependents(pName, pMaxDepth = 0, pDepth = 0, pVisited = new Set()) {
     /** @type {string[]} */
     let lReturnValue = [];
     const lModule = this.findModuleByName(pName);
@@ -47,12 +40,7 @@ export default class IndexedModuleGraph {
         lDependents
           .filter((pDependent) => !lVisited.has(pDependent))
           .forEach((pDependent) =>
-            this.findTransitiveDependents(
-              pDependent,
-              pMaxDepth,
-              pDepth + 1,
-              lVisited
-            )
+            this.findTransitiveDependents(pDependent, pMaxDepth, pDepth + 1, lVisited),
           );
       }
       lReturnValue = Array.from(lVisited);
@@ -71,12 +59,7 @@ export default class IndexedModuleGraph {
    * @param {Set<string>} pVisited - technical parameter - best to leave out of direct calls
    * @returns {Array<string>}
    */
-  findTransitiveDependencies(
-    pName,
-    pMaxDepth = 0,
-    pDepth = 0,
-    pVisited = new Set()
-  ) {
+  findTransitiveDependencies(pName, pMaxDepth = 0, pDepth = 0, pVisited = new Set()) {
     /** @type {string[]} */
     let lReturnValue = [];
     const lModule = this.findModuleByName(pName);
@@ -90,12 +73,7 @@ export default class IndexedModuleGraph {
           .map(({ resolved }) => resolved)
           .filter((pDependency) => !lVisited.has(pDependency))
           .forEach((pDependency) =>
-            this.findTransitiveDependencies(
-              pDependency,
-              pMaxDepth,
-              pDepth + 1,
-              lVisited
-            )
+            this.findTransitiveDependencies(pDependency, pMaxDepth, pDepth + 1, lVisited),
           );
       }
       lReturnValue = Array.from(lVisited);
@@ -152,10 +130,10 @@ export default class IndexedModuleGraph {
     let lVisited = pVisited || new Set();
     const lCurrentNode = this.findModuleByName(pCurrentSource);
     const lDependencies = lCurrentNode.dependencies.filter(
-      (pDependency) => !lVisited.has(pDependency[pDependencyName])
+      (pDependency) => !lVisited.has(pDependency[pDependencyName]),
     );
     const lMatch = lDependencies.find(
-      (pDependency) => pDependency[pDependencyName] === pInitialSource
+      (pDependency) => pDependency[pDependencyName] === pInitialSource,
     );
     if (lMatch) {
       return [pCurrentSource, lMatch[pDependencyName]];
@@ -166,7 +144,7 @@ export default class IndexedModuleGraph {
           pInitialSource,
           pDependency[pDependencyName],
           pDependencyName,
-          lVisited.add(pDependency[pDependencyName])
+          lVisited.add(pDependency[pDependencyName]),
         );
 
         if (lCycle.length > 0 && !lCycle.includes(pCurrentSource)) {

@@ -8,9 +8,7 @@ import IndexedModuleGraph from "../../graph-utl/indexed-module-graph.mjs";
 function getReachableRules(pRuleSet) {
   return (pRuleSet?.forbidden ?? [])
     .filter((pRule) => has(pRule.to, "reachable"))
-    .concat(
-      (pRuleSet?.allowed ?? []).filter((pRule) => has(pRule.to, "reachable"))
-    );
+    .concat((pRuleSet?.allowed ?? []).filter((pRule) => has(pRule.to, "reachable")));
 }
 
 function isModuleInRuleFrom(pRule) {
@@ -20,9 +18,7 @@ function isModuleInRuleFrom(pRule) {
 }
 
 function isModuleInRuleTo(pRule, pModuleTo, pModuleFrom) {
-  const lGroups = pModuleFrom
-    ? extractGroups(pRule.from, pModuleFrom.source)
-    : [];
+  const lGroups = pModuleFrom ? extractGroups(pRule.from, pModuleFrom.source) : [];
 
   return (
     matchers.toModulePath(pRule, pModuleTo, lGroups) &&
@@ -33,7 +29,7 @@ function isModuleInRuleTo(pRule, pModuleTo, pModuleFrom) {
 function mergeReachableProperties(pModule, pRule, pPath, pModuleFrom) {
   const lReachables = pModule.reachable || [];
   const lIndexExistingReachable = lReachables.findIndex(
-    (pReachable) => pReachable.asDefinedInRule === pRule.name
+    (pReachable) => pReachable.asDefinedInRule === pRule.name,
   );
   const lIsReachable = pPath.length > 1;
 
@@ -53,7 +49,7 @@ function mergeReachableProperties(pModule, pRule, pPath, pModuleFrom) {
 function mergeReachesProperties(pFromModule, pToModule, pRule, pPath) {
   const lReaches = pFromModule.reaches || [];
   const lIndexExistingReachable = lReaches.findIndex(
-    (pReachable) => pReachable.asDefinedInRule === pRule.name
+    (pReachable) => pReachable.asDefinedInRule === pRule.name,
   );
 
   if (lIndexExistingReachable > -1) {
@@ -84,7 +80,7 @@ function hasCapturingGroups(pRule) {
 
   return Boolean(
     (pRule?.to?.path ?? "").match(lCapturingGroupPlaceholderRe) ||
-      (pRule?.to?.pathNot ?? "").match(lCapturingGroupPlaceholderRe)
+    (pRule?.to?.pathNot ?? "").match(lCapturingGroupPlaceholderRe),
   );
 }
 function shouldAddReachable(pRule, pModuleTo, pGraph) {
@@ -95,7 +91,7 @@ function shouldAddReachable(pRule, pModuleTo, pGraph) {
       const lModulesFrom = pGraph.filter(isModuleInRuleFrom(pRule));
 
       lReturnValue = lModulesFrom.some((pModuleFrom) =>
-        isModuleInRuleTo(pRule, pModuleTo, pModuleFrom)
+        isModuleInRuleTo(pRule, pModuleTo, pModuleFrom),
       );
     } else {
       lReturnValue = isModuleInRuleTo(pRule, pModuleTo);
@@ -106,7 +102,7 @@ function shouldAddReachable(pRule, pModuleTo, pGraph) {
 
 function addReachesToModule(pModule, pGraph, pIndexedGraph, pReachableRule) {
   const lToModules = pGraph.filter((pToModule) =>
-    isModuleInRuleTo(pReachableRule, pToModule, pModule)
+    isModuleInRuleTo(pReachableRule, pToModule, pModule),
   );
 
   for (let lToModule of lToModules) {
@@ -114,12 +110,7 @@ function addReachesToModule(pModule, pGraph, pIndexedGraph, pReachableRule) {
       const lPath = pIndexedGraph.getPath(pModule.source, lToModule.source);
 
       if (lPath.length > 0) {
-        pModule.reaches = mergeReachesProperties(
-          pModule,
-          lToModule,
-          pReachableRule,
-          lPath
-        );
+        pModule.reaches = mergeReachesProperties(pModule, lToModule, pReachableRule, lPath);
       }
     }
   }
@@ -143,7 +134,7 @@ function addReachableToModule(pModule, pGraph, pIndexedGraph, pReachableRule) {
         pModule,
         pReachableRule,
         lPath,
-        lFromModule.source
+        lFromModule.source,
       );
     }
   }
@@ -155,20 +146,10 @@ function addReachabilityToGraph(pGraph, pIndexedGraph, pReachableRule) {
     let lClonedModule = cloneDeep(pModule);
 
     if (shouldAddReaches(pReachableRule, lClonedModule)) {
-      lClonedModule = addReachesToModule(
-        lClonedModule,
-        pGraph,
-        pIndexedGraph,
-        pReachableRule
-      );
+      lClonedModule = addReachesToModule(lClonedModule, pGraph, pIndexedGraph, pReachableRule);
     }
     if (shouldAddReachable(pReachableRule, lClonedModule, pGraph)) {
-      lClonedModule = addReachableToModule(
-        lClonedModule,
-        pGraph,
-        pIndexedGraph,
-        pReachableRule
-      );
+      lClonedModule = addReachableToModule(lClonedModule, pGraph, pIndexedGraph, pReachableRule);
     }
     return lClonedModule;
   });
@@ -176,12 +157,10 @@ function addReachabilityToGraph(pGraph, pIndexedGraph, pReachableRule) {
 
 export default function deriveReachables(pGraph, pRuleSet) {
   const lReachableRules = pRuleSet ? getReachableRules(pRuleSet) : [];
-  const lIndexedGraph =
-    lReachableRules.length > 0 ? new IndexedModuleGraph(pGraph) : {};
+  const lIndexedGraph = lReachableRules.length > 0 ? new IndexedModuleGraph(pGraph) : {};
 
   return lReachableRules.reduce(
-    (pReturnGraph, pRule) =>
-      addReachabilityToGraph(pReturnGraph, lIndexedGraph, pRule),
-    cloneDeep(pGraph)
+    (pReturnGraph, pRule) => addReachabilityToGraph(pReturnGraph, lIndexedGraph, pRule),
+    cloneDeep(pGraph),
   );
 }

@@ -30,9 +30,7 @@ describe("[I] config-utl/extract-webpack-resolve-config - native formats", () =>
   it("throws when a config file is passed that does not contain valid javascript", async () => {
     let lThrown = false;
     try {
-      await loadResolveConfig(
-        getFullPath("./__mocks__/webpackconfig/invalid.config.js"),
-      );
+      await loadResolveConfig(getFullPath("./__mocks__/webpackconfig/invalid.config.js"));
     } catch (_pError) {
       lThrown = true;
     }
@@ -41,18 +39,14 @@ describe("[I] config-utl/extract-webpack-resolve-config - native formats", () =>
 
   it("returns an empty object when a config file is passed without a 'resolve' section", async () => {
     deepEqual(
-      await loadResolveConfig(
-        getFullPath("./__mocks__/webpackconfig/noresolve.config.js"),
-      ),
+      await loadResolveConfig(getFullPath("./__mocks__/webpackconfig/noresolve.config.js")),
       {},
     );
   });
 
   it("returns the resolve section of the webpack config if there's any", async () => {
     deepEqual(
-      await loadResolveConfig(
-        getFullPath("./__mocks__/webpackconfig/hasaresolve.config.js"),
-      ),
+      await loadResolveConfig(getFullPath("./__mocks__/webpackconfig/hasaresolve.config.js")),
       {
         alias: {
           config: "src/config",
@@ -64,9 +58,7 @@ describe("[I] config-utl/extract-webpack-resolve-config - native formats", () =>
 
   it("returns the resolve section of the webpack config if there's any (.mjs variant)", async () => {
     deepEqual(
-      await loadResolveConfig(
-        getFullPath("./__mocks__/webpackconfig/webpack.config.mjs"),
-      ),
+      await loadResolveConfig(getFullPath("./__mocks__/webpackconfig/webpack.config.mjs")),
       {
         alias: {
           config: "src/config",
@@ -79,9 +71,7 @@ describe("[I] config-utl/extract-webpack-resolve-config - native formats", () =>
   it("returns the production resolve section of the webpack config if that's an environment specific", async () => {
     deepEqual(
       await loadResolveConfig(
-        getFullPath(
-          "./__mocks__/webpackconfig/hastwoseparateresolves.config.js",
-        ),
+        getFullPath("./__mocks__/webpackconfig/hastwoseparateresolves.config.js"),
         { production: true },
       ),
       {
@@ -96,9 +86,7 @@ describe("[I] config-utl/extract-webpack-resolve-config - native formats", () =>
   it("returns the 'other' resolve section of the webpack config if development environment is requested", async () => {
     deepEqual(
       await loadResolveConfig(
-        getFullPath(
-          "./__mocks__/webpackconfig/hastwoseparateresolves.config.js",
-        ),
+        getFullPath("./__mocks__/webpackconfig/hastwoseparateresolves.config.js"),
         { develop: true },
       ),
       {
@@ -113,9 +101,7 @@ describe("[I] config-utl/extract-webpack-resolve-config - native formats", () =>
   it("returns the resolve section of the function returning webpack config if there's any", async () => {
     deepEqual(
       await loadResolveConfig(
-        getFullPath(
-          "./__mocks__/webpackconfig/aliassy/webpack.functionexport.config.js",
-        ),
+        getFullPath("./__mocks__/webpackconfig/aliassy/webpack.functionexport.config.js"),
       ),
       {
         alias: {
@@ -129,9 +115,7 @@ describe("[I] config-utl/extract-webpack-resolve-config - native formats", () =>
   it("returns the resolve section of the first element of the array returning webpack config if there's any", async () => {
     deepEqual(
       await loadResolveConfig(
-        getFullPath(
-          "./__mocks__/webpackconfig/aliassy/webpack.arrayexport.config.js",
-        ),
+        getFullPath("./__mocks__/webpackconfig/aliassy/webpack.arrayexport.config.js"),
       ),
       {
         alias: {
@@ -145,9 +129,7 @@ describe("[I] config-utl/extract-webpack-resolve-config - native formats", () =>
   it("returns the resolve section of the result of the first element of the array if that's a function", async () => {
     deepEqual(
       await loadResolveConfig(
-        getFullPath(
-          "./__mocks__/webpackconfig/aliassy/webpack.functionarrayexport.config.js",
-        ),
+        getFullPath("./__mocks__/webpackconfig/aliassy/webpack.functionarrayexport.config.js"),
       ),
       {
         alias: {

@@ -11,25 +11,16 @@ describe("[I] validate/match-module-rule - orphan", () => {
     equal(matchModuleRule.matchesOrphanRule(EMPTY_RULE, {}), false);
   });
   it("rule without orphan attribute doesn't non-orphans (explicit)", () => {
-    equal(
-      matchModuleRule.matchesOrphanRule(EMPTY_RULE, { orphan: false }),
-      false,
-    );
+    equal(matchModuleRule.matchesOrphanRule(EMPTY_RULE, { orphan: false }), false);
   });
   it("rule without orphan attribute doesn't match orphan module", () => {
-    equal(
-      matchModuleRule.matchesOrphanRule(EMPTY_RULE, { orphan: true }),
-      false,
-    );
+    equal(matchModuleRule.matchesOrphanRule(EMPTY_RULE, { orphan: true }), false);
   });
   it("orphan match rule doesn't match non-orphans", () => {
     equal(matchModuleRule.matchesOrphanRule(ANY_ORPHAN, {}), false);
   });
   it("orphan match rule matches orphans", () => {
-    equal(
-      matchModuleRule.matchesOrphanRule(ANY_ORPHAN, { orphan: true }),
-      true,
-    );
+    equal(matchModuleRule.matchesOrphanRule(ANY_ORPHAN, { orphan: true }), true);
   });
   it("orphan match rule with path doesn't match orphans in other paths", () => {
     equal(

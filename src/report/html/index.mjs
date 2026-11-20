@@ -29,10 +29,7 @@ function getClasses(pModule, pOtherClasses) {
 
 function constructTableHead(pModules) {
   return pModules
-    .map(
-      (pModule) =>
-        `<th><div${getClasses(pModule)}>${pModule.source}</div></th>`,
-    )
+    .map((pModule) => `<th><div${getClasses(pModule)}>${pModule.source}</div></th>`)
     .join("");
 }
 
@@ -100,9 +97,7 @@ function constructTable(pModules) {
 }
 
 function report(pResults) {
-  const lModules = dependencyToIncidenceTransformer(pResults.modules).map(
-    addShowTitle,
-  );
+  const lModules = dependencyToIncidenceTransformer(pResults.modules).map(addShowTitle);
   return templateText.replace("{{table-here}}", constructTable(lModules));
 }
 

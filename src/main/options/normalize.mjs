@@ -46,9 +46,7 @@ function normalizeFilterOptions(pOptions, pFilterOptionKeys) {
 
   for (let lFilterOptionKey of pFilterOptionKeys) {
     if (pOptions[lFilterOptionKey]) {
-      lReturnValue[lFilterOptionKey] = normalizeFilterOption(
-        lReturnValue[lFilterOptionKey]
-      );
+      lReturnValue[lFilterOptionKey] = normalizeFilterOption(lReturnValue[lFilterOptionKey]);
     }
   }
   return lReturnValue;
@@ -63,7 +61,7 @@ function normalizeCollapse(pCollapse) {
 
   if (typeof pCollapse === "number" || pCollapse.match(lSingleDigitRe)) {
     lReturnValue = `${lFolderBelowNodeModules}|^${lFolderPattern.repeat(
-      Number.parseInt(pCollapse, 10)
+      Number.parseInt(pCollapse, 10),
     )}`;
   }
   return lReturnValue;
@@ -74,10 +72,7 @@ function normalizeFocusDepth(pFormatOptions) {
   let lFormatOptions = clone(pFormatOptions);
   if (has(lFormatOptions, "focusDepth")) {
     if (has(lFormatOptions, "focus")) {
-      lFormatOptions.focus.depth = Number.parseInt(
-        lFormatOptions.focusDepth,
-        10
-      );
+      lFormatOptions.focus.depth = Number.parseInt(lFormatOptions.focusDepth, 10);
     }
     delete lFormatOptions.focusDepth;
   }
@@ -93,9 +88,7 @@ function hasMetricsRule(pRule) {
   // TODO: philosophy: is a rule with 'folder' in it a metrics rule?
   //       Or is it a misuse to ensure folder derivations (like cycles) get
   //       kicked off?
-  return (
-    has(pRule, "to.moreUnstable") || (pRule?.scope ?? "module") === "folder"
-  );
+  return has(pRule, "to.moreUnstable") || (pRule?.scope ?? "module") === "folder";
 }
 
 /**
@@ -106,8 +99,7 @@ function hasMetricsRule(pRule) {
 function ruleSetHasMetricsRule(pRuleSet) {
   const lRuleSet = pRuleSet || {};
   return (
-    (lRuleSet.forbidden || []).some(hasMetricsRule) ||
-    (lRuleSet.allowed || []).some(hasMetricsRule)
+    (lRuleSet.forbidden || []).some(hasMetricsRule) || (lRuleSet.allowed || []).some(hasMetricsRule)
   );
 }
 
@@ -117,10 +109,7 @@ function ruleSetHasMetricsRule(pRuleSet) {
  * @returns Boolean
  */
 function reporterShowsMetrics(pOptions) {
-  return (
-    (pOptions.reporterOptions?.[pOptions?.outputType]?.showMetrics ?? false) ===
-    true
-  );
+  return (pOptions.reporterOptions?.[pOptions?.outputType]?.showMetrics ?? false) === true;
 }
 
 /**
@@ -204,9 +193,7 @@ export function normalizeCruiseOptions(pOptions, pFileAndDirectoryArray = []) {
 
   lReturnValue.exoticRequireStrings = uniq(lReturnValue.exoticRequireStrings);
   if (lReturnValue.reporterOptions) {
-    lReturnValue.reporterOptions = normalizeReporterOptions(
-      lReturnValue.reporterOptions
-    );
+    lReturnValue.reporterOptions = normalizeReporterOptions(lReturnValue.reporterOptions);
   }
   lReturnValue.metrics = shouldCalculateMetrics(pOptions);
   // if (has(pOptions, "ruleSet")) {

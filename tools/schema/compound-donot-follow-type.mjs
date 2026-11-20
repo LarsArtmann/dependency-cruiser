@@ -8,14 +8,12 @@ export default {
       additionalProperties: false,
       properties: {
         path: {
-          description:
-            "a regular expression for modules to include, but not follow further",
+          description: "a regular expression for modules to include, but not follow further",
           $ref: "#/definitions/REAsStringsType",
         },
         dependencyTypes: {
           type: "array",
-          description:
-            "an array of dependency types to include, but not follow further",
+          description: "an array of dependency types to include, but not follow further",
           items: { $ref: "#/definitions/DependencyTypeType" },
         },
       },

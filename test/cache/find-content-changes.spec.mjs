@@ -88,8 +88,7 @@ describe("[U] cache/find-content-changes - cached vs new", () => {
           ],
         },
         {
-          baseDir:
-            "test/cache/__mocks__/find-content-changes/folder-with-unfollowable-extensions",
+          baseDir: "test/cache/__mocks__/find-content-changes/folder-with-unfollowable-extensions",
           exclude: {},
           includeOnly: {},
           extensions: new Set([".js"]),
@@ -259,8 +258,7 @@ describe("[U] cache/find-content-changes - new vs cached", () => {
         ".",
         { modules: [] },
         {
-          baseDir:
-            "test/cache/__mocks__/find-content-changes/include-only-filter",
+          baseDir: "test/cache/__mocks__/find-content-changes/include-only-filter",
           exclude: {},
           includeOnly: { path: "^interesting-.*" },
           extensions: new Set([".js"]),

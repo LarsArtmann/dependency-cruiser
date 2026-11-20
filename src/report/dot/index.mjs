@@ -25,21 +25,15 @@ const GRANULARITY2REPORTER_OPTIONS = new Map([
 ]);
 
 function buildGraphAttributes(pGraph) {
-  return pGraph
-    ? `    ${moduleUtl.attributizeObject(pGraph || {})}`
-    : "";
+  return pGraph ? `    ${moduleUtl.attributizeObject(pGraph || {})}` : "";
 }
 
 function buildNodeAttributes(pNode) {
-  return pNode
-    ? `    node [${moduleUtl.attributizeObject(pNode || {})}]`
-    : "";
+  return pNode ? `    node [${moduleUtl.attributizeObject(pNode || {})}]` : "";
 }
 
 function buildEdgeAttributes(pEdge) {
-  return pEdge
-    ? `    edge [${moduleUtl.attributizeObject(pEdge || {})}]`
-    : "";
+  return pEdge ? `    edge [${moduleUtl.attributizeObject(pEdge || {})}]` : "";
 }
 
 function buildGeneralAttributes(pTheme) {
@@ -56,9 +50,7 @@ function buildGeneralAttributes(pTheme) {
 function buildSingleFlatModule(pModule) {
   return `"${pModule.source}" [label=${pModule.label} tooltip="${
     pModule.tooltip
-  }" ${pModule.URL ? 'URL="' + pModule.URL + '" ' : ""}${
-    pModule.themeAttrs ?? ""
-  }]`;
+  }" ${pModule.URL ? 'URL="' + pModule.URL + '" ' : ""}${pModule.themeAttrs ?? ""}]`;
 }
 
 function buildSinglePath(pClustersHaveOwnNode) {
@@ -102,9 +94,7 @@ function buildModule(pClustersHaveOwnNode) {
       ? `    ${buildModuleHierarchy(pModule, pClustersHaveOwnNode)}`
       : `    ${buildSingleFlatModule(pModule)}`;
     if (pModule.dependencies && pModule.dependencies.length > 0) {
-      lReturnValue +=
-        EOL +
-        pModule.dependencies.map(buildDependency(pModule.source)).join(EOL);
+      lReturnValue += EOL + pModule.dependencies.map(buildDependency(pModule.source)).join(EOL);
     }
 
     return lReturnValue;
@@ -115,11 +105,7 @@ function buildModules(pModules, pClustersHaveOwnNode) {
   return pModules.map(buildModule(pClustersHaveOwnNode)).join(EOL);
 }
 
-function report(
-  pResults,
-  pGranularity,
-  { theme, collapsePattern, filters, showMetrics },
-) {
+function report(pResults, pGranularity, { theme, collapsePattern, filters, showMetrics }) {
   const lTheme = theming.normalizeTheme(theme);
   const lResults = filters
     ? {
@@ -148,40 +134,19 @@ function report(
 }
 
 function pryReporterOptionsFromResults(pGranularity, pResults) {
-  const lFallbackReporterOptions = get(
-    pResults,
-    "summary.optionsUsed.reporterOptions.dot",
-  );
+  const lFallbackReporterOptions = get(pResults, "summary.optionsUsed.reporterOptions.dot");
 
-  return get(
-    pResults,
-    GRANULARITY2REPORTER_OPTIONS.get(pGranularity),
-    lFallbackReporterOptions,
-  );
+  return get(pResults, GRANULARITY2REPORTER_OPTIONS.get(pGranularity), lFallbackReporterOptions);
 }
 
 function pryThemeFromResults(pGranularity, pResults) {
-  const lFallbackTheme = get(
-    pResults,
-    "summary.optionsUsed.reporterOptions.dot.theme",
-  );
-  return get(
-    pryReporterOptionsFromResults(pGranularity, pResults),
-    "theme",
-    lFallbackTheme,
-  );
+  const lFallbackTheme = get(pResults, "summary.optionsUsed.reporterOptions.dot.theme");
+  return get(pryReporterOptionsFromResults(pGranularity, pResults), "theme", lFallbackTheme);
 }
 
 function pryFiltersFromResults(pGranularity, pResults) {
-  const lFallbackFilters = get(
-    pResults,
-    "summary.optionsUsed.reporterOptions.dot.filters",
-  );
-  return get(
-    pryReporterOptionsFromResults(pGranularity, pResults),
-    "filters",
-    lFallbackFilters,
-  );
+  const lFallbackFilters = get(pResults, "summary.optionsUsed.reporterOptions.dot.filters");
+  return get(pryReporterOptionsFromResults(pGranularity, pResults), "filters", lFallbackFilters);
 }
 
 function getCollapseFallbackPattern(pGranularity) {
@@ -199,22 +164,14 @@ function pryCollapsePatternFromResults(pGranularity, pResults) {
   );
 }
 
-function normalizeDotReporterOptions(
-  pDotReporterOptions,
-  pGranularity,
-  pResults,
-) {
+function normalizeDotReporterOptions(pDotReporterOptions, pGranularity, pResults) {
   let lDotReporterOptions = pDotReporterOptions || {};
 
   return {
-    theme:
-      lDotReporterOptions.theme || pryThemeFromResults(pGranularity, pResults),
+    theme: lDotReporterOptions.theme || pryThemeFromResults(pGranularity, pResults),
     collapsePattern:
-      lDotReporterOptions.collapsePattern ||
-      pryCollapsePatternFromResults(pGranularity, pResults),
-    filters:
-      lDotReporterOptions.filters ||
-      pryFiltersFromResults(pGranularity, pResults),
+      lDotReporterOptions.collapsePattern || pryCollapsePatternFromResults(pGranularity, pResults),
+    filters: lDotReporterOptions.filters || pryFiltersFromResults(pGranularity, pResults),
     ...lDotReporterOptions,
   };
 }

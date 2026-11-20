@@ -25,16 +25,13 @@ describe("[U] ast-extractors/extract-typescript - triple slash directives", () =
   });
 
   it("amd-dependencies", () => {
-    deepEqual(
-      extractTypescript('/// <amd-dependency path="./ts-thing-types" />'),
-      [
-        {
-          module: "./ts-thing-types",
-          moduleSystem: "tsd",
-          dynamic: false,
-          exoticallyRequired: false,
-        },
-      ],
-    );
+    deepEqual(extractTypescript('/// <amd-dependency path="./ts-thing-types" />'), [
+      {
+        module: "./ts-thing-types",
+        moduleSystem: "tsd",
+        dynamic: false,
+        exoticallyRequired: false,
+      },
+    ]);
   });
 });

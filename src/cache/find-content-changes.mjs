@@ -19,7 +19,7 @@ import {
 function diffCachedModuleAgainstFileSet(
   pFileSet,
   pBaseDirectory,
-  pFileHashFunction = getFileHashSync
+  pFileHashFunction = getFileHashSync,
 ) {
   return (pModule) => {
     if (!moduleIsInterestingForDiff(pModule)) {
@@ -30,9 +30,7 @@ function diffCachedModuleAgainstFileSet(
       return { name: pModule.source, changeType: "deleted" };
     }
 
-    const lNewCheckSum = pFileHashFunction(
-      join(pBaseDirectory, pModule.source)
-    );
+    const lNewCheckSum = pFileHashFunction(join(pBaseDirectory, pModule.source));
     if (lNewCheckSum !== pModule.checksum) {
       return {
         name: pModule.source,
@@ -69,23 +67,19 @@ function diffCachedModuleAgainstFileSet(
  * @param {string} pOptions.baseDir
  * @returns {import("../..").IRevisionChange[]}
  */
-export default function findContentChanges(
-  pDirectory,
-  pCachedCruiseResult,
-  pOptions
-) {
+export default function findContentChanges(pDirectory, pCachedCruiseResult, pOptions) {
   bus.debug("cache: - getting revision data");
   const lFileSet = new Set(
     findAllFiles(pDirectory, {
       baseDir: pOptions.baseDir,
       excludeFilterFn: excludeFilter(pOptions.exclude),
       includeOnlyFilterFn: includeOnlyFilter(pOptions.includeOnly),
-    }).filter(hasInterestingExtension(pOptions.extensions))
+    }).filter(hasInterestingExtension(pOptions.extensions)),
   );
 
   bus.debug("cache: - getting (cached - new)");
   const lDiffCachedVsNew = pCachedCruiseResult.modules.map(
-    diffCachedModuleAgainstFileSet(lFileSet, pOptions.baseDir)
+    diffCachedModuleAgainstFileSet(lFileSet, pOptions.baseDir),
   );
 
   bus.debug("cache: - getting (new - cached)");

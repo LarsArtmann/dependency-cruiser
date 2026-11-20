@@ -21,8 +21,7 @@ function needsJSXTreatment(pFileRecord, pTranspileOptions) {
   return (
     pFileRecord.extension === ".jsx" ||
     (pFileRecord.extension === ".tsx" &&
-      pTranspileOptions?.tsConfig?.options?.jsx ===
-        TSCONFIG_CONSTANTS.PRESERVE_JSX)
+      pTranspileOptions?.tsConfig?.options?.jsx === TSCONFIG_CONSTANTS.PRESERVE_JSX)
   );
 }
 
@@ -69,7 +68,7 @@ function getAST(pFileName, pTranspileOptions) {
       extension: getExtension(pFileName),
       filename: pFileName,
     },
-    pTranspileOptions
+    pTranspileOptions,
   );
 }
 
@@ -84,7 +83,7 @@ function getAST(pFileName, pTranspileOptions) {
  */
 export const getASTCached = memoize(
   getAST,
-  (pFileName, pTranspileOptions) => `${pFileName}|${pTranspileOptions}`
+  (pFileName, pTranspileOptions) => `${pFileName}|${pTranspileOptions}`,
 );
 
 export function clearCache() {

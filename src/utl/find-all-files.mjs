@@ -24,10 +24,7 @@ function fileIsDirectory(pFullPathToFile, pBaseDirectory) {
  * @param {{baseDir: string; ignoreFilterFn: FilterFunctionType; excludeFilterFn: FilterFunctionType; includeOnlyFilterFn: FilterFunctionType}} pOptions
  * @returns {string[]}
  */
-function walk(
-  pDirectoryName,
-  { baseDir, ignoreFilterFn, excludeFilterFn, includeOnlyFilterFn }
-) {
+function walk(pDirectoryName, { baseDir, ignoreFilterFn, excludeFilterFn, includeOnlyFilterFn }) {
   return readdirSync(join(baseDir, pDirectoryName))
     .map((pFileName) => join(pDirectoryName, pFileName))
     .filter(ignoreFilterFn)
@@ -51,12 +48,12 @@ function walk(
               ignoreFilterFn,
               excludeFilterFn,
               includeOnlyFilterFn,
-            })
+            }),
           );
         }
         return pSum.concat(fullPathToFile);
       },
-      []
+      [],
     )
     .map((pFullPathToFile) => pathToPosix(pFullPathToFile));
 }
@@ -84,16 +81,9 @@ function identityFilter(_pString, _pIndex, _pArray) {
  */
 export default function findAllFiles(
   pDirectoryName,
-  {
-    baseDir,
-    ignoreFileContents,
-    additionalIgnorePatterns,
-    excludeFilterFn,
-    includeOnlyFilterFn,
-  }
+  { baseDir, ignoreFileContents, additionalIgnorePatterns, excludeFilterFn, includeOnlyFilterFn },
 ) {
-  const lIgnoreFileContents =
-    ignoreFileContents ?? readIgnoreFile(join(baseDir, ".gitignore"));
+  const lIgnoreFileContents = ignoreFileContents ?? readIgnoreFile(join(baseDir, ".gitignore"));
   const lAdditionalIgnorePatterns = additionalIgnorePatterns ?? [".git"];
   const lIgnoreFilterFunction = ignore()
     .add(lIgnoreFileContents)

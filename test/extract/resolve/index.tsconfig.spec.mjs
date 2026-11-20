@@ -7,12 +7,7 @@ import normalizeResolveOptions from "../../../src/main/resolve-options/normalize
 
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 
-const TSCONFIG = join(
-  __dirname,
-  "__mocks__",
-  "ts-config-with-path",
-  "tsconfig.json",
-);
+const TSCONFIG = join(__dirname, "__mocks__", "ts-config-with-path", "tsconfig.json");
 const PARSED_TSCONFIG = extractTSConfig(TSCONFIG);
 const TSCONFIG_RESOLUTIONS = join(
   __dirname,
@@ -150,11 +145,7 @@ describe("[I] extract/resolve/index - typescript tsconfig processing", () => {
           moduleSystem: "es6",
         },
         join(__dirname, "__mocks__"),
-        join(
-          __dirname,
-          "__mocks__",
-          "ts-config-with-path-correct-resolution-prio",
-        ),
+        join(__dirname, "__mocks__", "ts-config-with-path-correct-resolution-prio"),
         await normalizeResolveOptions(
           {
             tsConfig: TSCONFIG_RESOLUTIONS,
@@ -169,8 +160,7 @@ describe("[I] extract/resolve/index - typescript tsconfig processing", () => {
         couldNotResolve: false,
         dependencyTypes: ["aliased"],
         followable: true,
-        resolved:
-          "ts-config-with-path-correct-resolution-prio/src/aliassed/dts-before-ts.ts",
+        resolved: "ts-config-with-path-correct-resolution-prio/src/aliassed/dts-before-ts.ts",
       },
     );
   });
@@ -183,11 +173,7 @@ describe("[I] extract/resolve/index - typescript tsconfig processing", () => {
           moduleSystem: "es6",
         },
         join(__dirname, "__mocks__"),
-        join(
-          __dirname,
-          "__mocks__",
-          "ts-config-with-path-correct-resolution-prio",
-        ),
+        join(__dirname, "__mocks__", "ts-config-with-path-correct-resolution-prio"),
         await normalizeResolveOptions(
           {
             tsConfig: TSCONFIG_RESOLUTIONS,
@@ -202,8 +188,7 @@ describe("[I] extract/resolve/index - typescript tsconfig processing", () => {
         couldNotResolve: false,
         dependencyTypes: ["aliased"],
         followable: true,
-        resolved:
-          "ts-config-with-path-correct-resolution-prio/src/aliassed/js-before-ts.js",
+        resolved: "ts-config-with-path-correct-resolution-prio/src/aliassed/js-before-ts.js",
       },
     );
   });

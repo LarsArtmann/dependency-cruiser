@@ -7,8 +7,7 @@ import Cache from "../../src/cache/cache.mjs";
 
 const ajv = new Ajv();
 
-const CACHE_FOLDER =
-  "test/main/__mocks__/cache/node_modules/.cache/dependency-cruiser";
+const CACHE_FOLDER = "test/main/__mocks__/cache/node_modules/.cache/dependency-cruiser";
 
 describe("[E] main.cruise - cache", () => {
   beforeEach("clean the cache", () => {

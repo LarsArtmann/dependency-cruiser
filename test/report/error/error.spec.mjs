@@ -63,9 +63,7 @@ describe("[I] report/error", () => {
 
     match(
       lResult.output,
-      new RegExp(
-        `error no-circular: src/some/folder/nested/center.js → ${EOL}`,
-      ),
+      new RegExp(`error no-circular: src/some/folder/nested/center.js → ${EOL}`),
     );
     // these `\n` look odd - they're a side effect of the wrap-ansi module
     // which replaces `\r\n` with `\n` as part of its parse/ split/ re-assemble
@@ -84,15 +82,11 @@ describe("[I] report/error", () => {
 
     match(
       lResult.output,
-      new RegExp(
-        `error some-via-rule: src/extract/index.js → src/utl/find-rule-by-name.js${EOL}`,
-      ),
+      new RegExp(`error some-via-rule: src/extract/index.js → src/utl/find-rule-by-name.js${EOL}`),
     );
     match(
       lResult.output,
-      new RegExp(
-        `error some-via-rule: src/extract/index.js → src/utl/array-util.js${EOL}`,
-      ),
+      new RegExp(`error some-via-rule: src/extract/index.js → src/utl/array-util.js${EOL}`),
     );
     match(lResult.output, / {6}\(via via\)/);
     equal(lResult.exitCode, 4);
@@ -119,10 +113,7 @@ describe("[I] report/error", () => {
   it("emits a warning when there's > 1 ignored violation and no other violations", () => {
     const lResult = render(ignoredViolations);
     match(lResult.output, /no dependency violations found/);
-    match(
-      lResult.output,
-      /11 known violations ignored. Run with --no-ignore-known to see them\./,
-    );
+    match(lResult.output, /11 known violations ignored. Run with --no-ignore-known to see them\./);
   });
   it("emits a warning when there's > 1 ignored violation and at least one other violation", () => {
     const lResult = render(ignoredAndRealViolations);
@@ -132,9 +123,6 @@ describe("[I] report/error", () => {
       /warn no-orphans: test\/extract\/ast-extractors\/typescript2.8-union-types-ast.json/,
     );
     match(lResult.output, /1 dependency violations \(0 errors, 1 warnings\)/);
-    match(
-      lResult.output,
-      /10 known violations ignored. Run with --no-ignore-known to see them\./,
-    );
+    match(lResult.output, /10 known violations ignored. Run with --no-ignore-known to see them\./);
   });
 });

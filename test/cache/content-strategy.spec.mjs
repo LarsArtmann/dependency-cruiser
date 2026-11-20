@@ -200,13 +200,7 @@ describe("[U] cache/content-strategy - revisionDataEqual", () => {
   });
 
   it("returns false when new revision data object doesn't exist", () => {
-    equal(
-      new ContentStrategy().revisionDataEqual(
-        { SHA1: "some-sha", changes: [] },
-        null,
-      ),
-      false,
-    );
+    equal(new ContentStrategy().revisionDataEqual({ SHA1: "some-sha", changes: [] }, null), false);
   });
 
   it("returns false when changes are not equal", () => {
@@ -275,10 +269,7 @@ describe("[U] cache/content-strategy - prepareRevisionDataForSaving", () => {
     };
 
     deepEqual(
-      new ContentStrategy().prepareRevisionDataForSaving(
-        lEmptyCruiseResult,
-        lEmptyRevisionData,
-      ),
+      new ContentStrategy().prepareRevisionDataForSaving(lEmptyCruiseResult, lEmptyRevisionData),
       lExpectedCruiseResult,
     );
   });
@@ -298,8 +289,7 @@ describe("[U] cache/content-strategy - prepareRevisionDataForSaving", () => {
         info: 0,
         ignore: 0,
         optionsUsed: {
-          baseDir:
-            "test/cache/__mocks__/content-strategy/prepared-revision-data",
+          baseDir: "test/cache/__mocks__/content-strategy/prepared-revision-data",
         },
         totalCruised: 0,
         violations: [],
@@ -324,8 +314,7 @@ describe("[U] cache/content-strategy - prepareRevisionDataForSaving", () => {
         info: 0,
         ignore: 0,
         optionsUsed: {
-          baseDir:
-            "test/cache/__mocks__/content-strategy/prepared-revision-data",
+          baseDir: "test/cache/__mocks__/content-strategy/prepared-revision-data",
         },
         totalCruised: 0,
         violations: [],
@@ -334,10 +323,7 @@ describe("[U] cache/content-strategy - prepareRevisionDataForSaving", () => {
     };
 
     deepEqual(
-      new ContentStrategy().prepareRevisionDataForSaving(
-        lEmptyCruiseResult,
-        lEmptyRevisionData,
-      ),
+      new ContentStrategy().prepareRevisionDataForSaving(lEmptyCruiseResult, lEmptyRevisionData),
       lExpectedCruiseResult,
     );
   });
@@ -357,8 +343,7 @@ describe("[U] cache/content-strategy - prepareRevisionDataForSaving", () => {
         info: 0,
         ignore: 0,
         optionsUsed: {
-          baseDir:
-            "test/cache/__mocks__/content-strategy/prepared-revision-data",
+          baseDir: "test/cache/__mocks__/content-strategy/prepared-revision-data",
         },
         totalCruised: 0,
         violations: [],
@@ -399,8 +384,7 @@ describe("[U] cache/content-strategy - prepareRevisionDataForSaving", () => {
         info: 0,
         ignore: 0,
         optionsUsed: {
-          baseDir:
-            "test/cache/__mocks__/content-strategy/prepared-revision-data",
+          baseDir: "test/cache/__mocks__/content-strategy/prepared-revision-data",
         },
         totalCruised: 0,
         violations: [],
@@ -423,10 +407,7 @@ describe("[U] cache/content-strategy - prepareRevisionDataForSaving", () => {
     };
 
     deepEqual(
-      new ContentStrategy().prepareRevisionDataForSaving(
-        lCruiseResult,
-        lRevisionData,
-      ),
+      new ContentStrategy().prepareRevisionDataForSaving(lCruiseResult, lRevisionData),
       lExpectedCruiseResult,
     );
   });

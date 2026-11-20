@@ -7,22 +7,18 @@ function fromFolderPath(pRule, pFromFolder) {
 }
 
 function fromFolderPathNot(pRule, pFromFolder) {
-  return Boolean(
-    !pRule.from.pathNot || !pFromFolder.name.match(pRule.from.pathNot)
-  );
+  return Boolean(!pRule.from.pathNot || !pFromFolder.name.match(pRule.from.pathNot));
 }
 
 function toFolderPath(pRule, pToFolder, pGroups) {
   return Boolean(
-    !pRule.to.path ||
-      pToFolder.name.match(replaceGroupPlaceholders(pRule.to.path, pGroups))
+    !pRule.to.path || pToFolder.name.match(replaceGroupPlaceholders(pRule.to.path, pGroups)),
   );
 }
 
 function toFolderPathNot(pRule, pToFolder, pGroups) {
   return Boolean(
-    !pRule.to.pathNot ||
-      !pToFolder.name.match(replaceGroupPlaceholders(pRule.to.pathNot, pGroups))
+    !pRule.to.pathNot || !pToFolder.name.match(replaceGroupPlaceholders(pRule.to.pathNot, pGroups)),
   );
 }
 
@@ -52,8 +48,7 @@ function match(pFromFolder, pToFolder) {
  * @param {any} pRule
  * @returns boolean
  */
-const isInteresting = (pRule) =>
-  isFolderScope(pRule) && !isModuleOnlyRule(pRule);
+const isInteresting = (pRule) => isFolderScope(pRule) && !isModuleOnlyRule(pRule);
 
 export default {
   match,

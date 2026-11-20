@@ -9,11 +9,7 @@ const WORKING_DIR = process.cwd();
 const MAIN_FIXTURE_DIR = join(__dirname, "..", "test", "main", "__fixtures__");
 const MAIN_MOCKS_DIR = join(__dirname, "..", "test", "main", "__mocks__");
 
-function barfTheJSON(
-  pTargetFileName,
-  pResult,
-  pTargetDirectory = MAIN_MOCKS_DIR,
-) {
+function barfTheJSON(pTargetFileName, pResult, pTargetDirectory = MAIN_MOCKS_DIR) {
   writeFileSync(
     join(pTargetDirectory, pTargetFileName),
     prettier.format(JSON.stringify(pResult.output), { parser: "json" }),
@@ -24,11 +20,7 @@ function barfTheJSON(
 }
 
 // main.cruise
-barfTheJSON(
-  "ts.json",
-  await main.cruise(["test/main/__mocks__/ts"]),
-  MAIN_FIXTURE_DIR,
-);
+barfTheJSON("ts.json", await main.cruise(["test/main/__mocks__/ts"]), MAIN_FIXTURE_DIR);
 barfTheJSON(
   "tsx.json",
   await main.cruise(["test/main/__mocks__/tsx"], {}, { bustTheCache: true }),
@@ -221,11 +213,7 @@ process.chdir(WORKING_DIR);
 process.chdir("test/main/__mocks__/type-only-module-references");
 barfTheJSON(
   "type-only-module-references/output-no-ts.json",
-  await main.cruise(
-    ["src"],
-    { tsPreCompilationDeps: false },
-    { bustTheCache: true },
-  ),
+  await main.cruise(["src"], { tsPreCompilationDeps: false }, { bustTheCache: true }),
 );
 process.chdir(WORKING_DIR);
 

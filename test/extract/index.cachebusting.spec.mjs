@@ -26,22 +26,12 @@ describe("[I] extract/index - cache busting", () => {
       tsPreCompilationDeps: true,
       moduleSystems: ["amd", "cjs", "es6"],
       doNotFollow: {
-        dependencyTypes: [
-          "npm",
-          "npm-dev",
-          "npm-optional",
-          "npm-peer",
-          "npm-bundled",
-        ],
+        dependencyTypes: ["npm", "npm-dev", "npm-optional", "npm-peer", "npm-bundled"],
       },
     });
     const lResolveOptions = await normalizeResolveOptions({}, lOptions);
-    const lFirstResultFixture = requireJSON(
-      "./__fixtures__/cache-busting-first-tree.json",
-    );
-    const lSecondResultFixture = requireJSON(
-      "./__fixtures__/cache-busting-second-tree.json",
-    );
+    const lFirstResultFixture = requireJSON("./__fixtures__/cache-busting-first-tree.json");
+    const lSecondResultFixture = requireJSON("./__fixtures__/cache-busting-second-tree.json");
 
     renameSync(
       "./test/extract/__mocks__/cache-busting-first-tree",

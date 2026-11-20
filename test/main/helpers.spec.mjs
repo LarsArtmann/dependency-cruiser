@@ -34,9 +34,6 @@ describe("[U] main/utl/normalize-re-properties", () => {
   });
 
   it("returns the de-arrayed input when an empty input is passed", () => {
-    deepEqual(
-      normalizeREProperties(ARRAYED_OBJECT, POTENTIAL_ARRAY_PROPERTIES),
-      DE_ARRAYED_OBJECT,
-    );
+    deepEqual(normalizeREProperties(ARRAYED_OBJECT, POTENTIAL_ARRAY_PROPERTIES), DE_ARRAYED_OBJECT);
   });
 });

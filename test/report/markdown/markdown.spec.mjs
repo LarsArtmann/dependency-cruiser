@@ -83,10 +83,7 @@ describe("[I] report/markdown", () => {
     match(lResult.output, /\*\*0\*\* warnings/);
     match(lResult.output, /\*\*1\*\* informational/);
     match(lResult.output, /\*\*2\*\* ignored/);
-    match(
-      lResult.output,
-      /|:warning:&nbsp;_cli-to-main-only-warn_|\*\*0\*\*|\*\*1\*\*|/,
-    );
+    match(lResult.output, /|:warning:&nbsp;_cli-to-main-only-warn_|\*\*0\*\*|\*\*1\*\*|/);
     match(lResult.output, /:see_no_evil:&nbsp;_cli-to-main-only-warn_/);
     match(lResult.output, /src\/cli\/compileConfig\/index\.js/);
 
@@ -108,14 +105,8 @@ describe("[I] report/markdown", () => {
     match(lResult.output, /\*\*0\*\* warnings/);
     match(lResult.output, /\*\*1\*\* informational/);
     match(lResult.output, /\*\*2\*\* ignored/);
-    doesNotMatch(
-      lResult.output,
-      /\|:warning:&nbsp;_cli-to-main-only-warn_\|\*\*0*\*\|\*\*1*\*\|/,
-    );
-    doesNotMatch(
-      lResult.output,
-      new RegExp(":see_no_evil:&nbsp;_cli-to-main-only-warn_"),
-    );
+    doesNotMatch(lResult.output, /\|:warning:&nbsp;_cli-to-main-only-warn_\|\*\*0*\*\|\*\*1*\*\|/);
+    doesNotMatch(lResult.output, new RegExp(":see_no_evil:&nbsp;_cli-to-main-only-warn_"));
     doesNotMatch(lResult.output, new RegExp("src/cli/compileConfig/index.js"));
 
     equal(lResult.exitCode, 0);

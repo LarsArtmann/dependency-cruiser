@@ -5,9 +5,7 @@ import {
 
 export default function deriveModulesMetrics(pModules, pOptions) {
   if (pOptions.metrics) {
-    return pModules
-      .map(addInstabilityMetric)
-      .map(deNormalizeInstabilityMetricsToDependencies);
+    return pModules.map(addInstabilityMetric).map(deNormalizeInstabilityMetricsToDependencies);
   }
   return pModules;
 }

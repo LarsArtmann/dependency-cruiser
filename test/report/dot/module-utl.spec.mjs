@@ -55,14 +55,11 @@ describe("[U] report/dot/module-utl", () => {
   });
 
   it("flatLabel - returns the value of source as label", () => {
-    deepEqual(
-      moduleUtl.flatLabel(true)({ source: "aap/noot/mies/wim/zus.jet" }),
-      {
-        source: "aap/noot/mies/wim/zus.jet",
-        label: "<aap/noot/mies/wim/<BR/><B>zus.jet</B>>",
-        tooltip: "zus.jet",
-      },
-    );
+    deepEqual(moduleUtl.flatLabel(true)({ source: "aap/noot/mies/wim/zus.jet" }), {
+      source: "aap/noot/mies/wim/zus.jet",
+      label: "<aap/noot/mies/wim/<BR/><B>zus.jet</B>>",
+      tooltip: "zus.jet",
+    });
   });
 
   it("flatLabel - returns the value of source & instability metric as label when instability is known", () => {

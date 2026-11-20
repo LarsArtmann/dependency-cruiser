@@ -5,9 +5,7 @@ import { deepEqual, notDeepStrictEqual, equal } from "node:assert/strict";
 import { getInStream } from "../../../src/cli/utl/io.mjs";
 
 describe("[U] cli/utl/io", () => {
-  const OUTFILE = fileURLToPath(
-    new URL("__fixtures__/empty.json", import.meta.url),
-  );
+  const OUTFILE = fileURLToPath(new URL("__fixtures__/empty.json", import.meta.url));
 
   it("getInStream(OUTFILE) yields a readable stream", () => {
     equal(getInStream(OUTFILE) instanceof Readable, true);

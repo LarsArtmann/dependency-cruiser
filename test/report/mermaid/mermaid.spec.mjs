@@ -15,10 +15,7 @@ const mockPath = join(__dirname, "__mocks__");
 const same = (pName, pOptions, pMermaidModule = mermaid) => {
   const definition = requireJSON(`./__mocks__/${pName}.json`);
   const expected = readFileSync(
-    join(
-      mockPath,
-      `${pName}${(pOptions || {}).minify === false ? ".mmd" : ".min.mmd"}`,
-    ),
+    join(mockPath, `${pName}${(pOptions || {}).minify === false ? ".mmd" : ".min.mmd"}`),
     "utf8",
   );
   const output = pMermaidModule(definition, pOptions).output;
@@ -36,8 +33,7 @@ describe("[I] report/mermaid", () => {
     same("es6-unresolvable-deps", { minify: false }));
   it("renders a mermaid - matchesDoNotFollow NOT rendered as folders", () =>
     same("do-not-follow-deps", { minify: false }));
-  it("renders a mermaid - renders orphan module", () =>
-    same("orphan-deps", { minify: false }));
+  it("renders a mermaid - renders orphan module", () => same("orphan-deps", { minify: false }));
   it("renders a mermaid - rendered strings that mermaid cannot parse are escaped.", () =>
     same("contains-strings-to-be-escaped", { minify: false }));
   it("renders a mermaid - rendered strings that replaced from unknown figures.", () =>
@@ -59,15 +55,7 @@ describe("[I] report/mermaid", () => {
 
 describe("[I] configs/plugins/mermaid-reporter-plugin", () => {
   it("still renders mermaid with the mermaid reporter as a 'plugin'", () => {
-    same(
-      "dependency-cruiser-2019-01-14",
-      { minify: false },
-      mermaidReporterPlugin,
-    );
-    same(
-      "dependency-cruiser-2019-01-14",
-      { minify: true },
-      mermaidReporterPlugin,
-    );
+    same("dependency-cruiser-2019-01-14", { minify: false }, mermaidReporterPlugin);
+    same("dependency-cruiser-2019-01-14", { minify: true }, mermaidReporterPlugin);
   });
 });

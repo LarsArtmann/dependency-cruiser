@@ -13,11 +13,7 @@ function pryStringsFromArguments(pArguments) {
   return lReturnValue;
 }
 
-function pushRequireCallsToDependencies(
-  pDependencies,
-  pModuleSystem,
-  pRequireStrings
-) {
+function pushRequireCallsToDependencies(pDependencies, pModuleSystem, pRequireStrings) {
   return (pNode) => {
     for (let lName of pRequireStrings) {
       if (estreeHelpers.isRequireOfSomeSort(pNode, lName)) {
@@ -41,7 +37,7 @@ export default function extractCommonJSDependencies(
   pAST,
   pDependencies,
   pModuleSystem,
-  pExoticRequireStrings
+  pExoticRequireStrings,
 ) {
   // var/const lalala = require('./lalala');
   // require('./lalala');
@@ -55,13 +51,9 @@ export default function extractCommonJSDependencies(
   walk_simple(
     pAST,
     {
-      CallExpression: pushRequireCallsToDependencies(
-        pDependencies,
-        pModuleSystem,
-        lRequireStrings
-      ),
+      CallExpression: pushRequireCallsToDependencies(pDependencies, pModuleSystem, lRequireStrings),
     },
     // see https://github.com/acornjs/acorn/issues/746
-    walk_base
+    walk_base,
   );
 }

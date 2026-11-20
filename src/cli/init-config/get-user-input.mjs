@@ -43,8 +43,7 @@ const QUESTIONS = [
   {
     name: "combinedDependencies",
     type: (_, pAnswers) => (pAnswers.isMonoRepo ? "confirm" : false),
-    message:
-      "Do your packages use dependencies declared in the root of your repo?",
+    message: "Do your packages use dependencies declared in the root of your repo?",
     initial: false,
   },
   {
@@ -61,7 +60,7 @@ const QUESTIONS = [
     initial: (_, pAnswers) => {
       return !hasTestsWithinSource(
         getTestFolderCandidates(),
-        toSourceLocationArray(pAnswers.sourceLocation)
+        toSourceLocationArray(pAnswers.sourceLocation),
       );
     },
   },
@@ -75,8 +74,7 @@ const QUESTIONS = [
   },
   {
     name: "useJsConfig",
-    type: () =>
-      hasJSConfigCandidates() && !hasTSConfigCandidates() ? "confirm" : false,
+    type: () => (hasJSConfigCandidates() && !hasTSConfigCandidates() ? "confirm" : false),
     message: "Looks like you're using a 'jsconfig.json'. Use that?",
     initial: true,
   },
@@ -104,8 +102,7 @@ const QUESTIONS = [
   {
     name: "tsPreCompilationDeps",
     type: (_, pAnswers) => (pAnswers.useTsConfig ? "confirm" : false),
-    message:
-      "Also regard TypeScript dependencies that exist only before compilation?",
+    message: "Also regard TypeScript dependencies that exist only before compilation?",
     initial: true,
   },
   {

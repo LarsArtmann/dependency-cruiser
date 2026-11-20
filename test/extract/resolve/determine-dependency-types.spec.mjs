@@ -299,10 +299,7 @@ describe("[U] extract/resolve/determineDependencyTypes - determine dependencyTyp
         {},
         resolve(__dirname, "socrates", "hemlock", "src", "bla"),
         {
-          modules: [
-            "node_modules",
-            resolve(__dirname, "socrates", "hemlock", "src"),
-          ],
+          modules: ["node_modules", resolve(__dirname, "socrates", "hemlock", "src")],
         },
         resolve(__dirname, "socrates", "hemlock", "src", "bla"),
       ),

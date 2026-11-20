@@ -2,11 +2,7 @@ import { deepEqual } from "node:assert/strict";
 import extractAMDDeps from "../../../src/extract/ast-extractors/extract-amd-deps.mjs";
 import { getASTFromSource } from "../../../src/extract/parse/to-javascript-ast.mjs";
 
-const extractAMD = (
-  pJavaScriptSource,
-  pDependencies,
-  pExoticRequireStrings = [],
-) =>
+const extractAMD = (pJavaScriptSource, pDependencies, pExoticRequireStrings = []) =>
   extractAMDDeps(
     getASTFromSource({ source: pJavaScriptSource, extension: ".js" }),
     pDependencies,

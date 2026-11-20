@@ -4,10 +4,7 @@ import tryImport from "semver-try-require";
 import meta from "../../meta.js";
 
 /** @type {import('@swc/core/Visitor')} */
-const { Visitor } = await tryImport(
-  "@swc/core/Visitor.js",
-  meta.supportedTranspilers.swc
-);
+const { Visitor } = await tryImport("@swc/core/Visitor.js", meta.supportedTranspilers.swc);
 
 function pryStringsFromArguments(pArguments) {
   let lReturnValue = null;
@@ -19,8 +16,7 @@ function pryStringsFromArguments(pArguments) {
     // @swc/core@1.2.159 and before: cooked.value.
     // @swc/core@1.2.160 and after: just cooked
     lReturnValue =
-      pArguments[0].expression.quasis[0].cooked.value ||
-      pArguments[0].expression.quasis[0].cooked;
+      pArguments[0].expression.quasis[0].cooked.value || pArguments[0].expression.quasis[0].cooked;
   }
   /* c8 ignore stop */
 
@@ -38,9 +34,7 @@ function isPlaceholderlessTemplateLiteral(pArgument) {
 function argumentsAreUsable(pArguments) {
   return (
     pArguments.length > 0 &&
-    ["StringLiteral", "TemplateLiteral"].includes(
-      pArguments[0].expression.type
-    ) &&
+    ["StringLiteral", "TemplateLiteral"].includes(pArguments[0].expression.type) &&
     (!(pArguments[0].expression.type === "TemplateLiteral") ||
       isPlaceholderlessTemplateLiteral(pArguments[0]))
   );
@@ -209,7 +203,7 @@ export default Visitor
 
         // using "window.require" as an exotic require string...
         this.lResult = this.lResult.concat(
-          extractExoticMemberCallExpression(pNode, this.lExoticRequireStrings)
+          extractExoticMemberCallExpression(pNode, this.lExoticRequireStrings),
         );
 
         return super.visitCallExpression(pNode);

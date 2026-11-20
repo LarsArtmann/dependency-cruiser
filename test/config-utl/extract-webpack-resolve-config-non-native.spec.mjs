@@ -13,12 +13,7 @@ describe("[I] config-utl/extract-webpack-resolve-config - non-native formats", (
     let lThrown = false;
     try {
       await loadResolveConfig(
-        join(
-          __dirname,
-          "__mocks__",
-          "webpackconfig",
-          "webpack.config.unknown-extension",
-        ),
+        join(__dirname, "__mocks__", "webpackconfig", "webpack.config.unknown-extension"),
       );
     } catch (_pError) {
       lThrown = true;
@@ -29,9 +24,7 @@ describe("[I] config-utl/extract-webpack-resolve-config - non-native formats", (
   it("throws an error with suggested modules when there's a known loader for the extension, but it isn't installed (livescript)", async () => {
     let lThrownError = "none";
     try {
-      await loadResolveConfig(
-        join(__dirname, "__mocks__", "webpackconfig", "webpack.config.ls"),
-      );
+      await loadResolveConfig(join(__dirname, "__mocks__", "webpackconfig", "webpack.config.ls"));
     } catch (pError) {
       lThrownError = pError.toString();
     }
@@ -44,9 +37,7 @@ describe("[I] config-utl/extract-webpack-resolve-config - non-native formats", (
 
     let lThrownError = "none";
     try {
-      await loadResolveConfig(
-        join(__dirname, "__mocks__", "webpackconfig", "webpack.config.yml"),
-      );
+      await loadResolveConfig(join(__dirname, "__mocks__", "webpackconfig", "webpack.config.yml"));
     } catch (pError) {
       lThrownError = pError.toString();
     }

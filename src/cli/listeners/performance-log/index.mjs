@@ -12,12 +12,7 @@ function getHeaderWriter(pStream, pMaxLevel) {
 function getProgressWriter(pStream, pState, pMaxLevel) {
   return (pMessage, pOptions) => {
     const lOptions = { level: SUMMARY, ...pOptions };
-    const lProgressLine = getProgressLine(
-      pMessage,
-      pState,
-      lOptions.level,
-      pMaxLevel
-    );
+    const lProgressLine = getProgressLine(pMessage, pState, lOptions.level, pMaxLevel);
     pStream.write(lProgressLine);
   };
 }
@@ -32,7 +27,7 @@ function getEndWriter(pStream, pState, pMaxLevel) {
 export default function setUpPerformanceLogListener(
   pEventEmitter,
   pMaxLevel = INFO,
-  pStream = process.stderr
+  pStream = process.stderr,
 ) {
   let lState = {
     previousMessage: "nodejs starting",

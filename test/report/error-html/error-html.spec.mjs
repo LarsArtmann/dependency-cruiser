@@ -72,10 +72,7 @@ describe("[I] report/error-html", () => {
       />src\/schema\/baseline-violations\.schema\.js<\/a><\/td>[^<]*<td><\/td>/,
     );
     // cycles as cycles in the 'to' column:
-    match(
-      lResult.output,
-      /src\/extract\/transpile &rightarrow;<br\/>src\/extract\/parse/,
-    );
+    match(lResult.output, /src\/extract\/transpile &rightarrow;<br\/>src\/extract\/parse/);
     // metrics violations with the 'instability' for the involved modules in:
     match(
       lResult.output,

@@ -15,18 +15,13 @@ const requireJSON = createRequireJSON(import.meta.url);
 
 const amdFixtures = requireJSON("./__fixtures__/amd.json");
 const amdBangRequirejs = requireJSON("./__fixtures__/amd-bang-requirejs.json");
-const amdBangCJSWrapper = requireJSON(
-  "./__fixtures__/amd-bang-CJSWrapper.json",
-);
+const amdBangCJSWrapper = requireJSON("./__fixtures__/amd-bang-CJSWrapper.json");
 
 let symlinkDirectory = join(__dirname, "__mocks__", "symlinked");
 
 /* eslint-disable mocha/no-top-level-hooks */
 before((pCallback) => {
-  symlinkDir(
-    join(__dirname, "__mocks__", "symlinkTarget"),
-    symlinkDirectory,
-  ).then(
+  symlinkDir(join(__dirname, "__mocks__", "symlinkTarget"), symlinkDirectory).then(
     () => pCallback(),
     (pError) => pCallback(pError),
   );
@@ -48,27 +43,17 @@ describe("[I] extract/getDependencies - AMD - ", () => {
 describe("[I] extract/getDependencies - AMD - with bangs", () => {
   it("splits extracts the module part of the plugin + module - regular requirejs", async () => {
     const lOptions = normalizeCruiseOptions({ moduleSystems: ["amd"] });
-    const lResolveOptions = await normalizeResolveOptions(
-      { bustTheCache: true },
-      lOptions,
-    );
+    const lResolveOptions = await normalizeResolveOptions({ bustTheCache: true }, lOptions);
 
     deepEqual(
-      getDependencies(
-        "test/extract/__mocks__/amd-bangs/root_one.js",
-        lOptions,
-        lResolveOptions,
-      ),
+      getDependencies("test/extract/__mocks__/amd-bangs/root_one.js", lOptions, lResolveOptions),
       amdBangRequirejs,
     );
   });
 
   it("splits bang!./blabla into bang and ./blabla - CommonJS wrapper", async () => {
     const lOptions = normalizeCruiseOptions({ moduleSystems: ["amd"] });
-    const lResolveOptions = await normalizeResolveOptions(
-      { bustTheCache: true },
-      lOptions,
-    );
+    const lResolveOptions = await normalizeResolveOptions({ bustTheCache: true }, lOptions);
 
     deepEqual(
       getDependencies(

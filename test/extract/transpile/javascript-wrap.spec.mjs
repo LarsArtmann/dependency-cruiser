@@ -9,9 +9,7 @@ describe("[I] javascript transpiler", () => {
 
   it("'transpiles' jsx", () => {
     equal(
-      wrap.transpile(
-        readFileSync("./test/extract/transpile/__mocks__/jsx.jsx", "utf8"),
-      ),
+      wrap.transpile(readFileSync("./test/extract/transpile/__mocks__/jsx.jsx", "utf8")),
 
       readFileSync("./test/extract/transpile/__fixtures__/jsx.js", "utf8"),
     );
@@ -19,9 +17,7 @@ describe("[I] javascript transpiler", () => {
 
   it("transpiles mjs", () => {
     equal(
-      wrap.transpile(
-        readFileSync("./test/extract/transpile/__mocks__/mjs.mjs", "utf8"),
-      ),
+      wrap.transpile(readFileSync("./test/extract/transpile/__mocks__/mjs.mjs", "utf8")),
 
       readFileSync("./test/extract/transpile/__fixtures__/mjs.js", "utf8"),
     );

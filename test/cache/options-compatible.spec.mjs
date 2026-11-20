@@ -25,10 +25,7 @@ describe("[U] cache/options-compatible - optionIsCompatible", () => {
 
   it("if the old option exists, the new one is compatible when it's _exactly_ the same", () => {
     equal(
-      optionIsCompatible(
-        { path: ["aap", "noot", "mies"] },
-        { path: ["aap", "noot", "mies"] },
-      ),
+      optionIsCompatible({ path: ["aap", "noot", "mies"] }, { path: ["aap", "noot", "mies"] }),
       true,
     );
   });
@@ -38,13 +35,7 @@ describe("[U] cache/options-compatible - optionIsCompatible", () => {
   });
 
   it("if the old option exists, the new one is _not_ compatible when it isn't exactly the same", () => {
-    equal(
-      optionIsCompatible(
-        { path: ["aap", "noot", "mies"] },
-        { path: ["aap", "mies"] },
-      ),
-      false,
-    );
+    equal(optionIsCompatible({ path: ["aap", "noot", "mies"] }, { path: ["aap", "mies"] }), false);
   });
 
   it("if the old option equals false and the new one is as well, they're compatible", () => {
@@ -70,10 +61,7 @@ describe("[U] cache/options-compatible - filterOptionIsCompatible", () => {
   });
 
   it("if the old (filter) option is null, the new one is compatible, whatever it is", () => {
-    equal(
-      filterOptionIsCompatible(null, { path: ["aap", "noot", "mies"] }),
-      true,
-    );
+    equal(filterOptionIsCompatible(null, { path: ["aap", "noot", "mies"] }), true);
   });
 
   it("if the old (filter) option exists, the new one is compatible when it's _exactly_ the same", () => {
@@ -87,18 +75,12 @@ describe("[U] cache/options-compatible - filterOptionIsCompatible", () => {
   });
 
   it("if the old (filter) option exists, the new one is _not_ compatible when it doesn't exist", () => {
-    equal(
-      filterOptionIsCompatible({ path: ["aap", "noot", "mies"] }, null),
-      false,
-    );
+    equal(filterOptionIsCompatible({ path: ["aap", "noot", "mies"] }, null), false);
   });
 
   it("if the old (filter) option exists, the new one is _not_ compatible when it isn't exactly the same", () => {
     equal(
-      filterOptionIsCompatible(
-        { path: ["aap", "noot", "mies"] },
-        { path: ["aap", "mies"] },
-      ),
+      filterOptionIsCompatible({ path: ["aap", "noot", "mies"] }, { path: ["aap", "mies"] }),
       false,
     );
   });
@@ -118,10 +100,7 @@ describe("[U] cache/options-compatible - includeOnlyIsCompatible", () => {
   });
 
   it("if the old filter doesn't exist, the new one is compatible, whatever it is", () => {
-    equal(
-      includeOnlyIsCompatible(null, { path: ["aap", "noot", "mies"] }),
-      true,
-    );
+    equal(includeOnlyIsCompatible(null, { path: ["aap", "noot", "mies"] }), true);
   });
 
   it("if the old filter exists, the new one is compatible when it's _exactly_ the same", () => {
@@ -226,14 +205,8 @@ describe("[U] cache/options-compatible - cacheOptionIsCompatible", () => {
     );
   });
   it("returns false when one cache option is an object and the other one isn't", () => {
-    equal(
-      cacheOptionIsCompatible(true, { folder: "x", strategy: "metadata" }),
-      false,
-    );
-    equal(
-      cacheOptionIsCompatible("x", { folder: "x", strategy: "metadata" }),
-      false,
-    );
+    equal(cacheOptionIsCompatible(true, { folder: "x", strategy: "metadata" }), false);
+    equal(cacheOptionIsCompatible("x", { folder: "x", strategy: "metadata" }), false);
   });
 });
 

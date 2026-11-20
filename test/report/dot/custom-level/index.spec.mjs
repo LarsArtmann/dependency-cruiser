@@ -19,10 +19,7 @@ const consolidatedDot = readFileSync(
   join(fixturesFolder, "dependency-cruiser-2020-01-25.dot"),
   "utf8",
 );
-const consolidatedOrphansDot = readFileSync(
-  join(fixturesFolder, "orphans.dot"),
-  "utf8",
-);
+const consolidatedOrphansDot = readFileSync(join(fixturesFolder, "orphans.dot"), "utf8");
 const consolidatedRxJs = readFileSync(join(fixturesFolder, "rxjs.dot"), "utf8");
 
 describe("[I] report/dot/custom-level reporter", () => {

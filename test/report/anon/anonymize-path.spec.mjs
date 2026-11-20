@@ -25,20 +25,11 @@ describe("[U] report/anon/anonymizePath", () => {
   it("repeat calls with similar paths yield similar anon paths", () => {
     const lWords = ["aap", "noot", "mies", "wim", "zus", "jet", "heide"];
 
-    equal(
-      anonymizePath("src/tien/kleine/geitjes/index.ts", lWords),
-      "src/aap/noot/mies/index.ts",
-    );
+    equal(anonymizePath("src/tien/kleine/geitjes/index.ts", lWords), "src/aap/noot/mies/index.ts");
 
-    equal(
-      anonymizePath("src/tien/kleine/geitjes/tien.ts", lWords),
-      "src/aap/noot/mies/aap.ts",
-    );
+    equal(anonymizePath("src/tien/kleine/geitjes/tien.ts", lWords), "src/aap/noot/mies/aap.ts");
 
-    equal(
-      anonymizePath("shwoop/tien/grote/geiten/index.ts", lWords),
-      "wim/aap/zus/jet/index.ts",
-    );
+    equal(anonymizePath("shwoop/tien/grote/geiten/index.ts", lWords), "wim/aap/zus/jet/index.ts");
 
     equal(
       anonymizePath("test/tien/kleine/geitjes/tien.spec.ts", lWords),

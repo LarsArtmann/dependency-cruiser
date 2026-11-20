@@ -12,19 +12,14 @@ function doMagic(pCruiseResult) {
 
     lReturnValue = {
       minDependentsPerModule: lDependentCounts[0] || 0,
-      maxDependentsPerModule:
-        lDependentCounts[Math.max(lDependentCounts.length - 1, 0)] || 0,
+      maxDependentsPerModule: lDependentCounts[Math.max(lDependentCounts.length - 1, 0)] || 0,
       meanDependentsPerModule:
         lDependentCounts.reduce((pAll, pCurrent) => pAll + pCurrent, 0) /
         pCruiseResult.summary.totalCruised,
       medianDependentsPerModule:
-        lDependentCounts[
-          Math.max(0, Math.floor(lDependentCounts.length * MEDIAN))
-        ],
+        lDependentCounts[Math.max(0, Math.floor(lDependentCounts.length * MEDIAN))],
       p75DependentsPerModule:
-        lDependentCounts[
-          Math.max(0, Math.floor(lDependentCounts.length * P75))
-        ],
+        lDependentCounts[Math.max(0, Math.floor(lDependentCounts.length * P75))],
     };
   }
   return lReturnValue;
@@ -45,19 +40,13 @@ function samplePluginReporter(pCruiseResult) {
     moduleCount: pCruiseResult.summary.totalCruised,
     dependencyCount: pCruiseResult.summary.totalDependenciesCruised,
     minDependenciesPerModule: lDependencyCounts[0] || 0,
-    maxDependenciesPerModule:
-      lDependencyCounts[Math.max(lDependencyCounts.length - 1, 0)] || 0,
+    maxDependenciesPerModule: lDependencyCounts[Math.max(lDependencyCounts.length - 1, 0)] || 0,
     meanDependenciesPerModule:
-      pCruiseResult.summary.totalDependenciesCruised /
-      pCruiseResult.summary.totalCruised,
+      pCruiseResult.summary.totalDependenciesCruised / pCruiseResult.summary.totalCruised,
     medianDependenciesPerModule:
-      lDependencyCounts[
-        Math.max(0, Math.floor(lDependencyCounts.length * MEDIAN))
-      ],
+      lDependencyCounts[Math.max(0, Math.floor(lDependencyCounts.length * MEDIAN))],
     p75DependenciesPerModule:
-      lDependencyCounts[
-        Math.max(0, Math.floor(lDependencyCounts.length * P75))
-      ],
+      lDependencyCounts[Math.max(0, Math.floor(lDependencyCounts.length * P75))],
     ...doMagic(pCruiseResult),
   };
 }
@@ -73,10 +62,6 @@ function samplePluginReporter(pCruiseResult) {
  *      exitCode: 0
  */
 module.exports = (pCruiseResult) => ({
-  output: JSON.stringify(
-    samplePluginReporter(pCruiseResult),
-    null,
-    DEFAULT_JSON_INDENT,
-  ),
+  output: JSON.stringify(samplePluginReporter(pCruiseResult), null, DEFAULT_JSON_INDENT),
   exitCode: 0,
 });

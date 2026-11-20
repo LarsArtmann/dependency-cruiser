@@ -37,7 +37,7 @@ function matchesReachableRule(pRule, pModule) {
       (pReachable) =>
         pReachable.asDefinedInRule === pRule.name &&
         // @ts-expect-error the 'has' above ensures the 'to.reachable' exists
-        pReachable.value === pRule.to.reachable
+        pReachable.value === pRule.to.reachable,
     );
     if (lReachableRecord) {
       const lGroups = extractGroups(pRule.from, lReachableRecord.matchedFrom);
@@ -71,8 +71,8 @@ function matchesReachesRule(pRule, pModule) {
         pReaches.modules.some(
           (pReachesModule) =>
             matchers.toModulePath(pRule, pReachesModule) &&
-            matchers.toModulePathNot(pRule, pReachesModule)
-        )
+            matchers.toModulePathNot(pRule, pReachesModule),
+        ),
     )
   );
 }
@@ -86,7 +86,7 @@ function dependentsCountsMatch(pRule, pDependents) {
   const lMatchingDependentsCount = pDependents.filter(
     (pDependent) =>
       Boolean(!pRule.from.path || pDependent.match(pRule.from.path)) &&
-      Boolean(!pRule.from.pathNot || !pDependent.match(pRule.from.pathNot))
+      Boolean(!pRule.from.pathNot || !pDependent.match(pRule.from.pathNot)),
   ).length;
   return (
     (!pRule.module.numberOfDependentsLessThan ||
@@ -104,8 +104,7 @@ function dependentsCountsMatch(pRule, pDependents) {
  */
 function matchesDependentsRule(pRule, pModule) {
   if (
-    (has(pModule, "dependents") &&
-      has(pRule, "module.numberOfDependentsLessThan")) ||
+    (has(pModule, "dependents") && has(pRule, "module.numberOfDependentsLessThan")) ||
     has(pRule, "module.numberOfDependentsMoreThan")
   ) {
     return (
@@ -141,8 +140,7 @@ function match(pModule) {
  * @param {import("../../types/rule-set.js").IAnyRuleType} pRule
  * @returns boolean
  */
-const isInteresting = (pRule) =>
-  isModuleOnlyRule(pRule) && !isFolderScope(pRule);
+const isInteresting = (pRule) => isModuleOnlyRule(pRule) && !isFolderScope(pRule);
 
 export default {
   matchesOrphanRule,

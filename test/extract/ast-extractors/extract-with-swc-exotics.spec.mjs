@@ -4,10 +4,7 @@ import extractWithSwc from "./extract-with-swc.utl.mjs";
 describe("[U] ast-extractors/extract-swc - exotics", () => {
   it("doesn't detects 'exotic' dependencies when no exoticRequireStrings were passed", () => {
     deepEqual(
-      extractWithSwc(
-        "const want = require; const yo = want('./required-with-want');",
-        [],
-      ),
+      extractWithSwc("const want = require; const yo = want('./required-with-want');", []),
       [],
     );
   });
@@ -32,10 +29,9 @@ describe("[U] ast-extractors/extract-swc - exotics", () => {
 
   it("detects dependencies declared with member expression passed as exoticRequireStrings", () => {
     deepEqual(
-      extractWithSwc(
-        "const yo = window.require('./required-with-window-require')",
-        ["window.require"],
-      ),
+      extractWithSwc("const yo = window.require('./required-with-window-require')", [
+        "window.require",
+      ]),
       [
         {
           module: "./required-with-window-require",
@@ -50,10 +46,9 @@ describe("[U] ast-extractors/extract-swc - exotics", () => {
 
   it("ignores dependencies declared with member expressions that are not passed as exoticRequireStrings", () => {
     deepEqual(
-      extractWithSwc(
-        "const yo = window.require('./required-with-window-require')",
-        ["document.want"],
-      ),
+      extractWithSwc("const yo = window.require('./required-with-window-require')", [
+        "document.want",
+      ]),
       [],
     );
   });

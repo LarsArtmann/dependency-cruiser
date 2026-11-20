@@ -34,20 +34,11 @@ describe("[U] cli/init-config/environment-helpers - hasTestsWithinSource", () =>
   });
 
   it("When all test directories are also in the source directory array - tests are in the source", () => {
-    equal(
-      hasTestsWithinSource(["src", "lib"], ["bin", "src", "types", "lib"]),
-      true,
-    );
+    equal(hasTestsWithinSource(["src", "lib"], ["bin", "src", "types", "lib"]), true);
   });
 
   it("When only a part of  test directories are also in the source directory array - tests not in the source (for now)", () => {
-    equal(
-      hasTestsWithinSource(
-        ["src", "lib", "spec"],
-        ["bin", "src", "types", "lib"],
-      ),
-      false,
-    );
+    equal(hasTestsWithinSource(["src", "lib", "spec"], ["bin", "src", "types", "lib"]), false);
   });
 });
 

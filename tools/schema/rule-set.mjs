@@ -152,8 +152,7 @@ export default {
         },
         comment: {
           type: "string",
-          description:
-            "You can use this field to document why the rule is there.",
+          description: "You can use this field to document why the rule is there.",
         },
         from: {
           $ref: "#/definitions/FromRestrictionType",

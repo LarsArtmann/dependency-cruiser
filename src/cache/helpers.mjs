@@ -100,11 +100,9 @@ export function hasInterestingExtension(pExtensions) {
  */
 export function changeHasInterestingExtension(pExtensions) {
   return (pChange) => {
-    const lNameHasInterestingExtension = hasInterestingExtension(pExtensions)(
-      pChange.name
-    );
+    const lNameHasInterestingExtension = hasInterestingExtension(pExtensions)(pChange.name);
     const lOldNameHasInterestingExtension = Boolean(
-      pChange.oldName && hasInterestingExtension(pExtensions)(pChange.oldName)
+      pChange.oldName && hasInterestingExtension(pExtensions)(pChange.oldName),
     );
     return lNameHasInterestingExtension || lOldNameHasInterestingExtension;
   };
@@ -127,9 +125,7 @@ const DEFAULT_INTERESTING_CHANGE_TYPES = new Set([
  */
 export function isInterestingChangeType(pInterestingChangeTypes) {
   return (pChange) =>
-    (pInterestingChangeTypes ?? DEFAULT_INTERESTING_CHANGE_TYPES).has(
-      pChange.changeType
-    );
+    (pInterestingChangeTypes ?? DEFAULT_INTERESTING_CHANGE_TYPES).has(pChange.changeType);
 }
 
 /**

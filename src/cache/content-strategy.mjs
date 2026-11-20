@@ -34,10 +34,8 @@ function refreshChanges(pChanges, pModules) {
   return pChanges.filter(
     (pChange) =>
       !pModules.some(
-        (pModule) =>
-          pModule.source === pChange.name &&
-          pModule.checksum === pChange.checksum
-      )
+        (pModule) => pModule.source === pChange.name && pModule.checksum === pChange.checksum,
+      ),
   );
 }
 
@@ -62,15 +60,14 @@ export default class ContentStrategy {
     };
     return {
       SHA1: "unknown-in-content-cache-strategy",
-      changes:
-        /** @type {import("../../types/dependency-cruiser.js").IRevisionChange[]} */ (
-          lOptions.diffListFn(pDirectory, pCachedCruiseResult, {
-            baseDir: lOptions.baseDir,
-            extensions: lOptions.extensions,
-            includeOnly: pCruiseOptions.includeOnly,
-            exclude: pCruiseOptions.exclude,
-          })
-        ).filter(isInterestingChangeType(lOptions.interestingChangeTypes)),
+      changes: /** @type {import("../../types/dependency-cruiser.js").IRevisionChange[]} */ (
+        lOptions.diffListFn(pDirectory, pCachedCruiseResult, {
+          baseDir: lOptions.baseDir,
+          extensions: lOptions.extensions,
+          includeOnly: pCruiseOptions.includeOnly,
+          exclude: pCruiseOptions.exclude,
+        })
+      ).filter(isInterestingChangeType(lOptions.interestingChangeTypes)),
     };
   }
 
@@ -82,15 +79,12 @@ export default class ContentStrategy {
   revisionDataEqual(pExistingRevisionData, pNewRevisionData) {
     return Boolean(
       pExistingRevisionData &&
-        pNewRevisionData &&
-        // Even though we don't really have a SHA1, it might be the previous version
-        // of the cache did, e.g. because it was rendered with the metadata cache
-        // strategy. In that case the SHA1 comparison is a reliable, fast bailout.
-        pExistingRevisionData.SHA1 === pNewRevisionData.SHA1 &&
-        isDeepStrictEqual(
-          pExistingRevisionData.changes,
-          pNewRevisionData.changes
-        )
+      pNewRevisionData &&
+      // Even though we don't really have a SHA1, it might be the previous version
+      // of the cache did, e.g. because it was rendered with the metadata cache
+      // strategy. In that case the SHA1 comparison is a reliable, fast bailout.
+      pExistingRevisionData.SHA1 === pNewRevisionData.SHA1 &&
+      isDeepStrictEqual(pExistingRevisionData.changes, pNewRevisionData.changes),
     );
   }
 
@@ -101,7 +95,7 @@ export default class ContentStrategy {
    */
   prepareRevisionDataForSaving(pCruiseResult, pRevisionData) {
     const lModulesWithCheckSum = pCruiseResult.modules.map(
-      addCheckSumToModule(pCruiseResult.summary.optionsUsed.baseDir)
+      addCheckSumToModule(pCruiseResult.summary.optionsUsed.baseDir),
     );
     const lRevisionData = {
       ...pRevisionData,

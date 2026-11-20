@@ -20,9 +20,6 @@ describe("[U] graph-utl/add-focus", () => {
     deepEqual(addFocus($input, { path: "^src/main" }), focusOnMainDepthOne);
   });
   it("mangles the modules to focus on ^src/main if prodded with a depth of two", () => {
-    deepEqual(
-      addFocus($input, { path: "^src/main", depth: 2 }),
-      focusOnMainDepthTwo,
-    );
+    deepEqual(addFocus($input, { path: "^src/main", depth: 2 }), focusOnMainDepthTwo);
   });
 });

@@ -13,11 +13,7 @@ async function processExtends(pReturnValue, pAlreadyVisited, pBaseDirectory) {
   if (typeof lReturnValue.extends === "string") {
     lReturnValue = mergeConfigs(
       lReturnValue,
-      await extractDepcruiseConfig(
-        lReturnValue.extends,
-        pAlreadyVisited,
-        pBaseDirectory
-      )
+      await extractDepcruiseConfig(lReturnValue.extends, pAlreadyVisited, pBaseDirectory),
     );
   }
 
@@ -26,7 +22,7 @@ async function processExtends(pReturnValue, pAlreadyVisited, pBaseDirectory) {
       lReturnValue = mergeConfigs(
         lReturnValue,
         // eslint-disable-next-line no-await-in-loop
-        await extractDepcruiseConfig(lExtends, pAlreadyVisited, pBaseDirectory)
+        await extractDepcruiseConfig(lExtends, pAlreadyVisited, pBaseDirectory),
       );
     }
   }
@@ -54,7 +50,7 @@ async function processExtends(pReturnValue, pAlreadyVisited, pBaseDirectory) {
 export default async function extractDepcruiseConfig(
   pConfigFileName,
   pAlreadyVisited = new Set(),
-  pBaseDirectory = process.cwd()
+  pBaseDirectory = process.cwd(),
 ) {
   const lResolvedFileName = resolve(
     pConfigFileName,
@@ -63,17 +59,15 @@ export default async function extractDepcruiseConfig(
       {
         extensions: [".js", ".json", ".cjs", ".mjs"],
       },
-      {}
+      {},
     ),
-    "cli"
+    "cli",
   );
   const lBaseDirectory = dirname(lResolvedFileName);
 
   if (pAlreadyVisited.has(lResolvedFileName)) {
     throw new Error(
-      `config is circular - ${[...pAlreadyVisited].join(
-        " -> "
-      )} -> ${lResolvedFileName}.\n`
+      `config is circular - ${[...pAlreadyVisited].join(" -> ")} -> ${lResolvedFileName}.\n`,
     );
   }
   pAlreadyVisited.add(lResolvedFileName);
@@ -81,11 +75,7 @@ export default async function extractDepcruiseConfig(
   let lReturnValue = await readConfig(lResolvedFileName);
 
   if (has(lReturnValue, "extends")) {
-    lReturnValue = await processExtends(
-      lReturnValue,
-      pAlreadyVisited,
-      lBaseDirectory
-    );
+    lReturnValue = await processExtends(lReturnValue, pAlreadyVisited, lBaseDirectory);
   }
 
   return lReturnValue;

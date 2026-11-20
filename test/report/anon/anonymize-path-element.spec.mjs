@@ -23,20 +23,12 @@ describe("[U] report/anon/anonymizePathElement - uncached", () => {
   });
 
   it("returns the passed string when it does not match the whitelist", () => {
-    equal(
-      anonymizePathElement("thing", ["aap", "noot"], /^packages?$/, false),
-      "aap",
-    );
+    equal(anonymizePathElement("thing", ["aap", "noot"], /^packages?$/, false), "aap");
   });
 
   it("only replaces the string up till the fist dot", () => {
     equal(
-      anonymizePathElement(
-        "thing.spec.js",
-        ["aap", "noot"],
-        /^packages?$/,
-        false,
-      ),
+      anonymizePathElement("thing.spec.js", ["aap", "noot"], /^packages?$/, false),
       "aap.spec.js",
     );
   });

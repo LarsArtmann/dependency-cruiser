@@ -6,14 +6,12 @@ export function findFolderByName(pAllFolders, pName) {
 }
 
 export function getAfferentCouplings(pModule, pDirname) {
-  return pModule.dependents.filter(
-    (pDependent) => !pDependent.startsWith(pDirname.concat(sep))
-  );
+  return pModule.dependents.filter((pDependent) => !pDependent.startsWith(pDirname.concat(sep)));
 }
 
 export function getEfferentCouplings(pModule, pDirname) {
   return pModule.dependencies.filter(
-    (pDependency) => !pDependency.resolved.startsWith(pDirname.concat(sep))
+    (pDependency) => !pDependency.resolved.startsWith(pDirname.concat(sep)),
   );
 }
 

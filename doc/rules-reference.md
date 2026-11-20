@@ -131,19 +131,19 @@ same algorithm node uses, which means a.o.
 
 #### How rules are merged
 
-- `allowed` rules  
+- `allowed` rules\
   Dependency-cruiser concatenates `allowed` rules from the extends, and de-duplicates
   them.
-- `forbidden` and `required` rules  
+- `forbidden` and `required` rules\
   For `forbidden` and `required` rules it uses the same approach, except when the
   rules have a name, in which case the rule with the same name in the current file
   gets merged into the one from extends, where attributes from the current file
   win.
   This allows you to override only one attribute, e.g. the severity
-- `allowedSeverity`  
+- `allowedSeverity`\
   If there's an `allowedSeverity` in the current file, it wins. If neither file
   has an `allowedSeverity` dependency-cruiser uses _warn_ as a default
-- `options`  
+- `options`\
   `options` get the Object.assign treatment - where the option in the current
   file wins.
 - If there's more than one path in extends, they get merged into the current file
@@ -341,10 +341,10 @@ the same folder to be matched.
 
 To achieve this you'll need to do two things:
 
-- In the `from` of your rule:  
+- In the `from` of your rule:\
   Make sure the part of the `path` you want to be matched is between brackets.
   Like so: `"^src/([^/]+)/.+"`
-- In the `to` part of your rule:  
+- In the `to` part of your rule:\
   You can reference the part matched between brackets by using `$1` in `path`
   and `pathNot` rules. Like so: `"pathNot": "^src/$1/.+".`
 - It is possible to use more than one group per rule as well. E.g. this
@@ -387,10 +387,10 @@ you'd specify a rule like this to prevent accidents in the "forbidden" section:
 This will correctly flag relations from one folder to another, but also
 relations _within_ folders. It's possible to get around that by specifying it
 for each folder explicitly, leaving the current 'from' folder from the to
-list e.g.  
-_from: search, to: upsell|check-out|view-trip|check-in,_  
-_from: upsell, to: search|check-out|view-trip|check-in,_  
- _..._
+list e.g.\
+_from: search, to: upsell|check-out|view-trip|check-in,_\
+_from: upsell, to: search|check-out|view-trip|check-in,_\
+_..._
 
 That'll be heavy maintenance though; especially when your
 business components breed like a litter of rabbits. In stead, you can use
@@ -545,7 +545,6 @@ Here's a rule snippet that will detect these for you:
         }
     ]
 }
-
 ```
 
 With this rule enabled, the unreachable rules jump out immediately. Both in the output of the `err` reporter
@@ -595,7 +594,7 @@ happens:
   reachable rules apart - it will be for you as well :-).
 - Different from other rules, rules with a `reachable` attribute can only have
   - `path` and `pathNot` in the `from` part of the rule
-  - `path` and `pathNot` alongside the `reachable` in the `to` part of the rule  
+  - `path` and `pathNot` alongside the `reachable` in the `to` part of the rule\
     (these limitations might get lifted somewhere in the future)
 
 ### rules on dependents - `numberOfDependentsLessThan`

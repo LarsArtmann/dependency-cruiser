@@ -2,14 +2,7 @@
 module.exports = {
   options: {
     doNotFollow: {
-      dependencyTypes: [
-        "npm",
-        "npm-dev",
-        "npm-optional",
-        "npm-peer",
-        "npm-bundled",
-        "npm-no-pkg",
-      ],
+      dependencyTypes: ["npm", "npm-dev", "npm-optional", "npm-peer", "npm-bundled", "npm-no-pkg"],
     },
 
     includeOnly: "^packages",

@@ -26,17 +26,14 @@ describe("[I] cache/cache - readCache", () => {
 
   it("returns the contents of the cache when trying to read from an existing, valid json", async () => {
     const lCache = new Cache();
-    deepEqual(
-      await lCache.read("test/cache/__mocks__/cache/valid-minimal-cache"),
-      {
-        modules: [],
-        summary: {},
-        revisionData: {
-          SHA1: "26fc7183127945393f77c8559f28bf623babe17f",
-          changes: [],
-        },
+    deepEqual(await lCache.read("test/cache/__mocks__/cache/valid-minimal-cache"), {
+      modules: [],
+      summary: {},
+      revisionData: {
+        SHA1: "26fc7183127945393f77c8559f28bf623babe17f",
+        changes: [],
       },
-    );
+    });
   });
 });
 
@@ -89,10 +86,7 @@ describe("[I] cache/cache - writeCache", () => {
 });
 
 describe("[I] cache/cache - canServeFromCache", () => {
-  const lOriginalCacheFolder = join(
-    OUTPUTS_FOLDER,
-    "serve-from-cache-compatible",
-  );
+  const lOriginalCacheFolder = join(OUTPUTS_FOLDER, "serve-from-cache-compatible");
   /** @type import("../..").ICruiseResult */
   const lMinimalCruiseResult = {
     modules: [],
@@ -167,10 +161,7 @@ describe("[I] cache/cache - canServeFromCache", () => {
   });
 
   it("returns false when cache written & revision data equal & options incompatible", async () => {
-    const lCacheFolder = join(
-      OUTPUTS_FOLDER,
-      "serve-from-cache-options-incompatible",
-    );
+    const lCacheFolder = join(OUTPUTS_FOLDER, "serve-from-cache-options-incompatible");
     const lCache = new Cache();
     const lFound = await lCache.canServeFromCache(
       {

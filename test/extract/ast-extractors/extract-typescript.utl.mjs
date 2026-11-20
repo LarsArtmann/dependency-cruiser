@@ -2,7 +2,4 @@ import extractTypescript from "../../../src/extract/ast-extractors/extract-types
 import { getASTFromSource } from "../../../src/extract/parse/to-typescript-ast.mjs";
 
 export default (pTypesScriptSource, pExoticRequireStrings = []) =>
-  extractTypescript(
-    getASTFromSource({ source: pTypesScriptSource }),
-    pExoticRequireStrings,
-  );
+  extractTypescript(getASTFromSource({ source: pTypesScriptSource }), pExoticRequireStrings);

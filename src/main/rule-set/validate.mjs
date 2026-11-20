@@ -21,9 +21,7 @@ const MAX_SAFE_REGEX_STAR_REPEAT_LIMIT = 10000;
 
 function validateAgainstSchema(pSchema, pConfiguration) {
   if (!ajv.validate(pSchema, pConfiguration)) {
-    throw new Error(
-      `The supplied configuration is not valid: ${ajv.errorsText()}.\n`
-    );
+    throw new Error(`The supplied configuration is not valid: ${ajv.errorsText()}.\n`);
   }
 }
 
@@ -56,15 +54,11 @@ function checkRuleSafety(pRule) {
 
   if (
     lRegexConditions.some(
-      (pCondition) => !safeRule(pRule, pCondition.section, pCondition.condition)
+      (pCondition) => !safeRule(pRule, pCondition.section, pCondition.condition),
     )
   ) {
     throw new Error(
-      `rule ${JSON.stringify(
-        pRule,
-        null,
-        ""
-      )} has an unsafe regular expression. Bailing out.\n`
+      `rule ${JSON.stringify(pRule, null, "")} has an unsafe regular expression. Bailing out.\n`,
     );
   }
 }

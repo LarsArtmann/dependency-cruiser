@@ -5,9 +5,7 @@ import render from "../../../src/report/html/index.mjs";
 import deps from "./__mocks__/cjs-no-dependency-valid.mjs";
 
 const elementFixture = readFileSync(
-  fileURLToPath(
-    new URL("__mocks__/cjs-no-dependency-valid.html", import.meta.url),
-  ),
+  fileURLToPath(new URL("__mocks__/cjs-no-dependency-valid.html", import.meta.url)),
   "utf8",
 );
 

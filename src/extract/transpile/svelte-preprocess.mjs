@@ -69,11 +69,7 @@ function styleReplacer(pMatch, pAttributes) {
   }
 }
 
-export default function preProcess(
-  pSource,
-  pTranspilerWrapper,
-  pTranspilerOptions,
-) {
+export default function preProcess(pSource, pTranspilerWrapper, pTranspilerOptions) {
   // regexes from
   // github.com/sveltejs/svelte/blob/67dea941bb1e61f0912ebd2257666b899c1ccefa/src/compiler/preprocess/index.ts#L165
   // eslint-disable-next-line security/detect-unsafe-regex
@@ -84,10 +80,7 @@ export default function preProcess(
   if (pTranspilerWrapper.isAvailable) {
     return (
       pSource
-        .replace(
-          lScriptRegex,
-          getSourceReplacer(pTranspilerWrapper.transpile, pTranspilerOptions),
-        )
+        .replace(lScriptRegex, getSourceReplacer(pTranspilerWrapper.transpile, pTranspilerOptions))
         // we don't regard styling in our dependency analysis, so we can remove
         // styles that (our instance of) svelte doesn't have pre-processors
         // installed for (e.g. sass/scss/postcss/sss/styl/stylus/...) and that

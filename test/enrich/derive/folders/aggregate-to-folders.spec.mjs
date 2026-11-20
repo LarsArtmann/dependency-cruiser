@@ -67,9 +67,7 @@ describe("[U] enrich/derive/folders/aggregate-to-folders - folder stability metr
           name: "src/folder",
           moduleCount: 1,
           dependents: [],
-          dependencies: [
-            { name: "src/other-folder", instability: 0, circular: false },
-          ],
+          dependencies: [{ name: "src/other-folder", instability: 0, circular: false }],
           afferentCouplings: 0,
           efferentCouplings: 1,
           instability: 1,
@@ -105,10 +103,7 @@ describe("[U] enrich/derive/folders/aggregate-to-folders - folder stability metr
         {
           source: "src/other-folder/uttensil.js",
           dependencies: [],
-          dependents: [
-            "src/folder/index.js",
-            "src/yet-another-folder/thing.js",
-          ],
+          dependents: ["src/folder/index.js", "src/yet-another-folder/thing.js"],
         },
         {
           source: "src/yet-another-folder/thing.js",

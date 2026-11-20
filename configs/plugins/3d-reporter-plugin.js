@@ -74,9 +74,7 @@ function formatFileName(pFileName) {
   return `${path.dirname(pFileName)}/<b>${path.basename(pFileName)}</b>`;
 }
 function formatDependency(pFrom, pTo) {
-  return `${formatFileName(pFrom)} ${figures.arrowRight}</br>${formatFileName(
-    pTo,
-  )}`;
+  return `${formatFileName(pFrom)} ${figures.arrowRight}</br>${formatFileName(pTo)}`;
 }
 
 /**

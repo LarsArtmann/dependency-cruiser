@@ -4,9 +4,9 @@ module.exports = {
     reporterOptions: {
       dot: {
         theme: {
-          replace: true
-        }
-      }
-    }
-  }
+          replace: true,
+        },
+      },
+    },
+  },
 };

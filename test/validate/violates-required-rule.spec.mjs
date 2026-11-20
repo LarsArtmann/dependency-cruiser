@@ -23,10 +23,7 @@ const GROUP_MATCHING_RULE = {
 };
 describe("[I] validate/violates-required-rule", () => {
   it("does not violate when the module does not match", () => {
-    equal(
-      violatesRequiredRule(SIMPLE_RULE, { source: "does not match" }),
-      false,
-    );
+    equal(violatesRequiredRule(SIMPLE_RULE, { source: "does not match" }), false);
   });
 
   it("violates when the module matches and there's no dependencies", () => {

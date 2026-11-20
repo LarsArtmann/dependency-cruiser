@@ -20,11 +20,11 @@ const TRANSPILER2AVAILABLE = {
   typescript: tryAvailable("typescript", meta.supportedTranspilers.typescript),
   "vue-template-compiler": tryAvailable(
     "vue-template-compiler",
-    meta.supportedTranspilers["vue-template-compiler"]
+    meta.supportedTranspilers["vue-template-compiler"],
   ),
   "@vue/compiler-sfc": tryAvailable(
     "@vue/compiler-sfc",
-    meta.supportedTranspilers["@vue/compiler-sfc"]
+    meta.supportedTranspilers["@vue/compiler-sfc"],
   ),
 };
 
@@ -42,8 +42,7 @@ export const EXTENSION2AVAILABLE = new Map([
   [".d.mts", TRANSPILER2AVAILABLE.typescript],
   [
     ".vue",
-    TRANSPILER2AVAILABLE["vue-template-compiler"] ||
-      TRANSPILER2AVAILABLE["@vue/compiler-sfc"],
+    TRANSPILER2AVAILABLE["vue-template-compiler"] || TRANSPILER2AVAILABLE["@vue/compiler-sfc"],
   ],
   [".svelte", TRANSPILER2AVAILABLE.svelte],
   [".ls", TRANSPILER2AVAILABLE.livescript],
@@ -74,12 +73,10 @@ function extensionIsAvailable(pExtension) {
  *
  * @type {IAvailableExtension[]}
  */
-export const allExtensions = Array.from(EXTENSION2AVAILABLE.keys()).map(
-  (pExtension) => ({
-    extension: pExtension,
-    available: extensionIsAvailable(pExtension),
-  })
-);
+export const allExtensions = Array.from(EXTENSION2AVAILABLE.keys()).map((pExtension) => ({
+  extension: pExtension,
+  available: extensionIsAvailable(pExtension),
+}));
 
 /**
  * an array of extensions that are 'scannable' (have a valid transpiler
@@ -87,9 +84,9 @@ export const allExtensions = Array.from(EXTENSION2AVAILABLE.keys()).map(
  *
  * @type {string[]}
  */
-export const scannableExtensions = Array.from(
-  EXTENSION2AVAILABLE.keys()
-).filter(extensionIsAvailable);
+export const scannableExtensions = Array.from(EXTENSION2AVAILABLE.keys()).filter(
+  extensionIsAvailable,
+);
 
 /**
  * returns an array of supported transpilers, with for each transpiler:

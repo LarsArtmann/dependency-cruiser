@@ -44,10 +44,7 @@ function anonymizeModules(pModules, pWordList) {
       source: anonymizePath(pModule.source, pWordList),
     };
     if (pModule.dependents) {
-      lReturnValue.dependents = anonymizePathArray(
-        pModule.dependents,
-        pWordList
-      );
+      lReturnValue.dependents = anonymizePathArray(pModule.dependents, pWordList);
     }
     if (pModule.reaches) {
       lReturnValue.reaches = anonymizeReaches(pModule.reaches, pWordList);
@@ -75,10 +72,7 @@ function anonymizeFolders(pFolders, pWordList) {
           name: anonymizePath(pDependency.name, pWordList),
         };
         if (lReturnDependencies.cycle) {
-          lReturnDependencies.cycle = anonymizePathArray(
-            pDependency.cycle,
-            pWordList
-          );
+          lReturnDependencies.cycle = anonymizePathArray(pDependency.cycle, pWordList);
         }
         return lReturnDependencies;
       });
@@ -120,10 +114,7 @@ function anonymize(pResults, pWordList) {
   if (lResults.folders) {
     lResults.folders = anonymizeFolders(lResults.folders, pWordList);
   }
-  lResults.summary.violations = anonymizeViolations(
-    lResults.summary.violations,
-    pWordList
-  );
+  lResults.summary.violations = anonymizeViolations(lResults.summary.violations, pWordList);
 
   return lResults;
 }
@@ -168,7 +159,7 @@ export default function reportAnonymous(pResults, pAnonymousReporterOptions) {
     output: JSON.stringify(
       anonymize(pResults, sanitizeWordList(lAnonymousReporterOptions.wordlist)),
       null,
-      "  "
+      "  ",
     ),
     exitCode: 0,
   };

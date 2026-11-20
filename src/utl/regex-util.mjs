@@ -22,9 +22,7 @@ export function extractGroups(pFromRestriction, pActualPath) {
     let lMatchResult = pActualPath.match(pFromRestriction.path);
 
     if (lMatchResult && lMatchResult.length > 1) {
-      lReturnValue = lMatchResult.filter(
-        (pResult) => typeof pResult === "string"
-      );
+      lReturnValue = lMatchResult.filter((pResult) => typeof pResult === "string");
     }
   }
   return lReturnValue;
@@ -51,7 +49,7 @@ export function replaceGroupPlaceholders(pString, pExtractedGroups) {
     (pAll, pThis, pIndex) =>
       // eslint-disable-next-line security/detect-non-literal-regexp
       pAll.replace(new RegExp(`\\$${pIndex}`, "g"), pThis),
-    pString
+    pString,
   );
 }
 

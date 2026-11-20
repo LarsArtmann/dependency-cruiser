@@ -25,7 +25,7 @@ Except when they come from sub itself. :heart:.
 ## dot
 
 To get a feel of what she's in to, she runs a dep-cruise and runs the result
-through dot. (_Daphne is like that. She and her command line: a *terrifying*
+through dot. (_Daphne is like that. She and her command line: a _terrifying_
 weapon._)
 
 ```sh

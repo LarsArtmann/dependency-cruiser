@@ -11,6 +11,4 @@ import { ParsedCommandLine } from "typescript";
  * @throws {Error} when the tsconfig is invalid/ has errors
  * @throws {TypeError} when the tsconfig is unreadable
  */
-export default function extractTSConfig(
-  pTSConfigFileName: string,
-): ParsedCommandLine;
+export default function extractTSConfig(pTSConfigFileName: string): ParsedCommandLine;

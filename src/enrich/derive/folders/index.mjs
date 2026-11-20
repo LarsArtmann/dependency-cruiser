@@ -17,9 +17,7 @@ function addFolderDependencyViolations(pOptions) {
   return (pFolder) => ({
     ...pFolder,
 
-    dependencies: pFolder.dependencies.map(
-      validateFolderDependency(pFolder, pOptions)
-    ),
+    dependencies: pFolder.dependencies.map(validateFolderDependency(pFolder, pOptions)),
   });
 }
 
@@ -33,9 +31,7 @@ export default function deriveFolderMetrics(pModules, pOptions) {
   let lReturnValue = {};
   if (pOptions.metrics) {
     lReturnValue = {
-      folders: aggregateToFolders(pModules).map(
-        addFolderDependencyViolations(pOptions)
-      ),
+      folders: aggregateToFolders(pModules).map(addFolderDependencyViolations(pOptions)),
     };
   }
   return lReturnValue;

@@ -69,29 +69,15 @@ function regenerateReportFixturesFromMJS(
 
 function renderBareThemeDot(pResultObject) {
   const lBareTheme = JSON.parse(
-    readFileSync(
-      join(__dirname, "../test/report/dot/module-level/bare-theme.json"),
-    ),
+    readFileSync(join(__dirname, "../test/report/dot/module-level/bare-theme.json")),
   );
   return renderDot(pResultObject, { theme: lBareTheme });
 }
 
-const CDOT_MOCK_DIR = join(
-  __dirname,
-  "../test/report/dot/custom-level/__mocks__/",
-);
-const DDOT_MOCK_DIR = join(
-  __dirname,
-  "../test/report/dot/folder-level/__mocks__/",
-);
-const FDOT_MOCK_DIR = join(
-  __dirname,
-  "../test/report/dot/flat-level/__mocks__/",
-);
-const DOT_MOCK_DIR = join(
-  __dirname,
-  "../test/report/dot/module-level/__mocks__/",
-);
+const CDOT_MOCK_DIR = join(__dirname, "../test/report/dot/custom-level/__mocks__/");
+const DDOT_MOCK_DIR = join(__dirname, "../test/report/dot/folder-level/__mocks__/");
+const FDOT_MOCK_DIR = join(__dirname, "../test/report/dot/flat-level/__mocks__/");
+const DOT_MOCK_DIR = join(__dirname, "../test/report/dot/module-level/__mocks__/");
 const TEAMCITY_MOCK_DIR = join(__dirname, "../test/report/teamcity/__mocks__/");
 const HTML_MOCK_DIR = join(__dirname, "../test/report/html/__mocks__/");
 const CSV_MOCK_DIR = join(__dirname, "../test/report/csv/__mocks__/");
@@ -101,11 +87,6 @@ regenerateReportFixtures(CDOT_MOCK_DIR, renderCdot, ".dot");
 regenerateReportFixtures(FDOT_MOCK_DIR, renderFdot, ".dot");
 regenerateReportFixtures(DOT_MOCK_DIR, renderBareThemeDot, ".dot");
 
-regenerateReportFixturesFromMJS(
-  TEAMCITY_MOCK_DIR,
-  renderTeamcity,
-  "-teamcity-format.txt",
-  ".",
-);
+regenerateReportFixturesFromMJS(TEAMCITY_MOCK_DIR, renderTeamcity, "-teamcity-format.txt", ".");
 regenerateReportFixtures(HTML_MOCK_DIR, renderHTML, ".html", ".");
 regenerateReportFixtures(CSV_MOCK_DIR, renderCSV, ".csv", ".");

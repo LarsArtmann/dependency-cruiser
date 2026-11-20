@@ -49,26 +49,18 @@ export default {
       properties: {
         orderBy: {
           type: "string",
-          enum: [
-            "instability",
-            "moduleCount",
-            "afferentCouplings",
-            "efferentCouplings",
-            "name",
-          ],
+          enum: ["instability", "moduleCount", "afferentCouplings", "efferentCouplings", "name"],
           description:
             "By what attribute (in addition to the names of the folders/ modules) " +
             "to order the metrics by. Defaults to 'instability'.",
         },
         hideModules: {
           type: "boolean",
-          description:
-            "When true hides module metrics from the report. Defaults to false",
+          description: "When true hides module metrics from the report. Defaults to false",
         },
         hideFolders: {
           type: "boolean",
-          description:
-            "When true hides folder metrics from the report. Defaults to false",
+          description: "When true hides folder metrics from the report. Defaults to false",
         },
       },
     },
@@ -81,8 +73,7 @@ export default {
       properties: {
         showTitle: {
           type: "boolean",
-          description:
-            "Whether or not to show a title in the report. Defaults to true.",
+          description: "Whether or not to show a title in the report. Defaults to true.",
         },
         title: {
           type: "string",
@@ -93,13 +84,11 @@ export default {
         },
         showSummary: {
           type: "boolean",
-          description:
-            "Whether or not to show a summary in the report. Defaults to true.",
+          description: "Whether or not to show a summary in the report. Defaults to true.",
         },
         showSummaryHeader: {
           type: "boolean",
-          description:
-            "Whether or not to give the summary a header. Defaults to true.",
+          description: "Whether or not to give the summary a header. Defaults to true.",
         },
         summaryHeader: {
           type: "string",
@@ -109,8 +98,7 @@ export default {
         },
         showStatsSummary: {
           type: "boolean",
-          description:
-            "Whether or not to show high level stats in the summary. Defaults to true.",
+          description: "Whether or not to show high level stats in the summary. Defaults to true.",
         },
         showRulesSummary: {
           type: "boolean",
@@ -124,8 +112,7 @@ export default {
         },
         showDetails: {
           type: "boolean",
-          description:
-            "Whether or not to show a detailed list of violations. Defaults to true.",
+          description: "Whether or not to show a detailed list of violations. Defaults to true.",
         },
         includeIgnoredInDetails: {
           type: "boolean",
@@ -175,8 +162,7 @@ export default {
       properties: {
         minify: {
           type: "boolean",
-          description:
-            "Whether or not to compresses the output text. Defaults to true.",
+          description: "Whether or not to compresses the output text. Defaults to true.",
         },
       },
     },

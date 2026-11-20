@@ -24,7 +24,8 @@ const parser = parserRegistry.get(options.parser, fileName);
 const deps = parser.extract(parser.parse(fileName), options);
 ```
 
-**Benefits**: 
+**Benefits**:
+
 - **Locality**: Parser addition requires changes in one place (registry)
 - **Leverage**: `getDependencies` becomes a clean 3-step pipeline
 - **Testability**: Each parser can be tested in isolation with a simple interface
@@ -52,6 +53,7 @@ export function normalizeCruiseOptions(pOptions, pFiles) {
 ```
 
 **Benefits**:
+
 - **Locality**: Change to filter normalization doesn't affect collapse normalization
 - **Testability**: Each normalizer is independently testable
 - **Leverage**: The compose function is the deep interface; individual normalizers are the implementation
@@ -76,6 +78,7 @@ export default function consolidate(modules, pattern) {
 ```
 
 **Benefits**:
+
 - **Locality**: All consolidation logic in one place
 - **Leverage**: Single function with deep behavior
 - **Testability**: Test the consolidation contract, not the internal stages
@@ -108,6 +111,7 @@ export default function enrichModules(modules, options) {
 ```
 
 **Benefits**:
+
 - **Locality**: Adding/removing enrichers doesn't require touching orchestration code
 - **Leverage**: The pipeline is the interface; enrichers are the implementation
 - **Testability**: Each enricher conforms to `(modules, options) => modules` — simple contract
@@ -127,6 +131,7 @@ export default function enrichModules(modules, options) {
 - `reporters/data-reporters.mjs`: json, csv, anon, metrics, null
 
 **Benefits**:
+
 - **Locality**: Related reporters share code directly
 - **Leverage**: Category entry points are deep — each handles format-specific logic
 - **Testability**: Shared utilities reduce test duplication
@@ -152,6 +157,7 @@ const lAST = await toJavascriptAST.getASTCached(join(baseDir, pFileName));
 This also enables parallel processing of independent files via `Promise.all`.
 
 **Benefits**:
+
 - **Leverage**: Same interface, dramatically different performance characteristics
 - **Testability**: Async functions are still straightforward to test
 - **Locality**: Changes concentrated in the I/O layer

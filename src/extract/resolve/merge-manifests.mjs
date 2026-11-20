@@ -32,11 +32,7 @@ function getDependencyKeys(pPackage) {
 }
 
 function getJointUniqueDependencyKeys(pClosestPackage, pFurtherPackage) {
-  return uniq(
-    getDependencyKeys(pClosestPackage).concat(
-      getDependencyKeys(pFurtherPackage)
-    )
-  );
+  return uniq(getDependencyKeys(pClosestPackage).concat(getDependencyKeys(pFurtherPackage)));
 }
 
 /**
@@ -58,19 +54,13 @@ function getJointUniqueDependencyKeys(pClosestPackage, pFurtherPackage) {
 export default function mergeManifests(pClosestManifest, pFurtherManifest) {
   return getJointUniqueDependencyKeys(
     normalizeManifestKeys(pClosestManifest),
-    normalizeManifestKeys(pFurtherManifest)
+    normalizeManifestKeys(pFurtherManifest),
   )
     .map((pKey) => ({
       key: pKey,
       value: pKey.startsWith("bundle")
-        ? mergeDependencyArray(
-            pClosestManifest?.[pKey] ?? [],
-            pFurtherManifest?.[pKey] ?? []
-          )
-        : mergeDependencyKey(
-            pClosestManifest?.[pKey] ?? {},
-            pFurtherManifest?.[pKey] ?? {}
-          ),
+        ? mergeDependencyArray(pClosestManifest?.[pKey] ?? [], pFurtherManifest?.[pKey] ?? [])
+        : mergeDependencyKey(pClosestManifest?.[pKey] ?? {}, pFurtherManifest?.[pKey] ?? {}),
     }))
     .reduce((pJoinedObject, pJoinedKey) => {
       pJoinedObject[pJoinedKey.key] = pJoinedKey.value;

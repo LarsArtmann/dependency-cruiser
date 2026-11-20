@@ -14,30 +14,23 @@ describe("[U] enrich/derive/folders/utl - getAfferentCouplings", () => {
 
   it("dependents from the current folder => 0", () => {
     equal(
-      getAfferentCouplings(
-        { dependents: ["src/folder/do-things.mjs"] },
-        "src/folder",
-      ).length,
+      getAfferentCouplings({ dependents: ["src/folder/do-things.mjs"] }, "src/folder").length,
       0,
     );
   });
 
   it("dependents from another folder => 1", () => {
     equal(
-      getAfferentCouplings(
-        { dependents: ["src/somewhere-else/do-things.mjs"] },
-        "src/whoopla",
-      ).length,
+      getAfferentCouplings({ dependents: ["src/somewhere-else/do-things.mjs"] }, "src/whoopla")
+        .length,
       1,
     );
   });
 
   it("dependent from another folder that starts with a similar name => 1", () => {
     equal(
-      getAfferentCouplings(
-        { dependents: ["src/folder-some-more/do-things.mjs"] },
-        "src/folder",
-      ).length,
+      getAfferentCouplings({ dependents: ["src/folder-some-more/do-things.mjs"] }, "src/folder")
+        .length,
       1,
     );
   });

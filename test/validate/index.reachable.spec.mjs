@@ -22,10 +22,7 @@ describe("[I] validate/index - reachable (in forbidden set)", () => {
     ],
   });
   it("Skips modules that have no reachable attribute (reachable false)", () => {
-    deepEqual(
-      validate.module(lReachableFalseRuleSet, { source: "something" }),
-      { valid: true },
-    );
+    deepEqual(validate.module(lReachableFalseRuleSet, { source: "something" }), { valid: true });
   });
 
   it("Skips modules that have no reachable attribute (reachable true)", () => {
@@ -303,10 +300,7 @@ describe("[I] validate/index - reachable (in allowed set)", () => {
         },
       ],
     };
-    const lValidationResult = validate.module(
-      lReachableCapturingGroupsRuleSet,
-      lModule,
-    );
+    const lValidationResult = validate.module(lReachableCapturingGroupsRuleSet, lModule);
     deepEqual(lValidationResult, {
       valid: false,
       rules: [

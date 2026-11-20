@@ -27,8 +27,7 @@ export default {
       properties: {
         module: {
           type: "string",
-          description:
-            "The name of the module as it appeared in the source code, e.g. './main'",
+          description: "The name of the module as it appeared in the source code, e.g. './main'",
         },
         protocol: {
           type: "string",
@@ -49,8 +48,7 @@ export default {
         },
         resolved: {
           type: "string",
-          description:
-            "The (resolved) file name of the module, e.g. 'src/main/index.js'",
+          description: "The (resolved) file name of the module, e.g. 'src/main/index.js'",
         },
         coreModule: {
           type: "boolean",
@@ -85,8 +83,7 @@ export default {
         },
         dynamic: {
           type: "boolean",
-          description:
-            "true if this dependency is dynamic, false in all other cases",
+          description: "true if this dependency is dynamic, false in all other cases",
         },
         exoticallyRequired: {
           type: "boolean",

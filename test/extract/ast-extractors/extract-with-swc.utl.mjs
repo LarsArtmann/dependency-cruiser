@@ -2,7 +2,4 @@ import extractSwcDependencies from "../../../src/extract/ast-extractors/extract-
 import { getASTFromSource } from "../../../src/extract/parse/to-swc-ast.mjs";
 
 export default (pTypesScriptSource, pExoticRequireStrings = []) =>
-  extractSwcDependencies(
-    getASTFromSource(pTypesScriptSource),
-    pExoticRequireStrings,
-  );
+  extractSwcDependencies(getASTFromSource(pTypesScriptSource), pExoticRequireStrings);

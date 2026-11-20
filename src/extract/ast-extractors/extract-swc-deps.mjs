@@ -7,7 +7,5 @@ import SwcDependencyVisitor from "./swc-dependency-visitor.mjs";
  */
 export default function extractSwcDependencies(pSwcAST, pExoticRequireStrings) {
   const visitor = new SwcDependencyVisitor(pExoticRequireStrings);
-  return visitor
-    .getDependencies(pSwcAST)
-    .map((pModule) => ({ dynamic: false, ...pModule }));
+  return visitor.getDependencies(pSwcAST).map((pModule) => ({ dynamic: false, ...pModule }));
 }

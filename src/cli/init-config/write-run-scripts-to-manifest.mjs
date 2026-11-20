@@ -25,8 +25,7 @@ const EXPERIMENTAL_SCRIPT_DOC = [
   {
     name: "depcruise:graph",
     headline: "npm run depcruise:graph",
-    description:
-      "writes a detailed internal graph of your app to 'dependency-graph.html'",
+    description: "writes a detailed internal graph of your app to 'dependency-graph.html'",
   },
   {
     name: "depcruise:graph:dev",
@@ -125,9 +124,7 @@ function getSuccessMessage(pDestinationManifestFileName) {
         `\n${wrapAndIndent(`${pScript.description}`, lExplanationIndent)}\n\n`
       }`;
     },
-    `  ${chalk.green(
-      figures.tick,
-    )} Run scripts added to '${pDestinationManifestFileName}':\n`,
+    `  ${chalk.green(figures.tick)} Run scripts added to '${pDestinationManifestFileName}':\n`,
   );
 }
 
@@ -141,11 +138,7 @@ export function writeRunScriptsToManifest(
     compileRunScripts(pNormalizedInitOptions),
   );
 
-  writeFileSync(
-    pDestinationManifestFileName,
-    JSON.stringify(lUpdatedManifest, null, "  "),
-    "utf8",
-  );
+  writeFileSync(pDestinationManifestFileName, JSON.stringify(lUpdatedManifest, null, "  "), "utf8");
 
   process.stdout.write(getSuccessMessage(pDestinationManifestFileName));
 }

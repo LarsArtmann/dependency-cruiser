@@ -7,8 +7,7 @@ describe("[I] validate/index group matching - path group matched in a pathnot", 
     forbidden: [
       {
         name: "group-to-pathnot",
-        comment:
-          "not to peer folders directly under source (except self and 'shared')",
+        comment: "not to peer folders directly under source (except self and 'shared')",
         from: {
           path: "^src/([^/]+)/.+",
         },
@@ -89,8 +88,7 @@ describe("[I] validate/index group matching - second path group matched in a pat
     forbidden: [
       {
         name: "group-two-to-pathnot",
-        comment:
-          "not to peer folders directly under source (except self and 'shared')",
+        comment: "not to peer folders directly under source (except self and 'shared')",
         from: {
           path: "^(src)/([^/]+)/.+",
         },

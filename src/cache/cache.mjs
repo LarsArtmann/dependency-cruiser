@@ -16,9 +16,7 @@ export default class Cache {
   constructor(pCacheStrategy) {
     this.revisionData = null;
     this.cacheStrategy =
-      pCacheStrategy === "content"
-        ? new ContentStrategy()
-        : new MetadataStrategy();
+      pCacheStrategy === "content" ? new ContentStrategy() : new MetadataStrategy();
   }
 
   /**
@@ -30,26 +28,13 @@ export default class Cache {
   async canServeFromCache(pCruiseOptions, pCachedCruiseResult, pRevisionData) {
     this.revisionData =
       pRevisionData ??
-      (await this.cacheStrategy.getRevisionData(
-        ".",
-        pCachedCruiseResult,
-        pCruiseOptions,
-        {
-          extensions: new Set(
-            scannableExtensions.concat(pCruiseOptions.extraExtensionsToScan)
-          ),
-        }
-      ));
+      (await this.cacheStrategy.getRevisionData(".", pCachedCruiseResult, pCruiseOptions, {
+        extensions: new Set(scannableExtensions.concat(pCruiseOptions.extraExtensionsToScan)),
+      }));
     bus.debug("cache: - comparing");
     return (
-      this.cacheStrategy.revisionDataEqual(
-        pCachedCruiseResult.revisionData,
-        this.revisionData
-      ) &&
-      optionsAreCompatible(
-        pCachedCruiseResult.summary.optionsUsed,
-        pCruiseOptions
-      )
+      this.cacheStrategy.revisionDataEqual(pCachedCruiseResult.revisionData, this.revisionData) &&
+      optionsAreCompatible(pCachedCruiseResult.summary.optionsUsed, pCruiseOptions)
     );
   }
 
@@ -59,9 +44,7 @@ export default class Cache {
    */
   async read(pCacheFolder) {
     try {
-      return JSON.parse(
-        await readFile(join(pCacheFolder, CACHE_FILE_NAME), "utf8")
-      );
+      return JSON.parse(await readFile(join(pCacheFolder, CACHE_FILE_NAME), "utf8"));
     } catch (pError) {
       return { modules: [], summary: {} };
     }
@@ -78,13 +61,8 @@ export default class Cache {
     await mkdir(pCacheFolder, { recursive: true });
     await writeFile(
       join(pCacheFolder, CACHE_FILE_NAME),
-      JSON.stringify(
-        this.cacheStrategy.prepareRevisionDataForSaving(
-          pCruiseResult,
-          lRevisionData
-        )
-      ),
-      "utf8"
+      JSON.stringify(this.cacheStrategy.prepareRevisionDataForSaving(pCruiseResult, lRevisionData)),
+      "utf8",
     );
   }
 }

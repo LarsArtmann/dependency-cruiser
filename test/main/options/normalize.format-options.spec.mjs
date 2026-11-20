@@ -70,12 +70,9 @@ describe("[U] main/options/normalize - format options", () => {
   });
 
   it("collapse: leaves a normal string/ regex like alone", () => {
-    deepEqual(
-      normalizeFormatOptions({ collapse: "^packages/[^/]+" }, ["collapse"]),
-      {
-        collapse: "^packages/[^/]+",
-      },
-    );
+    deepEqual(normalizeFormatOptions({ collapse: "^packages/[^/]+" }, ["collapse"]), {
+      collapse: "^packages/[^/]+",
+    });
   });
 });
 

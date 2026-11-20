@@ -32,7 +32,7 @@ function reSummarizeResults(pResult, pFormatOptions) {
         },
         (pResult.summary.optionsUsed.args || "").split(" "),
         // TODO: apply filters to the folders too
-        pResult.folders
+        pResult.folders,
       ),
     },
     modules: lModules,
@@ -48,8 +48,7 @@ function reSummarizeResults(pResult, pFormatOptions) {
 export default async function reportWrap(pResult, pFormatOptions) {
   const lReportFunction = await report.getReporter(pFormatOptions.outputType);
   const lReportOptions =
-    pResult.summary.optionsUsed?.reporterOptions?.[pFormatOptions.outputType] ??
-    {};
+    pResult.summary.optionsUsed?.reporterOptions?.[pFormatOptions.outputType] ?? {};
 
   return lReportFunction(
     reSummarizeResults(pResult, pFormatOptions),
@@ -57,6 +56,6 @@ export default async function reportWrap(pResult, pFormatOptions) {
     // from the result take the one passed in the format options instead
     has(pFormatOptions, "collapse")
       ? { ...lReportOptions, collapsePattern: pFormatOptions.collapse }
-      : lReportOptions
+      : lReportOptions,
   );
 }

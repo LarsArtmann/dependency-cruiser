@@ -1,10 +1,7 @@
 import clone from "lodash/clone.js";
 import addFocus from "./add-focus.mjs";
 import IndexedModuleGraph from "./indexed-module-graph.mjs";
-import {
-  moduleMatchesFilter,
-  dependencyMatchesFilter,
-} from "./match-facade.mjs";
+import { moduleMatchesFilter, dependencyMatchesFilter } from "./match-facade.mjs";
 
 function includeOnly(pModules, pIncludeFilter) {
   return pIncludeFilter.path
@@ -13,7 +10,7 @@ function includeOnly(pModules, pIncludeFilter) {
         .map((pModule) => ({
           ...pModule,
           dependencies: pModule.dependencies.filter((pDependency) =>
-            dependencyMatchesFilter(pDependency, pIncludeFilter)
+            dependencyMatchesFilter(pDependency, pIncludeFilter),
           ),
         }))
     : pModules;
@@ -26,8 +23,7 @@ function exclude(pModules, pExcludeFilter) {
         .map((pModule) => ({
           ...pModule,
           dependencies: pModule.dependencies.filter(
-            (pDependency) =>
-              !dependencyMatchesFilter(pDependency, pExcludeFilter)
+            (pDependency) => !dependencyMatchesFilter(pDependency, pExcludeFilter),
           ),
         }))
     : pModules;
@@ -49,7 +45,7 @@ function filterReaches(pModules, pReachesFilter) {
 
   for (let lModuleToReach of lModuleNamesToReach) {
     lReachingModules = lReachingModules.concat(
-      lIndexedModules.findTransitiveDependents(lModuleToReach)
+      lIndexedModules.findTransitiveDependents(lModuleToReach),
     );
   }
   return pModules
@@ -58,7 +54,7 @@ function filterReaches(pModules, pReachesFilter) {
       ...pModule,
       matchesReaches: lModuleNamesToReach.includes(pModule.source),
       dependencies: pModule.dependencies.filter(({ resolved }) =>
-        lReachingModules.includes(resolved)
+        lReachingModules.includes(resolved),
       ),
     }));
 }

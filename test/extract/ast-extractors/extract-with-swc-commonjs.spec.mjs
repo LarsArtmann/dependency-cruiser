@@ -3,19 +3,14 @@ import extractWithSwc from "./extract-with-swc.utl.mjs";
 
 describe("[U] ast-extractors/extract-swc - regular commonjs require", () => {
   it("extracts require of a module that uses an export-equals'", () => {
-    deepEqual(
-      extractWithSwc(
-        "import thing = require('./thing-that-uses-export-equals');",
-      ),
-      [
-        {
-          module: "./thing-that-uses-export-equals",
-          moduleSystem: "cjs",
-          dynamic: false,
-          exoticallyRequired: false,
-        },
-      ],
-    );
+    deepEqual(extractWithSwc("import thing = require('./thing-that-uses-export-equals');"), [
+      {
+        module: "./thing-that-uses-export-equals",
+        moduleSystem: "cjs",
+        dynamic: false,
+        exoticallyRequired: false,
+      },
+    ]);
   });
 
   it("extracts regular require as a const, let or var", () => {

@@ -3,16 +3,9 @@ import compare from "../../graph-utl/compare.mjs";
 import stripSelfTransitions from "../../graph-utl/strip-self-transitions.mjs";
 import moduleUtl from "./module-utl.mjs";
 
-export default function prepareCustomLevel(
-  pResults,
-  pTheme,
-  pCollapsePattern,
-  pShowMetrics
-) {
+export default function prepareCustomLevel(pResults, pTheme, pCollapsePattern, pShowMetrics) {
   return (
-    pCollapsePattern
-      ? consolidateToPattern(pResults.modules, pCollapsePattern)
-      : pResults.modules
+    pCollapsePattern ? consolidateToPattern(pResults.modules, pCollapsePattern) : pResults.modules
   )
     .sort(compare.modules)
     .map(moduleUtl.folderify(pShowMetrics))

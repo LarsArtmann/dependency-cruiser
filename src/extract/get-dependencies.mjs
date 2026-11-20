@@ -10,40 +10,23 @@ import extractSwcDeps from "./ast-extractors/extract-swc-deps.mjs";
 import toJavascriptAST from "./parse/to-javascript-ast.mjs";
 import toTypescriptAST from "./parse/to-typescript-ast.mjs";
 import toSwcAST from "./parse/to-swc-ast.mjs";
-import {
-  detectPreCompilationNess,
-  extractModuleAttributes,
-} from "./helpers.mjs";
+import { detectPreCompilationNess, extractModuleAttributes } from "./helpers.mjs";
 
 function extractFromSwcAST({ baseDir, exoticRequireStrings }, pFileName) {
-  return extractSwcDeps(
-    toSwcAST.getASTCached(join(baseDir, pFileName)),
-    exoticRequireStrings
-  );
+  return extractSwcDeps(toSwcAST.getASTCached(join(baseDir, pFileName)), exoticRequireStrings);
 }
 
-function extractFromTypeScriptAST(
-  { baseDir, exoticRequireStrings },
-  pFileName,
-  pTranspileOptions
-) {
+function extractFromTypeScriptAST({ baseDir, exoticRequireStrings }, pFileName, pTranspileOptions) {
   return extractTypeScriptDeps(
     toTypescriptAST.getASTCached(join(baseDir, pFileName), pTranspileOptions),
-    exoticRequireStrings
+    exoticRequireStrings,
   );
 }
 
 function isTypeScriptCompatible(pFileName) {
-  return [
-    ".ts",
-    ".tsx",
-    ".mts",
-    ".cts",
-    ".js",
-    ".mjs",
-    ".cjs",
-    ".vue",
-  ].includes(extname(pFileName));
+  return [".ts", ".tsx", ".mts", ".cts", ".js", ".mjs", ".cjs", ".vue"].includes(
+    extname(pFileName),
+  );
 }
 
 function shouldUseTsc({ tsPreCompilationDeps, parser }, pFileName) {
@@ -55,23 +38,16 @@ function shouldUseTsc({ tsPreCompilationDeps, parser }, pFileName) {
 }
 
 function shouldUseSwc({ parser }, pFileName) {
-  return (
-    parser === "swc" &&
-    toSwcAST.isAvailable() &&
-    isTypeScriptCompatible(pFileName)
-  );
+  return parser === "swc" && toSwcAST.isAvailable() && isTypeScriptCompatible(pFileName);
 }
 
 function extractFromJavaScriptAST(
   { baseDir, moduleSystems, exoticRequireStrings },
   pFileName,
-  pTranspileOptions
+  pTranspileOptions,
 ) {
   let lDependencies = [];
-  const lAST = toJavascriptAST.getASTCached(
-    join(baseDir, pFileName),
-    pTranspileOptions
-  );
+  const lAST = toJavascriptAST.getASTCached(join(baseDir, pFileName), pTranspileOptions);
 
   if (moduleSystems.includes("cjs")) {
     extractCommonJSDeps(lAST, lDependencies, "cjs", exoticRequireStrings);
@@ -87,24 +63,20 @@ function extractFromJavaScriptAST(
 }
 
 function extractWithSwc(pCruiseOptions, pFileName) {
-  return extractFromSwcAST(pCruiseOptions, pFileName).filter(
-    ({ moduleSystem }) => pCruiseOptions.moduleSystems.includes(moduleSystem)
+  return extractFromSwcAST(pCruiseOptions, pFileName).filter(({ moduleSystem }) =>
+    pCruiseOptions.moduleSystems.includes(moduleSystem),
   );
 }
 
 function extractWithTsc(pCruiseOptions, pFileName, pTranspileOptions) {
-  let lDependencies = extractFromTypeScriptAST(
-    pCruiseOptions,
-    pFileName,
-    pTranspileOptions
-  ).filter(({ moduleSystem }) =>
-    pCruiseOptions.moduleSystems.includes(moduleSystem)
+  let lDependencies = extractFromTypeScriptAST(pCruiseOptions, pFileName, pTranspileOptions).filter(
+    ({ moduleSystem }) => pCruiseOptions.moduleSystems.includes(moduleSystem),
   );
 
   if (pCruiseOptions.tsPreCompilationDeps === "specify") {
     lDependencies = detectPreCompilationNess(
       lDependencies,
-      extractFromJavaScriptAST(pCruiseOptions, pFileName, pTranspileOptions)
+      extractFromJavaScriptAST(pCruiseOptions, pFileName, pTranspileOptions),
     );
   }
   return lDependencies;
@@ -125,17 +97,9 @@ function extractDependencies(pCruiseOptions, pFileName, pTranspileOptions) {
     if (shouldUseSwc(pCruiseOptions, pFileName)) {
       lDependencies = extractWithSwc(pCruiseOptions, pFileName);
     } else if (shouldUseTsc(pCruiseOptions, pFileName)) {
-      lDependencies = extractWithTsc(
-        pCruiseOptions,
-        pFileName,
-        pTranspileOptions
-      );
+      lDependencies = extractWithTsc(pCruiseOptions, pFileName, pTranspileOptions);
     } else {
-      lDependencies = extractFromJavaScriptAST(
-        pCruiseOptions,
-        pFileName,
-        pTranspileOptions
-      );
+      lDependencies = extractFromJavaScriptAST(pCruiseOptions, pFileName, pTranspileOptions);
     }
   }
 
@@ -146,9 +110,7 @@ function extractDependencies(pCruiseOptions, pFileName, pTranspileOptions) {
 }
 
 function matchesDoNotFollow({ resolved, dependencyTypes }, pDoNotFollow) {
-  const lMatchesPath = pDoNotFollow.path
-    ? RegExp(pDoNotFollow.path, "g").test(resolved)
-    : false;
+  const lMatchesPath = pDoNotFollow.path ? RegExp(pDoNotFollow.path, "g").test(resolved) : false;
   const lMatchesDependencyTypes = pDoNotFollow.dependencyTypes
     ? intersects(dependencyTypes, pDoNotFollow.dependencyTypes)
     : false;
@@ -156,17 +118,13 @@ function matchesDoNotFollow({ resolved, dependencyTypes }, pDoNotFollow) {
   return lMatchesPath || lMatchesDependencyTypes;
 }
 
-function addResolutionAttributes(
-  { baseDir, doNotFollow },
-  pFileName,
-  pResolveOptions
-) {
+function addResolutionAttributes({ baseDir, doNotFollow }, pFileName, pResolveOptions) {
   return function addAttributes(pDependency) {
     const lResolved = resolve(
       pDependency,
       baseDir,
       join(baseDir, dirname(pFileName)),
-      pResolveOptions
+      pResolveOptions,
     );
     const lMatchesDoNotFollow = matchesDoNotFollow(lResolved, doNotFollow);
 
@@ -189,15 +147,11 @@ function matchesPattern(pFullPathToFile, pPattern) {
  * @returns {string}
  */
 function getDependencyUniqueKey({ module, moduleSystem, dependencyTypes }) {
-  return `${module} ${moduleSystem} ${(dependencyTypes || []).includes(
-    "type-only"
-  )}`;
+  return `${module} ${moduleSystem} ${(dependencyTypes || []).includes("type-only")}`;
 }
 
 function compareDeps(pLeft, pRight) {
-  return getDependencyUniqueKey(pLeft).localeCompare(
-    getDependencyUniqueKey(pRight)
-  );
+  return getDependencyUniqueKey(pLeft).localeCompare(getDependencyUniqueKey(pRight));
 }
 
 /**
@@ -223,12 +177,12 @@ export default function getDependencies(
   pFileName,
   pCruiseOptions,
   pResolveOptions,
-  pTranspileOptions
+  pTranspileOptions,
 ) {
   try {
     return uniqBy(
       extractDependencies(pCruiseOptions, pFileName, pTranspileOptions),
-      getDependencyUniqueKey
+      getDependencyUniqueKey,
     )
       .sort(compareDeps)
       .map(addResolutionAttributes(pCruiseOptions, pFileName, pResolveOptions))
@@ -237,11 +191,11 @@ export default function getDependencies(
           (!pCruiseOptions?.exclude?.path ||
             !matchesPattern(resolved, pCruiseOptions.exclude.path)) &&
           (!pCruiseOptions?.includeOnly?.path ||
-            matchesPattern(resolved, pCruiseOptions.includeOnly.path))
+            matchesPattern(resolved, pCruiseOptions.includeOnly.path)),
       );
   } catch (pError) {
     throw new Error(
-      `Extracting dependencies ran afoul of...\n\n  ${pError.message}\n... in ${pFileName}\n\n`
+      `Extracting dependencies ran afoul of...\n\n  ${pError.message}\n... in ${pFileName}\n\n`,
     );
   }
 }

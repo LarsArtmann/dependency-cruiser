@@ -23,10 +23,7 @@ describe("[U] cli/init-config/write-run-scripts-to-manifest - logic", () => {
 
   it("manifest with scripts and a new script appears in the new manifest", () => {
     deepEqual(
-      addRunScriptsToManifest(
-        { scripts: { test: "jest" } },
-        { depcruise: "depcruise src -v" },
-      ),
+      addRunScriptsToManifest({ scripts: { test: "jest" } }, { depcruise: "depcruise src -v" }),
       {
         scripts: { depcruise: "depcruise src -v", test: "jest" },
       },
@@ -39,8 +36,7 @@ describe("[U] cli/init-config/write-run-scripts-to-manifest - logic", () => {
         {
           scripts: {
             test: "jest",
-            depcruise:
-              "depcruise --config custom-cruiser-config.js --err-long bin src test",
+            depcruise: "depcruise --config custom-cruiser-config.js --err-long bin src test",
           },
         },
         { depcruise: "depcruise src -v" },
@@ -48,8 +44,7 @@ describe("[U] cli/init-config/write-run-scripts-to-manifest - logic", () => {
       {
         scripts: {
           test: "jest",
-          depcruise:
-            "depcruise --config custom-cruiser-config.js --err-long bin src test",
+          depcruise: "depcruise --config custom-cruiser-config.js --err-long bin src test",
         },
       },
     );

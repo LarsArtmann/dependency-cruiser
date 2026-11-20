@@ -134,10 +134,7 @@ describe("[U] graph-utl/filter-bank - exclude, includeOnly, reaches, highlight",
     deepEqual(applyFilters(MODULES, { includeOnly: { path: "included" } }), [
       {
         source: "included/index.js",
-        dependencies: [
-          { resolved: "also-included/index.js" },
-          { resolved: "included/hoepla.js" },
-        ],
+        dependencies: [{ resolved: "also-included/index.js" }, { resolved: "included/hoepla.js" }],
       },
       {
         source: "also-included/index.js",

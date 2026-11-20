@@ -18,9 +18,7 @@ function validateAgainstAllowedRules(pRuleSet, pMatchModule, pFrom, pTo) {
   let lFoundRuleViolations = [];
 
   if (pRuleSet.allowed) {
-    const lInterestingAllowedRules = pRuleSet.allowed.filter(
-      pMatchModule.isInteresting
-    );
+    const lInterestingAllowedRules = pRuleSet.allowed.filter(pMatchModule.isInteresting);
 
     if (
       lInterestingAllowedRules.length > 0 &&
@@ -74,12 +72,7 @@ function validateAgainstRules(pRuleSet, pFrom, pTo, pMatchModule) {
   /** @type {import("./index.js").IValidationResult} */
   let lReturnValue = { valid: true };
 
-  const lFoundRuleViolations = validateAgainstAllowedRules(
-    pRuleSet,
-    pMatchModule,
-    pFrom,
-    pTo
-  )
+  const lFoundRuleViolations = validateAgainstAllowedRules(pRuleSet, pMatchModule, pFrom, pTo)
     .concat(validateAgainstForbiddenRules(pRuleSet, pMatchModule, pFrom, pTo))
     .concat(validateAgainstRequiredRules(pRuleSet, pFrom, pMatchModule))
     .sort(compareSeverity);
@@ -101,11 +94,6 @@ export default {
   },
 
   folder: function folder(pRuleSet, pFromFolder, pToFolder) {
-    return validateAgainstRules(
-      pRuleSet,
-      pFromFolder,
-      pToFolder,
-      matchFolderRule
-    );
+    return validateAgainstRules(pRuleSet, pFromFolder, pToFolder, matchFolderRule);
   },
 };

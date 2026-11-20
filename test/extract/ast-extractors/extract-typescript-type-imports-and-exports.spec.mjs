@@ -25,19 +25,14 @@ describe("[U] ast-extractors/extract-typescript - type imports and exports", () 
   });
 
   it("extracts type imports in parameter declarations", () => {
-    deepEqual(
-      extractTypescript(
-        "function f(snort: import('./vypes').T){console.log(snort.bla)}",
-      ),
-      [
-        {
-          module: "./vypes",
-          moduleSystem: "es6",
-          dynamic: false,
-          exoticallyRequired: false,
-        },
-      ],
-    );
+    deepEqual(extractTypescript("function f(snort: import('./vypes').T){console.log(snort.bla)}"), [
+      {
+        module: "./vypes",
+        moduleSystem: "es6",
+        dynamic: false,
+        exoticallyRequired: false,
+      },
+    ]);
   });
 
   it("extracts type imports in class members", () => {
@@ -86,50 +81,39 @@ describe("[U] ast-extractors/extract-typescript - type imports and exports", () 
   });
 
   it("extracts imports that explicitly state they only import a type - just a part of the module", () => {
-    deepEqual(
-      extractTypescript("import type {IZwabbernoot} from './ts-typical';"),
-      [
-        {
-          module: "./ts-typical",
-          moduleSystem: "es6",
-          dynamic: false,
-          exoticallyRequired: false,
-          dependencyTypes: ["type-only"],
-        },
-      ],
-    );
+    deepEqual(extractTypescript("import type {IZwabbernoot} from './ts-typical';"), [
+      {
+        module: "./ts-typical",
+        moduleSystem: "es6",
+        dynamic: false,
+        exoticallyRequired: false,
+        dependencyTypes: ["type-only"],
+      },
+    ]);
   });
 
   it("extracts imports that explicitly state they only import a type - default import plus parts", () => {
-    deepEqual(
-      extractTypescript(
-        "import type Robbedoes, {IZwabbernoot} from './ts-typical';",
-      ),
-      [
-        {
-          module: "./ts-typical",
-          moduleSystem: "es6",
-          dynamic: false,
-          exoticallyRequired: false,
-          dependencyTypes: ["type-only"],
-        },
-      ],
-    );
+    deepEqual(extractTypescript("import type Robbedoes, {IZwabbernoot} from './ts-typical';"), [
+      {
+        module: "./ts-typical",
+        moduleSystem: "es6",
+        dynamic: false,
+        exoticallyRequired: false,
+        dependencyTypes: ["type-only"],
+      },
+    ]);
   });
 
   it("extracts re-exports that explicitly state they only re-export a type", () => {
-    deepEqual(
-      extractTypescript("export type * as vehicles from './vehicles';"),
-      [
-        {
-          module: "./vehicles",
-          moduleSystem: "es6",
-          dynamic: false,
-          exoticallyRequired: false,
-          dependencyTypes: ["type-only"],
-        },
-      ],
-    );
+    deepEqual(extractTypescript("export type * as vehicles from './vehicles';"), [
+      {
+        module: "./vehicles",
+        moduleSystem: "es6",
+        dynamic: false,
+        exoticallyRequired: false,
+        dependencyTypes: ["type-only"],
+      },
+    ]);
   });
 
   it("extracts re-exports that explicitly state they only re-export a type (without aliases)", () => {

@@ -59,11 +59,7 @@ export function determineTo(pViolation) {
     reachability: formatReachabilityTo,
     instability: formatInstabilityTo,
   };
-  return formatViolation(
-    pViolation,
-    lViolationType2Formatter,
-    formatDependencyTo,
-  );
+  return formatViolation(pViolation, lViolationType2Formatter, formatDependencyTo);
 }
 
 function formatInstabilityFromExtras(pViolation) {

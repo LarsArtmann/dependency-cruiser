@@ -15,10 +15,7 @@ describe("[I] main/resolve-options/normalize", () => {
   };
 
   it("comes with a set of defaults when passed with no options at all", async () => {
-    const lNormalizedOptions = await normalizeResolveOptions(
-      {},
-      normalizeCruiseOptions({}),
-    );
+    const lNormalizedOptions = await normalizeResolveOptions({}, normalizeCruiseOptions({}));
 
     equal(Object.keys(lNormalizedOptions).length, lDefaultNoOfResolveOptions);
     equal(lNormalizedOptions.symlinks, false);
@@ -57,10 +54,7 @@ describe("[I] main/resolve-options/normalize", () => {
       lTsconfigContents,
     );
 
-    equal(
-      Object.keys(lNormalizedOptions).length,
-      lDefaultNoOfResolveOptions + 1,
-    );
+    equal(Object.keys(lNormalizedOptions).length, lDefaultNoOfResolveOptions + 1);
     equal(lNormalizedOptions.symlinks, false);
     equal(lNormalizedOptions.tsConfig, TEST_TSCONFIG);
     equal(lNormalizedOptions.combinedDependencies, false);
@@ -79,10 +73,7 @@ describe("[I] main/resolve-options/normalize", () => {
       lTsconfigContentsWithBaseURLAndPaths,
     );
 
-    equal(
-      Object.keys(lNormalizedOptions).length,
-      lDefaultNoOfResolveOptions + 1,
-    );
+    equal(Object.keys(lNormalizedOptions).length, lDefaultNoOfResolveOptions + 1);
     equal(lNormalizedOptions.symlinks, false);
     equal(lNormalizedOptions.tsConfig, TEST_TSCONFIG);
     equal(lNormalizedOptions.combinedDependencies, false);

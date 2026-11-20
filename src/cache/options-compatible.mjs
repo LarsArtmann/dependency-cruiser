@@ -55,9 +55,7 @@ import { isDeepStrictEqual } from "node:util";
 */
 
 export function includeOnlyIsCompatible(pExistingFilter, pNewFilter) {
-  return (
-    !pExistingFilter || isDeepStrictEqual({ path: pExistingFilter }, pNewFilter)
-  );
+  return !pExistingFilter || isDeepStrictEqual({ path: pExistingFilter }, pNewFilter);
 }
 
 export function filterOptionIsCompatible(pExistingOption, pNewOption) {
@@ -103,32 +101,17 @@ export function optionsAreCompatible(pOldOptions, pNewOptions) {
     metricsIsCompatible(pOldOptions.metrics, pNewOptions.metrics) &&
     // includeOnly suffers from a backwards compatibility disease
     includeOnlyIsCompatible(pOldOptions.includeOnly, pNewOptions.includeOnly) &&
-    filterOptionIsCompatible(
-      pOldOptions.doNotFollow,
-      pNewOptions.doNotFollow
-    ) &&
-    filterOptionIsCompatible(
-      pOldOptions.moduleSystems,
-      pNewOptions.moduleSystems
-    ) &&
+    filterOptionIsCompatible(pOldOptions.doNotFollow, pNewOptions.doNotFollow) &&
+    filterOptionIsCompatible(pOldOptions.moduleSystems, pNewOptions.moduleSystems) &&
     filterOptionIsCompatible(pOldOptions.exclude, pNewOptions.exclude) &&
     filterOptionIsCompatible(pOldOptions.focus, pNewOptions.focus) &&
     filterOptionIsCompatible(pOldOptions.reaches, pNewOptions.reaches) &&
     filterOptionIsCompatible(pOldOptions.highlight, pNewOptions.highlight) &&
     filterOptionIsCompatible(pOldOptions.collapse, pNewOptions.collapse) &&
     limitIsCompatible(pOldOptions.maxDepth, pNewOptions.maxDepth) &&
-    optionIsCompatible(
-      pOldOptions.knownViolations || [],
-      pNewOptions.knownViolations || []
-    ) &&
-    optionIsCompatible(
-      pOldOptions.enhancedResolveOptions,
-      pNewOptions.enhancedResolveOptions
-    ) &&
-    optionIsCompatible(
-      pOldOptions.exoticRequireStrings,
-      pNewOptions.exoticRequireStrings
-    ) &&
+    optionIsCompatible(pOldOptions.knownViolations || [], pNewOptions.knownViolations || []) &&
+    optionIsCompatible(pOldOptions.enhancedResolveOptions, pNewOptions.enhancedResolveOptions) &&
+    optionIsCompatible(pOldOptions.exoticRequireStrings, pNewOptions.exoticRequireStrings) &&
     cacheOptionIsCompatible(pOldOptions.cache, pNewOptions.cache)
   );
 }

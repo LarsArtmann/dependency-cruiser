@@ -11,9 +11,7 @@ function mapIncidences(pIncidences) {
 
 function renderBody(pModules) {
   return pModules
-    .map(
-      (pModule) => `"${pModule.source}",${mapIncidences(pModule.incidences)},""`
-    )
+    .map((pModule) => `"${pModule.source}",${mapIncidences(pModule.incidences)},""`)
     .join(EOL);
 }
 

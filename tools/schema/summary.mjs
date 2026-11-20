@@ -6,14 +6,7 @@ export default {
   definitions: {
     SummaryType: {
       type: "object",
-      required: [
-        "violations",
-        "error",
-        "warn",
-        "info",
-        "totalCruised",
-        "optionsUsed",
-      ],
+      required: ["violations", "error", "warn", "info", "totalCruised", "optionsUsed"],
       additionalProperties: false,
       description: "Data summarizing the found dependencies",
       properties: {
@@ -28,8 +21,7 @@ export default {
         },
         info: {
           type: "number",
-          description:
-            "the number of informational level notices in the dependencies",
+          description: "the number of informational level notices in the dependencies",
         },
         ignore: {
           type: "number",

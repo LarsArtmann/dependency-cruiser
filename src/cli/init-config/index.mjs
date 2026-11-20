@@ -64,10 +64,7 @@ function getOneShotConfig(pOneShotConfigId) {
  * @param {import("./types").IInitConfig} pNormalizedInitConfig
  */
 function manifestIsUpdatable(pNormalizedInitConfig) {
-  return (
-    pNormalizedInitConfig.updateManifest &&
-    pNormalizedInitConfig.sourceLocation.length > 0
-  );
+  return pNormalizedInitConfig.updateManifest && pNormalizedInitConfig.sourceLocation.length > 0;
 }
 
 /**

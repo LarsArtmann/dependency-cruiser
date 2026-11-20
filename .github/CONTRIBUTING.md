@@ -16,7 +16,7 @@ a [FAQ](../doc/faq.md) that might help you out.
     proposals
   - [GitHub's issue tracker](https://github.com/sverweij/dependency-cruiser/issues)
     is the easiest way to submit them.
-- In turn, we try to **respond within a week**.  
+- In turn, we try to **respond within a week**.\
   This might or might not include an actual code fix.
 - If there's something that doesn't fit an issue, feel free to contact us on
   Mastodon [@mcmeadow@mstdn.social](https://mstdn.social/@mcmeadow) (or
@@ -35,7 +35,7 @@ a [FAQ](../doc/faq.md) that might help you out.
     it'll prevent regressions in the future.
   - Code style (you know, petty things like indentations, where brackets go,
     how variables & parameters are named) fits in with the current code base.
-- Plan to do something drastic?  
+- Plan to do something drastic?\
   Leave an [issue](https://github.com/sverweij/dependency-cruiser/issues/new/choose)
   on GitHub, so we can talk about it.
 - dependency-cruiser is released with a [code of conduct](../CODE_OF_CONDUCT.md), adapted

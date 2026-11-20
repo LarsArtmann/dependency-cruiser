@@ -4,13 +4,11 @@ import makeAbsolute from "./make-absolute.mjs";
 
 export default async function extractKnownViolations(pKnownViolationsFileName) {
   try {
-    return json5.parse(
-      await readFile(makeAbsolute(pKnownViolationsFileName), "utf8")
-    );
+    return json5.parse(await readFile(makeAbsolute(pKnownViolationsFileName), "utf8"));
   } catch (pError) {
     if (pError instanceof SyntaxError) {
       throw new SyntaxError(
-        `'${pKnownViolationsFileName}' should be valid json\n          ${pError}`
+        `'${pKnownViolationsFileName}' should be valid json\n          ${pError}`,
       );
     }
     throw pError;

@@ -58,9 +58,7 @@ describe("[I] extract/resolve/index - typescript", () => {
   });
 
   it("Resolves the .ts even when the import includes a (non-existing) .js with explicit extension", async () => {
-    process.chdir(
-      "test/extract/resolve/__mocks__/resolve-to-ts-even-when-imported-as-js",
-    );
+    process.chdir("test/extract/resolve/__mocks__/resolve-to-ts-even-when-imported-as-js");
     deepEqual(
       await wrappedResolve({
         module: "./i-am-secretly-typescript.js",
@@ -77,9 +75,7 @@ describe("[I] extract/resolve/index - typescript", () => {
   });
 
   it("Resolves the .js even when the import includes an existing .js with explicit extension and the .ts exists", async () => {
-    process.chdir(
-      "test/extract/resolve/__mocks__/resolve-to-js-even-when-imported-as-js",
-    );
+    process.chdir("test/extract/resolve/__mocks__/resolve-to-js-even-when-imported-as-js");
     deepEqual(
       await wrappedResolve({
         module: "./i-am-genuinely-javascript.js",
@@ -96,9 +92,7 @@ describe("[I] extract/resolve/index - typescript", () => {
   });
 
   it("Does NOT resolve the .ts when the import includes a (non-existing) .cjs with explicit extension", async () => {
-    process.chdir(
-      "test/extract/resolve/__mocks__/resolve-to-ts-even-when-imported-as-js",
-    );
+    process.chdir("test/extract/resolve/__mocks__/resolve-to-ts-even-when-imported-as-js");
     deepEqual(
       await wrappedResolve({
         module: "./i-am-secretly-typescript.cjs",
@@ -115,9 +109,7 @@ describe("[I] extract/resolve/index - typescript", () => {
   });
   // cjs => cts
   it("Resolves the .cts when the import includes a (non-existing) .cjs with explicit extension (even when .d.cts exists)", async () => {
-    process.chdir(
-      "test/extract/resolve/__mocks__/resolve-to-cts-even-when-imported-as-cjs",
-    );
+    process.chdir("test/extract/resolve/__mocks__/resolve-to-cts-even-when-imported-as-cjs");
     deepEqual(
       await wrappedResolve({
         module: "./i-am-secretly-typescript.cjs",
@@ -134,9 +126,7 @@ describe("[I] extract/resolve/index - typescript", () => {
   });
 
   it("Resolves the .d.cts when the import includes a (non-existing) .cjs with explicit extension", async () => {
-    process.chdir(
-      "test/extract/resolve/__mocks__/resolve-to-d-cts-even-when-imported-as-cjs",
-    );
+    process.chdir("test/extract/resolve/__mocks__/resolve-to-d-cts-even-when-imported-as-cjs");
     deepEqual(
       await wrappedResolve({
         module: "./i-am-secretly-typescript.cjs",
@@ -153,9 +143,7 @@ describe("[I] extract/resolve/index - typescript", () => {
   });
 
   it("Resolves the .cjs when the import includes an existing .cjs with explicit extension and the .cts exists", async () => {
-    process.chdir(
-      "test/extract/resolve/__mocks__/resolve-to-cjs-when-imported-as-cjs",
-    );
+    process.chdir("test/extract/resolve/__mocks__/resolve-to-cjs-when-imported-as-cjs");
     deepEqual(
       await wrappedResolve({
         module: "./i-am-just-commonjs.cjs",
@@ -172,9 +160,7 @@ describe("[I] extract/resolve/index - typescript", () => {
   });
   // mjs => mts
   it("Resolves the .mts when the import includes a (non-existing) .mjs with explicit extension (even when .d.mts exists)", async () => {
-    process.chdir(
-      "test/extract/resolve/__mocks__/resolve-to-mts-even-when-imported-as-mjs",
-    );
+    process.chdir("test/extract/resolve/__mocks__/resolve-to-mts-even-when-imported-as-mjs");
     deepEqual(
       await wrappedResolve({
         module: "./i-am-secretly-typescript.mjs",
@@ -191,9 +177,7 @@ describe("[I] extract/resolve/index - typescript", () => {
   });
 
   it("Resolves the .d.mts when the import includes a (non-existing) .mjs with explicit extension", async () => {
-    process.chdir(
-      "test/extract/resolve/__mocks__/resolve-to-d-mts-even-when-imported-as-mjs",
-    );
+    process.chdir("test/extract/resolve/__mocks__/resolve-to-d-mts-even-when-imported-as-mjs");
     deepEqual(
       await wrappedResolve({
         module: "./i-am-secretly-typescript.mjs",
@@ -210,9 +194,7 @@ describe("[I] extract/resolve/index - typescript", () => {
   });
 
   it("Resolves the .mjs when the import includes an existing .mjs with explicit extension and the .cts exists", async () => {
-    process.chdir(
-      "test/extract/resolve/__mocks__/resolve-to-mjs-when-imported-as-mjs",
-    );
+    process.chdir("test/extract/resolve/__mocks__/resolve-to-mjs-when-imported-as-mjs");
     deepEqual(
       await wrappedResolve({
         module: "./i-am-just-esm.mjs",

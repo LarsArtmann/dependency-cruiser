@@ -38,11 +38,7 @@ describe("[U] extract/parse/to-javascript-ast", () => {
       },
     );
     equal(
-      get(
-        lFoundAST,
-        "body[0].declarations[0].init.body.type",
-        "not a jsx element",
-      ),
+      get(lFoundAST, "body[0].declarations[0].init.body.type", "not a jsx element"),
       "JSXElement",
     );
   });
@@ -69,30 +65,15 @@ describe("[U] extract/parse/to-javascript-ast", () => {
       },
     );
 
-    const likelyTheArrowExpression = get(
-      lFoundAST,
-      "body[0].declarations.[0].init",
-      {},
-    );
+    const likelyTheArrowExpression = get(lFoundAST, "body[0].declarations.[0].init", {});
     equal(likelyTheArrowExpression.type, "ArrowFunctionExpression");
     equal(
-      get(
-        likelyTheArrowExpression,
-        "body.callee.type",
-        "not a member expression",
-      ),
+      get(likelyTheArrowExpression, "body.callee.type", "not a member expression"),
       "MemberExpression",
     );
+    equal(get(likelyTheArrowExpression, "body.callee.object.name", "not react"), "React");
     equal(
-      get(likelyTheArrowExpression, "body.callee.object.name", "not react"),
-      "React",
-    );
-    equal(
-      get(
-        likelyTheArrowExpression,
-        "body.callee.property.name",
-        "not createElement",
-      ),
+      get(likelyTheArrowExpression, "body.callee.property.name", "not createElement"),
       "createElement",
     );
   });

@@ -2,10 +2,7 @@ import fs from "node:fs";
 import enhancedResolve from "enhanced-resolve";
 import omit from "lodash/omit.js";
 import { scannableExtensions } from "../../extract/transpile/meta.mjs";
-import {
-  ruleSetHasDeprecationRule,
-  ruleSetHasLicenseRule,
-} from "../../graph-utl/rule-set.mjs";
+import { ruleSetHasDeprecationRule, ruleSetHasLicenseRule } from "../../graph-utl/rule-set.mjs";
 
 const DEFAULT_CACHE_DURATION = 4000;
 /** @type {Partial<import("../../../types/dependency-cruiser").IResolveOptions>} */
@@ -63,11 +60,7 @@ function pushPlugin(pPlugins, pPluginToPush) {
 }
 
 // eslint-disable-next-line max-lines-per-function
-async function compileResolveOptions(
-  pResolveOptions,
-  pTSConfig,
-  pResolveOptionsFromDCConfig
-) {
+async function compileResolveOptions(pResolveOptions, pTSConfig, pResolveOptionsFromDCConfig) {
   let lResolveOptions = {};
 
   // There's a performance impact of ~1 ms per resolve even when there
@@ -76,9 +69,7 @@ async function compileResolveOptions(
   // Also: requiring the plugin only when it's necessary will save some
   // startup time (especially on a cold require cache)
   if (pResolveOptions.tsConfig) {
-    const { default: TsConfigPathsPlugin } = await import(
-      "tsconfig-paths-webpack-plugin"
-    );
+    const { default: TsConfigPathsPlugin } = await import("tsconfig-paths-webpack-plugin");
     lResolveOptions.plugins = pushPlugin(
       lResolveOptions.plugins,
       // @ts-expect-error TS2351 "TsConfPathsPlugin is not constructable" - is unjustified
@@ -111,9 +102,8 @@ async function compileResolveOptions(
         // list of extensions, and the default it uses for extensions
         // so we do it ourselves - either with the extensions passed
         // or with the supported ones.
-        extensions:
-          pResolveOptions.extensions || DEFAULT_RESOLVE_OPTIONS.extensions,
-      })
+        extensions: pResolveOptions.extensions || DEFAULT_RESOLVE_OPTIONS.extensions,
+      }),
     );
   }
 
@@ -123,8 +113,7 @@ async function compileResolveOptions(
     ...omit(pResolveOptionsFromDCConfig, "cachedInputFileSystem"),
     ...pResolveOptions,
     ...getNonOverridableResolveOptions(
-      pResolveOptionsFromDCConfig?.cachedInputFileSystem?.cacheDuration ??
-        DEFAULT_CACHE_DURATION
+      pResolveOptionsFromDCConfig?.cachedInputFileSystem?.cacheDuration ?? DEFAULT_CACHE_DURATION,
     ),
   };
 }
@@ -136,11 +125,7 @@ async function compileResolveOptions(
  * @returns
  */
 // eslint-disable-next-line complexity
-export default async function normalizeResolveOptions(
-  pResolveOptions,
-  pOptions,
-  pTSConfig
-) {
+export default async function normalizeResolveOptions(pResolveOptions, pOptions, pTSConfig) {
   const lRuleSet = pOptions?.ruleSet ?? {};
   // eslint-disable-next-line no-return-await
   return await compileResolveOptions(
@@ -165,6 +150,6 @@ export default async function normalizeResolveOptions(
       ...pResolveOptions,
     },
     pTSConfig || {},
-    pOptions?.enhancedResolveOptions ?? {}
+    pOptions?.enhancedResolveOptions ?? {},
   );
 }

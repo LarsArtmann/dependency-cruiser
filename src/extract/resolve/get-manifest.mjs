@@ -21,10 +21,7 @@ const getSingleManifest = memoize((pFileDirectory) => {
 
   try {
     // find the closest package.json from pFileDirectory
-    const lPackageContent = readFileSync(
-      join(pFileDirectory, "package.json"),
-      "utf8"
-    );
+    const lPackageContent = readFileSync(join(pFileDirectory, "package.json"), "utf8");
 
     try {
       lReturnValue = JSON.parse(lPackageContent);
@@ -46,10 +43,7 @@ function maybeReadPackage(pFileDirectory) {
   let lReturnValue = {};
 
   try {
-    const lPackageContent = readFileSync(
-      join(pFileDirectory, "package.json"),
-      "utf8"
-    );
+    const lPackageContent = readFileSync(join(pFileDirectory, "package.json"), "utf8");
 
     try {
       lReturnValue = JSON.parse(lPackageContent);
@@ -87,23 +81,17 @@ function getIntermediatePaths(pFileDirectory, pBaseDirectory) {
 const getCombinedManifests = memoize((pFileDirectory, pBaseDirectory) => {
   // The way this is called, this shouldn't happen. If it is, there's
   // something gone terribly awry
-  if (
-    !pFileDirectory.startsWith(pBaseDirectory) ||
-    pBaseDirectory.endsWith(sep)
-  ) {
+  if (!pFileDirectory.startsWith(pBaseDirectory) || pBaseDirectory.endsWith(sep)) {
     throw new Error(
       `Unexpected Error: Unusual baseDir passed to package reading function: '${pBaseDirectory}'\n` +
         `Please file a bug: https://github.com/sverweij/dependency-cruiser/issues/new?template=bug-report.md` +
-        `&title=Unexpected Error: Unusual baseDir passed to package reading function: '${pBaseDirectory}'`
+        `&title=Unexpected Error: Unusual baseDir passed to package reading function: '${pBaseDirectory}'`,
     );
   }
 
-  const lReturnValue = getIntermediatePaths(
-    pFileDirectory,
-    pBaseDirectory
-  ).reduce(
+  const lReturnValue = getIntermediatePaths(pFileDirectory, pBaseDirectory).reduce(
     (pAll, pCurrent) => mergePackages(pAll, maybeReadPackage(pCurrent)),
-    {}
+    {},
   );
 
   return Object.keys(lReturnValue).length > 0 ? lReturnValue : null;
@@ -125,11 +113,7 @@ const getCombinedManifests = memoize((pFileDirectory, pBaseDirectory) => {
  *                                         object or null if a package.json could not be
  *                                        found or is invalid
  */
-export function getManifest(
-  pFileDirectory,
-  pBaseDirectory,
-  pCombinedDependencies = false
-) {
+export function getManifest(pFileDirectory, pBaseDirectory, pCombinedDependencies = false) {
   if (pCombinedDependencies) {
     return getCombinedManifests(pFileDirectory, pBaseDirectory);
   } else {

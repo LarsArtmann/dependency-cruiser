@@ -17,10 +17,7 @@ describe("[U] cli/init-config/normalize-init-options", () => {
   });
 
   it("If it's a mono repo, hasTestOutsideSource is false", () => {
-    equal(
-      normalizeInitOptions({ isMonoRepo: true }).hasTestsOutsideSource,
-      false,
-    );
+    equal(normalizeInitOptions({ isMonoRepo: true }).hasTestsOutsideSource, false);
   });
 
   it("If it's a mono repo, foo bar", () => {
@@ -41,18 +38,12 @@ describe("[U] cli/init-config/normalize-init-options", () => {
 
   it("If there's NO TypeScript-ish files in the source folder, but a tsConfig is specified usesTypeScript is true", () => {
     process.chdir("test/cli/init-config/__mocks__/no-typescript-here");
-    equal(
-      normalizeInitOptions({ tsConfig: "./tsconfig.json" }).usesTypeScript,
-      true,
-    );
+    equal(normalizeInitOptions({ tsConfig: "./tsconfig.json" }).usesTypeScript, true);
   });
 
   it("If there's NO TypeScript-ish files in the source folder, but a tsPreCompilationDeps is specified usesTypeScript is true", () => {
     process.chdir("test/cli/init-config/__mocks__/no-typescript-here");
-    equal(
-      normalizeInitOptions({ tsPreCompilationDeps: true }).usesTypeScript,
-      true,
-    );
+    equal(normalizeInitOptions({ tsPreCompilationDeps: true }).usesTypeScript, true);
   });
   it("If there's TypeScript-ish files in the source folder usesTypeScript is true", () => {
     process.chdir("test/cli/init-config/__mocks__/typescript-here");

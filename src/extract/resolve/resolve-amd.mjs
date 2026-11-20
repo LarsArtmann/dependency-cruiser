@@ -23,49 +23,34 @@ const fileExists = memoize((pFile) => {
 });
 
 function guessPath(pBaseDirectory, pFileDirectory, pStrippedModuleName) {
-  return pathToPosix(
-    relative(pBaseDirectory, join(pFileDirectory, pStrippedModuleName)),
-  );
+  return pathToPosix(relative(pBaseDirectory, join(pFileDirectory, pStrippedModuleName)));
 }
 
 function guessLikelyPath(pBaseDirectory, pFileDirectory, pStrippedModuleName) {
   return (
     [".js", ""]
       .map((pExtension) =>
-        guessPath(
-          pBaseDirectory,
-          pFileDirectory,
-          `${pStrippedModuleName}${pExtension}`,
-        ),
+        guessPath(pBaseDirectory, pFileDirectory, `${pStrippedModuleName}${pExtension}`),
       )
       .find(fileExists) || pStrippedModuleName
   );
 }
 
-export function resolveAMD(
-  pStrippedModuleName,
-  pBaseDirectory,
-  pFileDirectory,
-) {
+export function resolveAMD(pStrippedModuleName, pBaseDirectory, pFileDirectory) {
   // lookups:
   // - [x] could be relative in the end (implemented)
   // - [ ] require.config kerfuffle (command line, html, file, ...)
   // - [ ] maybe use mrjoelkemp/module-lookup-amd ?
   // - [ ] or https://github.com/jaredhanson/amd-resolve ?
   // - [x] funky plugins (json!wappie, ./screeching-cat!sabertooth)
-  const lResolvedPath = guessLikelyPath(
-    pBaseDirectory,
-    pFileDirectory,
-    pStrippedModuleName,
-  );
+  const lResolvedPath = guessLikelyPath(pBaseDirectory, pFileDirectory, pStrippedModuleName);
 
   return {
     resolved: lResolvedPath,
     coreModule: REALLY_BUILTIN_MODULES.includes(pStrippedModuleName),
     followable: fileExists(lResolvedPath) && lResolvedPath.endsWith(".js"),
     couldNotResolve:
-      !REALLY_BUILTIN_MODULES.includes(pStrippedModuleName) &&
-      !fileExists(lResolvedPath),
+      !REALLY_BUILTIN_MODULES.includes(pStrippedModuleName) && !fileExists(lResolvedPath),
   };
 }
 

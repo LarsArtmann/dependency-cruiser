@@ -7,18 +7,12 @@ import normBaseDirectory from "./norm-base-directory.utl.mjs";
 
 const requireJSON = createRequireJSON(import.meta.url);
 
-const tsPreCompFixtureCJS = normBaseDirectory(
-  requireJSON("./__fixtures__/ts-precomp-cjs.json"),
-);
-const tsPreCompFixtureES = normBaseDirectory(
-  requireJSON("./__fixtures__/ts-precomp-es.json"),
-);
+const tsPreCompFixtureCJS = normBaseDirectory(requireJSON("./__fixtures__/ts-precomp-cjs.json"));
+const tsPreCompFixtureES = normBaseDirectory(requireJSON("./__fixtures__/ts-precomp-es.json"));
 const tsNoPrecompFixtureCJS = normBaseDirectory(
   requireJSON("./__fixtures__/ts-no-precomp-cjs.json"),
 );
-const tsNoPrecompFixtureES = normBaseDirectory(
-  requireJSON("./__fixtures__/ts-no-precomp-es.json"),
-);
+const tsNoPrecompFixtureES = normBaseDirectory(requireJSON("./__fixtures__/ts-no-precomp-es.json"));
 
 const ajv = new Ajv();
 

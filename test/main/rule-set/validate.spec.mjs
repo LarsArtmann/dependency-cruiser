@@ -30,15 +30,11 @@ describe("[I] main/rule-set/validate - regular", () => {
   });
 
   it("accepts a 'webpackConfig' config", () => {
-    shouldBeOK(
-      "./test/validate/__mocks__/rules.options-section-webpack-config.json",
-    );
+    shouldBeOK("./test/validate/__mocks__/rules.options-section-webpack-config.json");
   });
 
   it("accepts a 'dependencyTypes' with value 'aliased'", () => {
-    shouldBeOK(
-      "./test/validate/__mocks__/rules.no-aliased-dependency-types.json",
-    );
+    shouldBeOK("./test/validate/__mocks__/rules.no-aliased-dependency-types.json");
   });
 
   it("accepts some command line options in a 'options' object", () => {

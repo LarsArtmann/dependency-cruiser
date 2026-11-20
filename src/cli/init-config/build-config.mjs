@@ -150,35 +150,17 @@ function buildMainFieldsAttribute(pInitOptions) {
  */
 export default function buildConfig(pInitOptions) {
   return configTemplate
-    .replace(
-      /{{sourceLocationRE}}/g,
-      folderNameArrayToRE(pInitOptions.sourceLocation),
-    )
+    .replace(/{{sourceLocationRE}}/g, folderNameArrayToRE(pInitOptions.sourceLocation))
     .replace(
       /{{resolutionExtensionsAsString}}/g,
       extensionsToString(pInitOptions.resolutionExtensions),
     )
     .replace("{{notToTestRule}}", buildNotToTestRule(pInitOptions))
-    .replace(
-      "{{tsPreCompilationDepsAttribute}}",
-      buildTsPreCompilationDepsAttribute(pInitOptions),
-    )
-    .replace(
-      "{{combinedDependenciesAttribute}}",
-      buildCombinedDependenciesAttribute(pInitOptions),
-    )
-    .replace(
-      "{{tsOrJsConfigAttribute}}",
-      buildTsOrJsConfigAttribute(pInitOptions),
-    )
-    .replace(
-      "{{webpackConfigAttribute}}",
-      buildWebpackConfigAttribute(pInitOptions),
-    )
-    .replace(
-      "{{babelConfigAttribute}}",
-      buildBabelConfigAttribute(pInitOptions),
-    )
+    .replace("{{tsPreCompilationDepsAttribute}}", buildTsPreCompilationDepsAttribute(pInitOptions))
+    .replace("{{combinedDependenciesAttribute}}", buildCombinedDependenciesAttribute(pInitOptions))
+    .replace("{{tsOrJsConfigAttribute}}", buildTsOrJsConfigAttribute(pInitOptions))
+    .replace("{{webpackConfigAttribute}}", buildWebpackConfigAttribute(pInitOptions))
+    .replace("{{babelConfigAttribute}}", buildBabelConfigAttribute(pInitOptions))
     .replace("{{extensionsAttribute}}", buildExtensionsAttribute(pInitOptions))
     .replace("{{mainFieldsAttribute}}", buildMainFieldsAttribute(pInitOptions))
     .replace("{{version}}", pInitOptions.version)

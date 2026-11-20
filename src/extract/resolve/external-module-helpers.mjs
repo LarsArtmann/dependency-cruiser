@@ -97,7 +97,7 @@ function bareGetPackageJson(pModuleName, pFileDirectory, pResolveOptions) {
       // we need a separate caching context so as not to **** up the regular
       // cruise, which might actually want to utilize the exportsFields
       // and an array of extensions
-      "manifest-resolution"
+      "manifest-resolution",
     );
     lReturnValue = JSON.parse(readFileSync(lPackageJsonFilename, "utf8"));
   } catch (pError) {
@@ -108,7 +108,7 @@ function bareGetPackageJson(pModuleName, pFileDirectory, pResolveOptions) {
 
 export const getPackageJson = memoize(
   bareGetPackageJson,
-  (pModuleName, pBaseDirectory) => `${pBaseDirectory}|${pModuleName}`
+  (pModuleName, pBaseDirectory) => `${pBaseDirectory}|${pModuleName}`,
 );
 
 /**
@@ -119,17 +119,9 @@ export const getPackageJson = memoize(
  * @param  {any} pResolveOptions options for the resolver
  * @return {boolean}         true when deprecated, false in all other cases
  */
-export function dependencyIsDeprecated(
-  pModuleName,
-  pFileDirectory,
-  pResolveOptions
-) {
+export function dependencyIsDeprecated(pModuleName, pFileDirectory, pResolveOptions) {
   let lReturnValue = false;
-  let lPackageJson = getPackageJson(
-    pModuleName,
-    pFileDirectory,
-    pResolveOptions
-  );
+  let lPackageJson = getPackageJson(pModuleName, pFileDirectory, pResolveOptions);
 
   if (lPackageJson) {
     lReturnValue = has(lPackageJson, "deprecated") && lPackageJson.deprecated;
@@ -148,11 +140,7 @@ export function dependencyIsDeprecated(
  */
 export function getLicense(pModuleName, pFileDirectory, pResolveOptions) {
   let lReturnValue = "";
-  let lPackageJson = getPackageJson(
-    pModuleName,
-    pFileDirectory,
-    pResolveOptions
-  );
+  let lPackageJson = getPackageJson(pModuleName, pFileDirectory, pResolveOptions);
 
   if (
     Boolean(lPackageJson) &&

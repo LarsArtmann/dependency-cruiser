@@ -14,19 +14,14 @@ describe("[U] ast-extractors/extract-swc - re-exports", () => {
   });
 
   it("extracts 're-export and rename a thing from a re-export'", () => {
-    deepEqual(
-      extractWithSwc(
-        "export { ReExport as RenamedReExport } from './ts-thing'",
-      ),
-      [
-        {
-          module: "./ts-thing",
-          moduleSystem: "es6",
-          dynamic: false,
-          exoticallyRequired: false,
-        },
-      ],
-    );
+    deepEqual(extractWithSwc("export { ReExport as RenamedReExport } from './ts-thing'"), [
+      {
+        module: "./ts-thing",
+        moduleSystem: "es6",
+        dynamic: false,
+        exoticallyRequired: false,
+      },
+    ]);
   });
 
   it("leaves exports that are not re-exports alone", () => {

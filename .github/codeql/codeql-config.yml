@@ -1,4 +1,4 @@
-name: 'CodeQL config'
+name: "CodeQL config"
 
 paths:
   - bin/
@@ -7,12 +7,12 @@ paths:
   - tools/
   - types/
 paths-ignore:
-  - '**/*.schema.mjs'
-  - 'test/integration/**'
-  - 'test/*/__fixtures__/**'
-  - 'test/*/*/__fixtures__/**'
-  - 'test/*/*/*/__fixtures__/**'
-  - 'test/*/__mocks__/**'
-  - 'test/*/*/__mocks__/**'
+  - "**/*.schema.mjs"
+  - "test/integration/**"
+  - "test/*/__fixtures__/**"
+  - "test/*/*/__fixtures__/**"
+  - "test/*/*/*/__fixtures__/**"
+  - "test/*/__mocks__/**"
+  - "test/*/*/__mocks__/**"
 queries:
   - uses: security-and-quality

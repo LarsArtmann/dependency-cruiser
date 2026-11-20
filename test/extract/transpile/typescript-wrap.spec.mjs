@@ -15,17 +15,11 @@ describe("[I] typescript transpiler", () => {
   it("transpiles typescript", async () => {
     const lExpected = await normalizeSource(
       typeScriptRegularWrap.transpile(
-        readFileSync(
-          "./test/extract/transpile/__mocks__/typescriptscript.ts",
-          "utf8",
-        ),
+        readFileSync("./test/extract/transpile/__mocks__/typescriptscript.ts", "utf8"),
       ),
     );
     const lFound = await normalizeSource(
-      readFileSync(
-        "./test/extract/transpile/__fixtures__/typescriptscript.js",
-        "utf8",
-      ),
+      readFileSync("./test/extract/transpile/__fixtures__/typescriptscript.js", "utf8"),
     );
     equal(lExpected, lFound);
   });

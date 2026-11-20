@@ -1,16 +1,10 @@
 export function isDependent(pResolvedName) {
   return (pModule) =>
-    pModule.dependencies.some(
-      (pDependency) => pDependency.resolved === pResolvedName
-    );
+    pModule.dependencies.some((pDependency) => pDependency.resolved === pResolvedName);
 }
 
 export function metricsAreCalculable(pModule) {
-  return (
-    !pModule.coreModule &&
-    !pModule.couldNotResolve &&
-    !pModule.matchesDoNotFollow
-  );
+  return !pModule.coreModule && !pModule.couldNotResolve && !pModule.matchesDoNotFollow;
 }
 
 /**
@@ -21,15 +15,9 @@ export function metricsAreCalculable(pModule) {
  * @param {number} pAfferentCouplingCount
  * @returns number
  */
-export function calculateInstability(
-  pEfferentCouplingCount,
-  pAfferentCouplingCount
-) {
+export function calculateInstability(pEfferentCouplingCount, pAfferentCouplingCount) {
   // when both afferentCouplings and efferentCouplings equal 0 instability will
   // yield NaN. Judging Bob Martin's intention, a component with no outgoing
   // dependencies is maximum stable (0)
-  return (
-    pEfferentCouplingCount /
-      (pEfferentCouplingCount + pAfferentCouplingCount) || 0
-  );
+  return pEfferentCouplingCount / (pEfferentCouplingCount + pAfferentCouplingCount) || 0;
 }

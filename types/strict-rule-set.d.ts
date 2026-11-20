@@ -1,9 +1,5 @@
 import { SeverityType, RuleScopeType } from "./shared-types";
-import {
-  IBaseRuleType,
-  IRegularAllowedRuleType,
-  IFlattenedRuleSet,
-} from "./rule-set";
+import { IBaseRuleType, IRegularAllowedRuleType, IFlattenedRuleSet } from "./rule-set";
 import {
   IStrictToRestriction,
   IStrictFromRestriction,
@@ -24,14 +20,12 @@ export interface IStrictRegularForbiddenRuleType extends IStrictBaseRuleType {
   scope: RuleScopeType;
 }
 
-export interface IStrictReachabilityForbiddenRuleType
-  extends IStrictBaseRuleType {
+export interface IStrictReachabilityForbiddenRuleType extends IStrictBaseRuleType {
   from: IStrictBaseRestrictionType;
   to: IStrictReachabilityToRestrictionType;
 }
 
-export interface IStrictDependentsForbiddenRuleType
-  extends IStrictBaseRuleType {
+export interface IStrictDependentsForbiddenRuleType extends IStrictBaseRuleType {
   module: IStrictDependentsModuleRestrictionType;
   from: IStrictBaseRestrictionType;
 }

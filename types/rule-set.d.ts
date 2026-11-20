@@ -130,14 +130,9 @@ export interface IRegularAllowedRuleType {
   to: IToRestriction;
 }
 
-export type IAllowedRuleType =
-  | IRegularAllowedRuleType
-  | IReachabilityAllowedRuleType;
+export type IAllowedRuleType = IRegularAllowedRuleType | IReachabilityAllowedRuleType;
 
-export type IAnyRuleType =
-  | IForbiddenRuleType
-  | IAllowedRuleType
-  | IRequiredRuleType;
+export type IAnyRuleType = IForbiddenRuleType | IAllowedRuleType | IRequiredRuleType;
 
 export interface IFlattenedRuleSet {
   /**

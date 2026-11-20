@@ -26,10 +26,7 @@ describe("[I] extract/index - max depth", () => {
       );
       /* eslint import/no-dynamic-require:0, security/detect-non-literal-require:0 */
 
-      deepEqual(
-        lResult,
-        requireJSON(`./__fixtures__/max-depth-${pDepth}.json`),
-      );
+      deepEqual(lResult, requireJSON(`./__fixtures__/max-depth-${pDepth}.json`));
       // ajv.validate(resultSchema, lResult);
     }),
   );

@@ -10,20 +10,16 @@ function validateSystems(pModuleSystems) {
   if (
     Boolean(pModuleSystems) &&
     Array.isArray(pModuleSystems) &&
-    !pModuleSystems.every((pModuleSystem) =>
-      Boolean(pModuleSystem.match(MODULE_SYSTEM_LIST_RE))
-    )
+    !pModuleSystems.every((pModuleSystem) => Boolean(pModuleSystem.match(MODULE_SYSTEM_LIST_RE)))
   ) {
-    throw new Error(
-      `Invalid module system list: '${pModuleSystems.join(", ")}'\n`
-    );
+    throw new Error(`Invalid module system list: '${pModuleSystems.join(", ")}'\n`);
   }
 }
 
 function validateRegExpSafety(pPattern) {
   if (Boolean(pPattern) && !safeRegex(pPattern)) {
     throw new Error(
-      `The pattern '${pPattern}' will probably run very slowly - cowardly refusing to run.\n`
+      `The pattern '${pPattern}' will probably run very slowly - cowardly refusing to run.\n`,
     );
   }
 }
@@ -40,9 +36,7 @@ function validateOutputType(pOutputType) {
 
 function validateMaxDepth(pDepth) {
   if (Boolean(pDepth) && !pDepth.toString().match(VALID_DEPTH_RE)) {
-    throw new Error(
-      `'${pDepth}' is not a valid depth - use an integer between 0 and 99`
-    );
+    throw new Error(`'${pDepth}' is not a valid depth - use an integer between 0 and 99`);
   }
 }
 
@@ -52,12 +46,10 @@ function validateFocusDepth(pFocusDepth) {
 
   if (
     Boolean(pFocusDepth) &&
-    (Number.isNaN(lFocusDepth) ||
-      lFocusDepth < 0 ||
-      lFocusDepth > lMaxFocusDepth)
+    (Number.isNaN(lFocusDepth) || lFocusDepth < 0 || lFocusDepth > lMaxFocusDepth)
   ) {
     throw new Error(
-      `'${pFocusDepth}' is not a valid focus depth - use an integer between 0 and ${lMaxFocusDepth}`
+      `'${pFocusDepth}' is not a valid focus depth - use an integer between 0 and ${lMaxFocusDepth}`,
     );
   }
 }

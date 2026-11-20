@@ -16,16 +16,11 @@ import errorsAndKnownViolations from "./__mocks__/errors-and-known-violations.mj
 import instabilities from "./__mocks__/instabilities.mjs";
 
 function readFixture(pRelativePath) {
-  return readFileSync(
-    fileURLToPath(new URL(pRelativePath, import.meta.url)),
-    "utf8",
-  );
+  return readFileSync(fileURLToPath(new URL(pRelativePath, import.meta.url)), "utf8");
 }
 describe("[I] report/azure-devops", () => {
   it("says everything fine when everything is fine", () => {
-    const lFixture = readFixture(
-      "__mocks__/everything-fine-azure-devops-format.txt",
-    );
+    const lFixture = readFixture("__mocks__/everything-fine-azure-devops-format.txt");
     const lResult = render(okdeps);
 
     equal(normalizeNewline(lResult.output), normalizeNewline(lFixture));
@@ -33,9 +28,7 @@ describe("[I] report/azure-devops", () => {
   });
 
   it("says there's warnings when there's warnings", () => {
-    const lFixture = readFixture(
-      "__mocks__/there-are-warnings-azure-devops-format.txt",
-    );
+    const lFixture = readFixture("__mocks__/there-are-warnings-azure-devops-format.txt");
     const lResult = render(warndeps);
 
     equal(normalizeNewline(lResult.output), normalizeNewline(lFixture));
@@ -43,9 +36,7 @@ describe("[I] report/azure-devops", () => {
   });
 
   it("says there's errors when there's errors", () => {
-    const lFixture = readFixture(
-      "__mocks__/there-are-errors-azure-devops-format.txt",
-    );
+    const lFixture = readFixture("__mocks__/there-are-errors-azure-devops-format.txt");
     const lResult = render(errdeps);
 
     equal(normalizeNewline(lResult.output), normalizeNewline(lFixture));
@@ -53,9 +44,7 @@ describe("[I] report/azure-devops", () => {
   });
 
   it("renders module only transgressions", () => {
-    const lFixture = readFixture(
-      "__mocks__/module-errors-azure-devops-format.txt",
-    );
+    const lFixture = readFixture("__mocks__/module-errors-azure-devops-format.txt");
     const lResult = render(moduleErrs);
 
     equal(normalizeNewline(lResult.output), normalizeNewline(lFixture));
@@ -64,9 +53,7 @@ describe("[I] report/azure-devops", () => {
   });
 
   it("renders 'required' violations", () => {
-    const lFixture = readFixture(
-      "__mocks__/required-errors-azure-devops-format.txt",
-    );
+    const lFixture = readFixture("__mocks__/required-errors-azure-devops-format.txt");
     const lResult = render(requiredErrs);
 
     equal(normalizeNewline(lResult.output), normalizeNewline(lFixture));
@@ -75,9 +62,7 @@ describe("[I] report/azure-devops", () => {
   });
 
   it("renders circular transgressions", () => {
-    const lFixture = readFixture(
-      "__mocks__/circular-deps-azure-devops-format.txt",
-    );
+    const lFixture = readFixture("__mocks__/circular-deps-azure-devops-format.txt");
     const lResult = render(circulars);
 
     equal(normalizeNewline(lResult.output), normalizeNewline(lFixture));
@@ -95,9 +80,7 @@ describe("[I] report/azure-devops", () => {
   });
 
   it("renders instability transgressions", () => {
-    const lFixture = readFixture(
-      "__mocks__/instabilities-azure-devops-format.txt",
-    );
+    const lFixture = readFixture("__mocks__/instabilities-azure-devops-format.txt");
     const lResult = render(instabilities);
 
     equal(normalizeNewline(lResult.output), normalizeNewline(lFixture));
@@ -106,9 +89,7 @@ describe("[I] report/azure-devops", () => {
   });
 
   it("renders unsupported error levels (like 'ignore') as 'info'", () => {
-    const lFixture = readFixture(
-      "__mocks__/unsupported-severity-azure-devops-format.txt",
-    );
+    const lFixture = readFixture("__mocks__/unsupported-severity-azure-devops-format.txt");
     const lResult = render(unsupportedErrorLevels);
 
     equal(normalizeNewline(lResult.output), normalizeNewline(lFixture));
@@ -117,9 +98,7 @@ describe("[I] report/azure-devops", () => {
   });
 
   it("renders known errors in a single warning", () => {
-    const lFixture = readFixture(
-      "__mocks__/known-violations-azure-devops-format.txt",
-    );
+    const lFixture = readFixture("__mocks__/known-violations-azure-devops-format.txt");
     const lResult = render(knownViolations);
 
     equal(normalizeNewline(lResult.output), normalizeNewline(lFixture));
@@ -127,9 +106,7 @@ describe("[I] report/azure-devops", () => {
   });
 
   it("renders known errors along with other errors", () => {
-    const lFixture = readFixture(
-      "__mocks__/errors-and-known-violations-azure-devops-format.txt",
-    );
+    const lFixture = readFixture("__mocks__/errors-and-known-violations-azure-devops-format.txt");
     const lResult = render(errorsAndKnownViolations);
 
     equal(normalizeNewline(lResult.output), normalizeNewline(lFixture));

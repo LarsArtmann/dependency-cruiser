@@ -31,9 +31,7 @@ describe("[U] cache/metadata-strategy - getRevisionData", () => {
           interestingChangeTypes: INTERESTING_CHANGE_TYPES,
           shaRetrievalFn: () => DUMMY_SHA,
           diffListFn: () => {
-            throw new Error(
-              "fatal: not a git repository (or any of the parent directories): .git",
-            );
+            throw new Error("fatal: not a git repository (or any of the parent directories): .git");
           },
         },
       );
@@ -393,13 +391,7 @@ describe("[U] cache/metadata-strategy - revisionDataEqual", () => {
   });
 
   it("returns false when new revision data object doesn't exist", () => {
-    equal(
-      new MetaDataStrategy().revisionDataEqual(
-        { SHA1: "some-sha", changes: [] },
-        null,
-      ),
-      false,
-    );
+    equal(new MetaDataStrategy().revisionDataEqual({ SHA1: "some-sha", changes: [] }, null), false);
   });
 
   it("returns false when sha-sums aren't equal", () => {

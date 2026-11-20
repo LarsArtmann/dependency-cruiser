@@ -4,11 +4,7 @@ import makeAbsolute from "./make-absolute.mjs";
 
 const require = createRequire(import.meta.url);
 
-function pryConfigFromTheConfig(
-  pWebpackConfigModule,
-  pEnvironment,
-  pArguments
-) {
+function pryConfigFromTheConfig(pWebpackConfigModule, pEnvironment, pArguments) {
   let lReturnValue = pWebpackConfigModule;
 
   if (typeof pWebpackConfigModule === "function") {
@@ -16,11 +12,7 @@ function pryConfigFromTheConfig(
   }
 
   if (Array.isArray(pWebpackConfigModule)) {
-    lReturnValue = pryConfigFromTheConfig(
-      pWebpackConfigModule[0],
-      pEnvironment,
-      pArguments
-    );
+    lReturnValue = pryConfigFromTheConfig(pWebpackConfigModule[0], pEnvironment, pArguments);
   }
 
   return lReturnValue;
@@ -38,7 +30,7 @@ function suggestModules(pSuggestionList, pWebpackConfigFilename) {
     lReturnValue = lSuggestionList.reduce(
       (pAll, pCurrent) => `${pAll}         - ${pCurrent.module || pCurrent}\n`,
       `\n         Some npm modules that might fix that problem (one of which you'll` +
-        `\n         need so '${pWebpackConfigFilename}' works with webpack anyway):\n`
+        `\n         need so '${pWebpackConfigFilename}' works with webpack anyway):\n`,
     );
   }
   return lReturnValue;
@@ -57,20 +49,14 @@ function tryRegisterNonNative(pWebpackConfigFilename) {
         `\n${suggestModules(
           // eslint-disable-next-line security/detect-object-injection
           interpret.extensions[lConfigExtension],
-          pWebpackConfigFilename
-        )}`
+          pWebpackConfigFilename,
+        )}`,
     );
   }
 }
 
 function isNativelySupported(pWebpackConfigFilename) {
-  const lNativelySupportedExtensions = [
-    ".js",
-    ".cjs",
-    ".mjs",
-    ".json",
-    ".node",
-  ];
+  const lNativelySupportedExtensions = [".js", ".cjs", ".mjs", ".json", ".node"];
   const lWebpackConfigExtension = extname(pWebpackConfigFilename);
   return lNativelySupportedExtensions.includes(lWebpackConfigExtension);
 }
@@ -78,9 +64,7 @@ function isNativelySupported(pWebpackConfigFilename) {
 async function attemptImport(pAbsoluteWebpackConfigFileName) {
   try {
     if (isNativelySupported(pAbsoluteWebpackConfigFileName)) {
-      const { default: lModule } = await import(
-        `file://${pAbsoluteWebpackConfigFileName}`
-      );
+      const { default: lModule } = await import(`file://${pAbsoluteWebpackConfigFileName}`);
       return lModule;
     } else {
       tryRegisterNonNative(pAbsoluteWebpackConfigFileName);
@@ -95,7 +79,7 @@ async function attemptImport(pAbsoluteWebpackConfigFileName) {
   } catch (pError) {
     throw new Error(
       `The webpack config '${pAbsoluteWebpackConfigFileName}' seems to be not quite valid for use:` +
-        `\n\n          "${pError}"\n`
+        `\n\n          "${pError}"\n`,
     );
   }
 }
@@ -116,14 +100,14 @@ async function attemptImport(pAbsoluteWebpackConfigFileName) {
 export default async function extractWebpackResolveConfig(
   pWebpackConfigFilename,
   pEnvironment,
-  pArguments
+  pArguments,
 ) {
   let lReturnValue = {};
   const lAbsoluteConfigFilename = makeAbsolute(pWebpackConfigFilename);
   const lWebpackConfig = pryConfigFromTheConfig(
     await attemptImport(lAbsoluteConfigFilename),
     pEnvironment,
-    pArguments
+    pArguments,
   );
 
   if (lWebpackConfig.resolve) {

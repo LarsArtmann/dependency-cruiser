@@ -16,12 +16,10 @@ import findExtensions from "./find-extensions.mjs";
 function usesTypeScript(pInitOptions, pExtensions) {
   return Boolean(
     pInitOptions.tsConfig ||
-      pInitOptions.tsPreCompilationDeps ||
-      (pExtensions || []).some((pExtension) =>
-        [".ts", ".tsx", ".d.ts", ".mts", ".d.mts", ".cts", ".d.cts"].includes(
-          pExtension,
-        ),
-      ),
+    pInitOptions.tsPreCompilationDeps ||
+    (pExtensions || []).some((pExtension) =>
+      [".ts", ".tsx", ".d.ts", ".mts", ".d.mts", ".cts", ".d.cts"].includes(pExtension),
+    ),
   );
 }
 
@@ -52,9 +50,7 @@ function populate(pInitOptions) {
     ),
     testLocation: pInitOptions.isMonoRepo
       ? []
-      : toSourceLocationArray(
-          pInitOptions.testLocation || getTestFolderCandidates(),
-        ),
+      : toSourceLocationArray(pInitOptions.testLocation || getTestFolderCandidates()),
   };
   const lExtensions = getExtensions(lReturnValue);
   lReturnValue.usesTypeScript = usesTypeScript(pInitOptions, lExtensions);
@@ -75,10 +71,7 @@ export default function normalizeInitOptions(pInitOptions) {
   if (!has(lReturnValue, "hasTestsOutsideSource")) {
     lReturnValue.hasTestsOutsideSource =
       !pInitOptions.isMonoRepo &&
-      !hasTestsWithinSource(
-        lReturnValue.testLocation,
-        lReturnValue.sourceLocation,
-      );
+      !hasTestsWithinSource(lReturnValue.testLocation, lReturnValue.sourceLocation);
   }
   return lReturnValue;
 }

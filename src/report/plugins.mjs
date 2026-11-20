@@ -33,9 +33,7 @@ async function getPluginReporter(pOutputType) {
     const lModule = await import(pOutputType);
     lReturnValue = lModule.default;
   } catch (pError) {
-    throw new Error(
-      `Could not find reporter plugin '${pOutputType}' (or it isn't valid)`
-    );
+    throw new Error(`Could not find reporter plugin '${pOutputType}' (or it isn't valid)`);
   }
   if (!isValidPlugin(lReturnValue)) {
     throw new Error(`${pOutputType} is not a valid plugin`);

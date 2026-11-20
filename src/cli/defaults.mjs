@@ -5,8 +5,7 @@ export const RULES_FILE_NAME_SEARCH_ARRAY = [
   ".dependency-cruiser.cjs",
   ".dependency-cruiser.mjs",
 ];
-export const DEFAULT_BASELINE_FILE_NAME =
-  ".dependency-cruiser-known-violations.json";
+export const DEFAULT_BASELINE_FILE_NAME = ".dependency-cruiser-known-violations.json";
 export const DEFAULT_CONFIG_FILE_NAME = ".dependency-cruiser.js";
 export const WEBPACK_CONFIG = "webpack.config.js";
 export const TYPESCRIPT_CONFIG = "tsconfig.json";

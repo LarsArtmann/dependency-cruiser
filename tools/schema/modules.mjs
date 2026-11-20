@@ -6,8 +6,7 @@ export default {
   definitions: {
     ModulesType: {
       type: "array",
-      description:
-        "A list of modules, with for each module the modules it depends upon",
+      description: "A list of modules, with for each module the modules it depends upon",
       items: { $ref: "#/definitions/ModuleType" },
     },
     ModuleType: {
@@ -17,8 +16,7 @@ export default {
       properties: {
         source: {
           type: "string",
-          description:
-            "The (resolved) file name of the module, e.g. 'src/main/index.js'",
+          description: "The (resolved) file name of the module, e.g. 'src/main/index.js'",
         },
         valid: {
           type: "boolean",
@@ -116,8 +114,7 @@ export default {
           type: "array",
           items: { $ref: "#/definitions/RuleSummaryType" },
           description:
-            "an array of rules violated by this module - left out if the module " +
-            "is valid",
+            "an array of rules violated by this module - left out if the module " + "is valid",
         },
         consolidated: {
           type: "boolean",
@@ -160,8 +157,7 @@ export default {
         },
         asDefinedInRule: {
           type: "string",
-          description:
-            "The name of the rule where the reachability was defined",
+          description: "The name of the rule where the reachability was defined",
         },
         matchedFrom: {
           type: "string",
@@ -191,19 +187,16 @@ export default {
               },
               via: {
                 type: "array",
-                description:
-                  "The path along which the 'to' module is reachable from this one.",
+                description: "The path along which the 'to' module is reachable from this one.",
                 items: { type: "string" },
               },
             },
           },
-          description:
-            "An array of modules that is (transitively) reachable from this module.",
+          description: "An array of modules that is (transitively) reachable from this module.",
         },
         asDefinedInRule: {
           type: "string",
-          description:
-            "The name of the rule within which the reachability is restricted",
+          description: "The name of the rule within which the reachability is restricted",
         },
       },
     },

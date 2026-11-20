@@ -196,10 +196,7 @@ describe("[U] config-utl/mergeRuleSets - allowed", () => {
 
   it("extending allowed with something already in yields that allowed (dedup)", () => {
     deepEqual(
-      merge(
-        { allowed: [{ from: "test", to: "src" }] },
-        { allowed: [{ from: "test", to: "src" }] },
-      ),
+      merge({ allowed: [{ from: "test", to: "src" }] }, { allowed: [{ from: "test", to: "src" }] }),
       {
         allowed: [{ from: "test", to: "src" }],
         allowedSeverity: "warn",
@@ -218,10 +215,7 @@ describe("[U] config-utl/mergeRuleSets - allowed", () => {
 
   it("extending allowed with something not yet in yields that allowed + the extension", () => {
     deepEqual(
-      merge(
-        { allowed: [{ from: "bin", to: "test" }] },
-        { allowed: [{ from: "src", to: "test" }] },
-      ),
+      merge({ allowed: [{ from: "bin", to: "test" }] }, { allowed: [{ from: "src", to: "test" }] }),
       {
         allowedSeverity: "warn",
         allowed: [
@@ -242,25 +236,19 @@ describe("[U] config-utl/mergeRuleSets - allowedSeverity", () => {
   });
 
   it("extending empty set with allowed + allowedSeverity error yields allowedSeverity error", () => {
-    deepEqual(
-      merge({}, { allowed: [{ from: {}, to: {} }], allowedSeverity: "error" }),
-      {
-        allowed: [{ from: {}, to: {} }],
-        allowedSeverity: "error",
-        options: {},
-      },
-    );
+    deepEqual(merge({}, { allowed: [{ from: {}, to: {} }], allowedSeverity: "error" }), {
+      allowed: [{ from: {}, to: {} }],
+      allowedSeverity: "error",
+      options: {},
+    });
   });
 
   it("extending allowedSeverity error with nothing yields allowedSeverity error", () => {
-    deepEqual(
-      merge({ allowed: [{ from: {}, to: {} }], allowedSeverity: "error" }, {}),
-      {
-        allowed: [{ from: {}, to: {} }],
-        allowedSeverity: "error",
-        options: {},
-      },
-    );
+    deepEqual(merge({ allowed: [{ from: {}, to: {} }], allowedSeverity: "error" }, {}), {
+      allowed: [{ from: {}, to: {} }],
+      allowedSeverity: "error",
+      options: {},
+    });
   });
 
   it("extending allowedSeverity error with info yields allowedSeverity info", () => {

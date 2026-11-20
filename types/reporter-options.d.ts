@@ -1,9 +1,4 @@
-import {
-  IExcludeType,
-  IFocusType,
-  IIncludeOnlyType,
-  IReachesType,
-} from "./filter-types";
+import { IExcludeType, IFocusType, IIncludeOnlyType, IReachesType } from "./filter-types";
 
 export interface IReporterOptions {
   /**

@@ -3,35 +3,25 @@ import extractTypescript from "./extract-typescript.utl.mjs";
 
 describe("[U] ast-extractors/extract-typescript - dynamic imports", () => {
   it("correctly detects a dynamic import statement", () => {
-    deepEqual(
-      extractTypescript(
-        "import('judeljo').then(judeljo => { judeljo.hochik() })",
-      ),
-      [
-        {
-          module: "judeljo",
-          moduleSystem: "es6",
-          dynamic: true,
-          exoticallyRequired: false,
-        },
-      ],
-    );
+    deepEqual(extractTypescript("import('judeljo').then(judeljo => { judeljo.hochik() })"), [
+      {
+        module: "judeljo",
+        moduleSystem: "es6",
+        dynamic: true,
+        exoticallyRequired: false,
+      },
+    ]);
   });
 
   it("correctly detects a dynamic import statement with a template that has no placeholders", () => {
-    deepEqual(
-      extractTypescript(
-        "import(`judeljo`).then(judeljo => { judeljo.hochik() })",
-      ),
-      [
-        {
-          module: "judeljo",
-          moduleSystem: "es6",
-          dynamic: true,
-          exoticallyRequired: false,
-        },
-      ],
-    );
+    deepEqual(extractTypescript("import(`judeljo`).then(judeljo => { judeljo.hochik() })"), [
+      {
+        module: "judeljo",
+        moduleSystem: "es6",
+        dynamic: true,
+        exoticallyRequired: false,
+      },
+    ]);
   });
 
   it("ignores dynamic import statements with a template that has placeholders", () => {
@@ -46,19 +36,12 @@ describe("[U] ast-extractors/extract-typescript - dynamic imports", () => {
 
   it("ignores dynamic import statements with a non-string parameter", () => {
     deepEqual(
-      extractTypescript(
-        "import(elaborateFunctionCall()).then(judeljo => { judeljo.hochik() })",
-      ),
+      extractTypescript("import(elaborateFunctionCall()).then(judeljo => { judeljo.hochik() })"),
       [],
     );
   });
 
   it("ignores dynamic import statements without a parameter", () => {
-    deepEqual(
-      extractTypescript(
-        "import(/* nothing */).then(judeljo => { judeljo.hochik() })",
-      ),
-      [],
-    );
+    deepEqual(extractTypescript("import(/* nothing */).then(judeljo => { judeljo.hochik() })"), []);
   });
 });

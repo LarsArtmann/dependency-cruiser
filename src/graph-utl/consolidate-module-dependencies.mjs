@@ -7,12 +7,8 @@ function mergeDependency(pLeftDependency, pRightDependency) {
   return {
     ...pLeftDependency,
     ...pRightDependency,
-    dependencyTypes: uniq(
-      pLeftDependency.dependencyTypes.concat(pRightDependency.dependencyTypes)
-    ),
-    rules: pLeftDependency.rules
-      .concat(pRightDependency?.rules ?? [])
-      .sort(compare.rules),
+    dependencyTypes: uniq(pLeftDependency.dependencyTypes.concat(pRightDependency.dependencyTypes)),
+    rules: pLeftDependency.rules.concat(pRightDependency?.rules ?? []).sort(compare.rules),
     valid: pLeftDependency.valid && pRightDependency.valid,
   };
 }
@@ -27,7 +23,7 @@ function mergeDependencies(pResolvedName, pDependencies) {
         dependencyTypes: [],
         rules: [],
         valid: true,
-      }
+      },
     );
 }
 
@@ -36,9 +32,7 @@ function consolidateDependencies(pDependencies) {
   let lReturnValue = [];
 
   while (lDependencies.length > 0) {
-    lReturnValue.push(
-      mergeDependencies(lDependencies[0].resolved, lDependencies)
-    );
+    lReturnValue.push(mergeDependencies(lDependencies[0].resolved, lDependencies));
     lDependencies = _reject(lDependencies, {
       resolved: lDependencies[0].resolved,
     });

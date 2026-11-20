@@ -11,9 +11,7 @@ function replaceFromWordList(pPathElement, pWordList, pCached) {
   return pPathElement
     .split(".")
     .map((pElement, pIndex) =>
-      pCached
-        ? replaceCached(pElement, pIndex, pWordList)
-        : replace(pElement, pIndex, pWordList)
+      pCached ? replaceCached(pElement, pIndex, pWordList) : replace(pElement, pIndex, pWordList),
     )
     .join(".");
 }
@@ -49,7 +47,7 @@ export function anonymizePathElement(
   pPathElement,
   pWordList = [],
   pWhiteListRE = /^$/g,
-  pCached = true
+  pCached = true,
 ) {
   return pWhiteListRE.test(pPathElement)
     ? pPathElement

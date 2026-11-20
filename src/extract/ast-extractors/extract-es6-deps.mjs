@@ -45,6 +45,6 @@ export default function extractES6Dependencies(pAST, pDependencies) {
       ExportNamedDeclaration: pushSourceValue,
     },
     // see https://github.com/acornjs/acorn/issues/746
-    walk_base
+    walk_base,
   );
 }

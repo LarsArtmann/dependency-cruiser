@@ -4,13 +4,11 @@ const REPORT_DEFAULTS = {
   minify: true,
 };
 
-const renderNode = (pNode, pText) =>
-  `${pNode}["${pText.length > 0 ? pText : " "}"]`;
+const renderNode = (pNode, pText) => `${pNode}["${pText.length > 0 ? pText : " "}"]`;
 
 const renderEdge = (pFrom, pTo) => `${pFrom.node}-->${pTo.node}`;
 
-const renderEdges = (pEdges) =>
-  pEdges.map((pEdge) => renderEdge(pEdge.from, pEdge.to)).join("\n");
+const renderEdges = (pEdges) => pEdges.map((pEdge) => renderEdge(pEdge.from, pEdge.to)).join("\n");
 
 /**
  * @param {import('../../types/dependency-cruiser').ICruiseResult} pCruiseResult
@@ -50,8 +48,7 @@ function renderSubgraphs(pSource, pOptions, pDepth = 0) {
       const lIndent = indent(pDepth, pOptions.minify);
       const source = pSource[pName];
       const children = renderSubgraphs(source.children, pOptions, pDepth + 1);
-      if (children === "")
-        return `${lIndent}${renderNode(source.node, source.text)}`;
+      if (children === "") return `${lIndent}${renderNode(source.node, source.text)}`;
 
       return renderSubgraph(source.node, source.text, children, lIndent);
     })
@@ -92,12 +89,7 @@ function focusHighlights(pModules, pNamesHashMap) {
   const lHighLightStyle = "fill:lime,color:black";
 
   return pModules
-    .filter(
-      (pModule) =>
-        pModule.matchesFocus ||
-        pModule.matchesReaches ||
-        pModule.matchesHighlight
-    )
+    .filter((pModule) => pModule.matchesFocus || pModule.matchesReaches || pModule.matchesHighlight)
     .reduce((pAll, pModule) => {
       const lSource = pNamesHashMap.get(pModule.source);
       return `${pAll}\nstyle ${lSource} ${lHighLightStyle}`;

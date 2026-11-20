@@ -15,14 +15,8 @@ const rxjs = requireJSON("./__mocks__/rxjs.json");
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 
 const fixturesFolder = join(__dirname, "__fixtures__");
-const flatDot = readFileSync(
-  join(fixturesFolder, "dependency-cruiser-2020-01-25.dot"),
-  "utf8",
-);
-const flatOrphansDot = readFileSync(
-  join(fixturesFolder, "orphans.dot"),
-  "utf8",
-);
+const flatDot = readFileSync(join(fixturesFolder, "dependency-cruiser-2020-01-25.dot"), "utf8");
+const flatOrphansDot = readFileSync(join(fixturesFolder, "orphans.dot"), "utf8");
 const flatRxJs = readFileSync(join(fixturesFolder, "rxjs.dot"), "utf8");
 
 describe("[I] report/dot/flat-level reporter", () => {

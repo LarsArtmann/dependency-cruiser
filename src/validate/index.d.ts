@@ -37,10 +37,7 @@ export interface IValidationResult {
  * Validates the pModule module against the given
  * ruleset pRuleSet
  */
-export function module(
-  pRuleSet: IFlattenedRuleSet,
-  pModule: IModule
-): IValidationResult;
+export function module(pRuleSet: IFlattenedRuleSet, pModule: IModule): IValidationResult;
 
 /**
  * Validates the pFrom and pTo dependency pair against the given
@@ -49,7 +46,7 @@ export function module(
 export function dependency(
   pRuleSet: IFlattenedRuleSet,
   pFrom: IModule,
-  pTo: IDependency
+  pTo: IDependency,
 ): IValidationResult;
 
 /**
@@ -59,5 +56,5 @@ export function dependency(
 export function folder(
   pRuleSet: IFlattenedRuleSet,
   pFromFolder: IFolder,
-  pToFolder: IFolderDependency
+  pToFolder: IFolderDependency,
 ): IValidationResult;

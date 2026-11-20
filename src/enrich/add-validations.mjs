@@ -3,9 +3,7 @@ import validate from "../validate/index.mjs";
 function addDependencyViolations(pModule, pDependency, pRuleSet, pValidate) {
   return {
     ...pDependency,
-    ...(pValidate
-      ? validate.dependency(pRuleSet, pModule, pDependency)
-      : { valid: true }),
+    ...(pValidate ? validate.dependency(pRuleSet, pModule, pDependency) : { valid: true }),
   };
 }
 
@@ -26,7 +24,7 @@ export default function addValidations(pModules, pRuleSet, pValidate) {
     ...pModule,
     ...(pValidate ? validate.module(pRuleSet, pModule) : { valid: true }),
     dependencies: pModule.dependencies.map((pDependency) =>
-      addDependencyViolations(pModule, pDependency, pRuleSet, pValidate)
+      addDependencyViolations(pModule, pDependency, pRuleSet, pValidate),
     ),
   }));
 }

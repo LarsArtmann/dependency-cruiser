@@ -32,9 +32,7 @@ function getRandomChar(pChar) {
     case NUMBER:
       return random(0, lMaxDecimalChar);
     case UPPERCASE:
-      return lLowerCaseChars[
-        random(0, lLowerCaseChars.length - 1)
-      ].toUpperCase();
+      return lLowerCaseChars[random(0, lLowerCaseChars.length - 1)].toUpperCase();
     default:
       return lLowerCaseChars[random(0, lLowerCaseChars.length - 1)];
   }

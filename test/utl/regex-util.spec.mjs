@@ -11,33 +11,21 @@ describe("[U] utl/regex-util", () => {
   });
 
   it("replaceGroupPlaceholders - replaces if passed groupless match result and a $0", () => {
-    equal(
-      replaceGroupPlaceholders("$0/aap|noot", ["houwoei"]),
-      "houwoei/aap|noot",
-    );
+    equal(replaceGroupPlaceholders("$0/aap|noot", ["houwoei"]), "houwoei/aap|noot");
   });
 
   it("replaceGroupPlaceholders - replaces if passed groupy match result and a $1", () => {
-    equal(
-      replaceGroupPlaceholders("$1/aap|noot", ["whole/result/part", "part"]),
-      "part/aap|noot",
-    );
+    equal(replaceGroupPlaceholders("$1/aap|noot", ["whole/result/part", "part"]), "part/aap|noot");
   });
 
   it("replaceGroupPlaceholders - replaces if passed groupy match result and multiple $1", () => {
     equal(
-      replaceGroupPlaceholders("$1|$1/[^/]+/|noot", [
-        "whole/result/part",
-        "part",
-      ]),
+      replaceGroupPlaceholders("$1|$1/[^/]+/|noot", ["whole/result/part", "part"]),
       "part|part/[^/]+/|noot",
     );
   });
 
   it("replaceGroupPlaceholders - replaces if passed groupy match result and multiple groups", () => {
-    equal(
-      replaceGroupPlaceholders("$1|$2", ["start/thing/part", "start", "part"]),
-      "start|part",
-    );
+    equal(replaceGroupPlaceholders("$1|$2", ["start/thing/part", "start", "part"]), "start|part");
   });
 });

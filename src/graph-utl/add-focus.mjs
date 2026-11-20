@@ -16,9 +16,7 @@ function tag(pModuleNamesSet) {
 function scrub(pModuleNamesSet) {
   return (pModule) => ({
     ...pModule,
-    dependencies: pModule.dependencies.filter(({ resolved }) =>
-      pModuleNamesSet.has(resolved)
-    ),
+    dependencies: pModule.dependencies.filter(({ resolved }) => pModuleNamesSet.has(resolved)),
   });
 }
 
@@ -31,20 +29,14 @@ function scrub(pModuleNamesSet) {
 export default function addFocus(pModules, pFilter) {
   if (has(pFilter, "path")) {
     const lDepth = typeof pFilter.depth === "undefined" ? 1 : pFilter.depth;
-    const lFocusedModuleNames = getFocusModules(pModules, pFilter).map(
-      ({ source }) => source
-    );
+    const lFocusedModuleNames = getFocusModules(pModules, pFilter).map(({ source }) => source);
     let lReachableModuleNamesArray = [];
     let lIndexedModules = new IndexedModuleGraph(pModules);
 
     for (let lFocusedModule of lFocusedModuleNames) {
       lReachableModuleNamesArray = lReachableModuleNamesArray
-        .concat(
-          lIndexedModules.findTransitiveDependents(lFocusedModule, lDepth)
-        )
-        .concat(
-          lIndexedModules.findTransitiveDependencies(lFocusedModule, lDepth)
-        );
+        .concat(lIndexedModules.findTransitiveDependents(lFocusedModule, lDepth))
+        .concat(lIndexedModules.findTransitiveDependencies(lFocusedModule, lDepth));
     }
 
     const lFocusedModuleNamesSet = new Set(lFocusedModuleNames);

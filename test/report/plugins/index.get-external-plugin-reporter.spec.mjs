@@ -8,10 +8,7 @@ const FIXTURE_DIRECTORY = join(__dirname, "__fixtures__");
 
 describe("[I] report/plugins - getExternalPluginReporter", () => {
   it("throws when the plugin:reporter is not a valid plugin (missing exit code)", async () => {
-    const lNoExitCodePlugin = join(
-      FIXTURE_DIRECTORY,
-      "invalid-no-exit-code-plugin.cjs",
-    );
+    const lNoExitCodePlugin = join(FIXTURE_DIRECTORY, "invalid-no-exit-code-plugin.cjs");
     let lErrorMessage = "none";
 
     try {
@@ -19,17 +16,11 @@ describe("[I] report/plugins - getExternalPluginReporter", () => {
     } catch (pError) {
       lErrorMessage = pError.message;
     }
-    equal(
-      lErrorMessage.includes(`${lNoExitCodePlugin} is not a valid plugin`),
-      true,
-    );
+    equal(lErrorMessage.includes(`${lNoExitCodePlugin} is not a valid plugin`), true);
   });
 
   it("throws when the plugin:reporter is not a valid plugin (missing output)", async () => {
-    const lNoOutputPlugin = join(
-      FIXTURE_DIRECTORY,
-      "invalid-no-output-plugin.cjs",
-    );
+    const lNoOutputPlugin = join(FIXTURE_DIRECTORY, "invalid-no-output-plugin.cjs");
     let lErrorMessage = "none";
 
     try {
@@ -37,10 +28,7 @@ describe("[I] report/plugins - getExternalPluginReporter", () => {
     } catch (pError) {
       lErrorMessage = pError.message;
     }
-    equal(
-      lErrorMessage.includes(`${lNoOutputPlugin} is not a valid plugin`),
-      true,
-    );
+    equal(lErrorMessage.includes(`${lNoOutputPlugin} is not a valid plugin`), true);
   });
 
   it("throws when the plugin:reporter does not exist", async () => {
@@ -51,10 +39,7 @@ describe("[I] report/plugins - getExternalPluginReporter", () => {
     } catch (pError) {
       lErrorMessage = pError.message;
     }
-    match(
-      lErrorMessage,
-      /Could not find reporter plugin 'this-plugin-does-not-exist'/,
-    );
+    match(lErrorMessage, /Could not find reporter plugin 'this-plugin-does-not-exist'/);
   });
 
   it("returns false when it's not a plugin", async () => {

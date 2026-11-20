@@ -22,12 +22,7 @@ export default function enrich(pModules, pOptions, pFileAndDirectoryArray) {
   const lReturnValue = {
     modules: lModules,
     ...lFolders,
-    summary: summarize(
-      lModules,
-      pOptions,
-      pFileAndDirectoryArray,
-      lFolders.folders
-    ),
+    summary: summarize(lModules, pOptions, pFileAndDirectoryArray, lFolders.folders),
   };
 
   return lReturnValue;

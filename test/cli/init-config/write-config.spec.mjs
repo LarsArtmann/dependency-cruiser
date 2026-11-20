@@ -14,8 +14,7 @@ describe("[U] cli/init-config/write-config", () => {
   });
 
   it("writes if there's no file there yet", async () => {
-    const lEmptyDirectory =
-      "test/cli/__fixtures__/init-config/no-config-files-exist";
+    const lEmptyDirectory = "test/cli/__fixtures__/init-config/no-config-files-exist";
     const lCustomConfigFileName = "depcruise.config.js";
     const lConfigResultFileName = `./${join(
       "../__fixtures__/init-config/no-config-files-exist",

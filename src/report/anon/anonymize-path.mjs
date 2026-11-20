@@ -21,15 +21,9 @@ export const WHITELIST_RE =
  *                              modifier on it.
  * @returns {string} - anonymized path
  */
-export function anonymizePath(
-  pPath,
-  pWordList = [],
-  pWhiteListRE = WHITELIST_RE,
-) {
+export function anonymizePath(pPath, pWordList = [], pWhiteListRE = WHITELIST_RE) {
   return pPath
     .split("/")
-    .map((pPathElement) =>
-      anonymizePathElement(pPathElement, pWordList, pWhiteListRE),
-    )
+    .map((pPathElement) => anonymizePathElement(pPathElement, pWordList, pWhiteListRE))
     .join("/");
 }

@@ -21,17 +21,13 @@ describe("[I] config-utl/extract-ts-config - flatten typescript config - simple 
 
   it("throws when a config file is passed that does not contain valid json", () => {
     throws(() => {
-      loadTSConfig(
-        getFullPath("./__mocks__/typescriptconfig/tsconfig.invalid.json"),
-      );
+      loadTSConfig(getFullPath("./__mocks__/typescriptconfig/tsconfig.invalid.json"));
     });
   });
 
   it("returns an empty object when an empty config file is passed", () => {
     deepEqual(
-      loadTSConfig(
-        getFullPath("./__mocks__/typescriptconfig/tsconfig.empty.json"),
-      ).options,
+      loadTSConfig(getFullPath("./__mocks__/typescriptconfig/tsconfig.empty.json")).options,
       {
         configFilePath: pathToPosix(
           getFullPath("./__mocks__/typescriptconfig/tsconfig.empty.json"),
@@ -42,14 +38,10 @@ describe("[I] config-utl/extract-ts-config - flatten typescript config - simple 
 
   it("returns an empty object when an empty config file with comments is passed", () => {
     deepEqual(
-      loadTSConfig(
-        getFullPath("./__mocks__/typescriptconfig/tsconfig.withcomments.json"),
-      ).options,
+      loadTSConfig(getFullPath("./__mocks__/typescriptconfig/tsconfig.withcomments.json")).options,
       {
         configFilePath: pathToPosix(
-          getFullPath(
-            "./__mocks__/typescriptconfig/tsconfig.withcomments.json",
-          ),
+          getFullPath("./__mocks__/typescriptconfig/tsconfig.withcomments.json"),
         ),
       },
     );
@@ -57,16 +49,11 @@ describe("[I] config-utl/extract-ts-config - flatten typescript config - simple 
 
   it("returns an object with a bunch of options when the default ('--init') config file is passed", () => {
     deepEqual(
-      loadTSConfig(
-        getFullPath(
-          "./__mocks__/typescriptconfig/tsconfig.asgeneratedbydefault.json",
-        ),
-      ).options,
+      loadTSConfig(getFullPath("./__mocks__/typescriptconfig/tsconfig.asgeneratedbydefault.json"))
+        .options,
       {
         configFilePath: pathToPosix(
-          getFullPath(
-            "./__mocks__/typescriptconfig/tsconfig.asgeneratedbydefault.json",
-          ),
+          getFullPath("./__mocks__/typescriptconfig/tsconfig.asgeneratedbydefault.json"),
         ),
         esModuleInterop: true,
         module: 1,
@@ -80,32 +67,22 @@ describe("[I] config-utl/extract-ts-config - flatten typescript config - simple 
 describe("[I] config-utl/extract-ts-config - flatten typescript config - 'extend' config scenarios", () => {
   it("throws when a config file is passed that contains a extends to a non-existing file", () => {
     throws(() => {
-      loadTSConfig(
-        getFullPath(
-          "./__mocks__/typescriptconfig/tsconfig.extendsnonexisting.json",
-        ),
-      );
+      loadTSConfig(getFullPath("./__mocks__/typescriptconfig/tsconfig.extendsnonexisting.json"));
     });
   });
 
   it("throws when a config file is passed that has a circular reference", () => {
     throws(() => {
-      loadTSConfig(
-        getFullPath("./__mocks__/typescriptconfig/tsconfig.circular.json"),
-      );
+      loadTSConfig(getFullPath("./__mocks__/typescriptconfig/tsconfig.circular.json"));
     }, /error TS18000: Circularity detected while resolving configuration/);
   });
 
   it("returns an empty object (even no 'extend') when a config with an extend to an empty base is passed", () => {
     deepEqual(
-      loadTSConfig(
-        getFullPath("./__mocks__/typescriptconfig/tsconfig.simpleextends.json"),
-      ).options,
+      loadTSConfig(getFullPath("./__mocks__/typescriptconfig/tsconfig.simpleextends.json")).options,
       {
         configFilePath: pathToPosix(
-          getFullPath(
-            "./__mocks__/typescriptconfig/tsconfig.simpleextends.json",
-          ),
+          getFullPath("./__mocks__/typescriptconfig/tsconfig.simpleextends.json"),
         ),
       },
     );
@@ -113,9 +90,7 @@ describe("[I] config-utl/extract-ts-config - flatten typescript config - 'extend
 
   it("returns an object with properties from base, extends & overrides from extends - non-compilerOptions", () => {
     const lParseResult = loadTSConfig(
-      getFullPath(
-        "./__mocks__/typescriptconfig/tsconfig.noncompileroptionsextends.json",
-      ),
+      getFullPath("./__mocks__/typescriptconfig/tsconfig.noncompileroptionsextends.json"),
     );
     const lWildCardDirectories = {};
 
@@ -132,9 +107,7 @@ describe("[I] config-utl/extract-ts-config - flatten typescript config - 'extend
       // filesSpecs: ["./dummysrc.ts"],
       options: {
         configFilePath: pathToPosix(
-          getFullPath(
-            "__mocks__/typescriptconfig/tsconfig.noncompileroptionsextends.json",
-          ),
+          getFullPath("__mocks__/typescriptconfig/tsconfig.noncompileroptionsextends.json"),
         ),
       },
       fileNames: [
@@ -167,16 +140,11 @@ describe("[I] config-utl/extract-ts-config - flatten typescript config - 'extend
 
   it("returns an object with properties from base, extends & overrides from extends - compilerOptions", () => {
     deepEqual(
-      loadTSConfig(
-        getFullPath(
-          "./__mocks__/typescriptconfig/tsconfig.compileroptionsextends.json",
-        ),
-      ).options,
+      loadTSConfig(getFullPath("./__mocks__/typescriptconfig/tsconfig.compileroptionsextends.json"))
+        .options,
       {
         configFilePath: pathToPosix(
-          getFullPath(
-            "./__mocks__/typescriptconfig/tsconfig.compileroptionsextends.json",
-          ),
+          getFullPath("./__mocks__/typescriptconfig/tsconfig.compileroptionsextends.json"),
         ),
         // only in extends:
         allowJs: true,
@@ -195,15 +163,11 @@ describe("[I] config-utl/extract-ts-config - flatten typescript config - 'extend
   it("returns an object with properties from base, extends compilerOptions.lib array", () => {
     deepEqual(
       loadTSConfig(
-        getFullPath(
-          "./__mocks__/typescriptconfig/tsconfig.compileroptionsextendslib.json",
-        ),
+        getFullPath("./__mocks__/typescriptconfig/tsconfig.compileroptionsextendslib.json"),
       ).options,
       {
         configFilePath: pathToPosix(
-          getFullPath(
-            "./__mocks__/typescriptconfig/tsconfig.compileroptionsextendslib.json",
-          ),
+          getFullPath("./__mocks__/typescriptconfig/tsconfig.compileroptionsextendslib.json"),
         ),
         lib: [
           // "dom.iterable",

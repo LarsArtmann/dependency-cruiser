@@ -8,38 +8,30 @@ const COMPONENT_HEADER = "name";
 
 function getHeader(pMaxNameWidth) {
   return `${COMPONENT_HEADER.padEnd(pMaxNameWidth)} ${"N".padStart(
-    METRIC_WIDTH + 1
+    METRIC_WIDTH + 1,
   )} ${"Ca".padStart(METRIC_WIDTH + 1)} ${"Ce".padStart(
-    METRIC_WIDTH + 1
+    METRIC_WIDTH + 1,
   )} ${"I (%)".padStart(METRIC_WIDTH + 1)}`;
 }
 
 function getDemarcationLine(pMaxNameWidth) {
   return `${"-".repeat(pMaxNameWidth)} ${"-".repeat(
-    METRIC_WIDTH + 1
+    METRIC_WIDTH + 1,
   )} ${"-".repeat(METRIC_WIDTH + 1)} ${"-".repeat(
-    METRIC_WIDTH + 1
+    METRIC_WIDTH + 1,
   )} ${"-".repeat(METRIC_WIDTH + 1)}`;
 }
 
 function getMetricsTable(pMetrics, pMaxNameWidth) {
   return pMetrics.map(
-    ({
-      name,
-      moduleCount,
-      afferentCouplings,
-      efferentCouplings,
-      instability,
-    }) =>
+    ({ name, moduleCount, afferentCouplings, efferentCouplings, instability }) =>
       `${name.padEnd(pMaxNameWidth, " ")}  ${moduleCount
         .toString(DECIMAL_BASE)
         .padStart(METRIC_WIDTH)}  ${afferentCouplings
         .toString(DECIMAL_BASE)
         .padStart(METRIC_WIDTH)}  ${efferentCouplings
         .toString(DECIMAL_BASE)
-        .padStart(METRIC_WIDTH)}  ${formatPercentage(instability).padStart(
-        METRIC_WIDTH
-      )}`
+        .padStart(METRIC_WIDTH)}  ${formatPercentage(instability).padStart(METRIC_WIDTH)}`,
   );
 }
 
@@ -69,21 +61,16 @@ function orderByString(pAttributeName) {
 }
 
 function componentIsCalculable(pComponent) {
-  return (
-    Number.isInteger(pComponent.moduleCount) && pComponent.moduleCount > -1
-  );
+  return Number.isInteger(pComponent.moduleCount) && pComponent.moduleCount > -1;
 }
 
-function transformMetricsToTable(
-  { modules, folders },
-  { orderBy, hideFolders, hideModules }
-) {
+function transformMetricsToTable({ modules, folders }, { orderBy, hideFolders, hideModules }) {
   // TODO: should probably use a table module for this (i.e. text-table)
   // to simplify this code
   let lComponents = [];
   lComponents = lComponents.concat(hideFolders ? [] : folders);
   lComponents = lComponents.concat(
-    hideModules ? [] : modules.filter(metricsAreCalculable).map(metricifyModule)
+    hideModules ? [] : modules.filter(metricsAreCalculable).map(metricifyModule),
   );
   const lMaxNameWidth = lComponents
     .map(({ name }) => name.length)
@@ -99,8 +86,8 @@ function transformMetricsToTable(
           .filter(componentIsCalculable)
           .sort(orderByString("name"))
           .sort(orderByNumber(orderBy || "instability")),
-        lMaxNameWidth
-      )
+        lMaxNameWidth,
+      ),
     )
     .join(EOL)
     .concat(EOL);

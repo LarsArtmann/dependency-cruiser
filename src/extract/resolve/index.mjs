@@ -17,12 +17,7 @@ import { getManifest } from "./get-manifest.mjs";
  * @param {import("../../../types/dependency-cruiser.js").IResolveOptions} pResolveOptions
  * @returns {any}
  */
-function resolveModule(
-  pModule,
-  pBaseDirectory,
-  pFileDirectory,
-  pResolveOptions
-) {
+function resolveModule(pModule, pBaseDirectory, pFileDirectory, pResolveOptions) {
   let lReturnValue = null;
 
   const lStrippedModuleName = stripToModuleName(pModule.module);
@@ -34,14 +29,10 @@ function resolveModule(
       lStrippedModuleName,
       pBaseDirectory,
       pFileDirectory,
-      pResolveOptions
+      pResolveOptions,
     );
   } else {
-    lReturnValue = resolveAMD(
-      lStrippedModuleName,
-      pBaseDirectory,
-      pFileDirectory
-    );
+    lReturnValue = resolveAMD(lStrippedModuleName, pBaseDirectory, pFileDirectory);
   }
   return lReturnValue;
 }
@@ -85,18 +76,8 @@ function getTypeScriptExtensionsToTry(pJavaScriptExtension) {
 }
 
 // eslint-disable-next-line max-lines-per-function
-function resolveWithRetry(
-  pModule,
-  pBaseDirectory,
-  pFileDirectory,
-  pResolveOptions
-) {
-  let lReturnValue = resolveModule(
-    pModule,
-    pBaseDirectory,
-    pFileDirectory,
-    pResolveOptions
-  );
+function resolveWithRetry(pModule, pBaseDirectory, pFileDirectory, pResolveOptions) {
+  let lReturnValue = resolveModule(pModule, pBaseDirectory, pFileDirectory, pResolveOptions);
   const lStrippedModuleName = stripToModuleName(pModule.module);
 
   // when we feed the typescript compiler an import with an explicit .js(x) extension
@@ -117,23 +98,15 @@ function resolveWithRetry(
   //
   // This should eventually probably land in either enhanced_resolve or in a
   // plugin/ extension for it (tsconfig-paths-webpack-plugin?)
-  if (
-    lReturnValue.couldNotResolve &&
-    canBeResolvedToTsVariant(lStrippedModuleName)
-  ) {
-    const lModuleWithoutExtension = lStrippedModuleName.replace(
-      /\.(js|jsx|cjs|mjs)$/g,
-      ""
-    );
-    const lExtensionsToTry = getTypeScriptExtensionsToTry(
-      extname(lStrippedModuleName)
-    );
+  if (lReturnValue.couldNotResolve && canBeResolvedToTsVariant(lStrippedModuleName)) {
+    const lModuleWithoutExtension = lStrippedModuleName.replace(/\.(js|jsx|cjs|mjs)$/g, "");
+    const lExtensionsToTry = getTypeScriptExtensionsToTry(extname(lStrippedModuleName));
 
     const lReturnValueCandidate = resolveModule(
       { ...pModule, module: lModuleWithoutExtension },
       pBaseDirectory,
       pFileDirectory,
-      { ...pResolveOptions, extensions: lExtensionsToTry }
+      { ...pResolveOptions, extensions: lExtensionsToTry },
     );
 
     if (isTypeScriptIshExtension(lReturnValueCandidate.resolved)) {
@@ -156,17 +129,12 @@ function resolveWithRetry(
  *
  */
 // eslint-disable-next-line max-lines-per-function
-export default function resolve(
-  pDependency,
-  pBaseDirectory,
-  pFileDirectory,
-  pResolveOptions
-) {
+export default function resolve(pDependency, pBaseDirectory, pFileDirectory, pResolveOptions) {
   let lResolvedDependency = resolveWithRetry(
     pDependency,
     pBaseDirectory,
     pFileDirectory,
-    pResolveOptions
+    pResolveOptions,
   );
   const lStrippedModuleName = stripToModuleName(pDependency.module);
 
@@ -176,19 +144,15 @@ export default function resolve(
       lStrippedModuleName,
       lResolvedDependency.resolved,
       { baseDirectory: pBaseDirectory, fileDirectory: pFileDirectory },
-      pResolveOptions
+      pResolveOptions,
     ),
     dependencyTypes: determineDependencyTypes(
       { ...pDependency, ...lResolvedDependency },
       lStrippedModuleName,
-      getManifest(
-        pFileDirectory,
-        pBaseDirectory,
-        pResolveOptions.combinedDependencies
-      ),
+      getManifest(pFileDirectory, pBaseDirectory, pResolveOptions.combinedDependencies),
       pFileDirectory,
       pResolveOptions,
-      pBaseDirectory
+      pBaseDirectory,
     ),
   };
 
@@ -210,11 +174,11 @@ export default function resolve(
                    again corresponds with a real file on disk
                  */
                 // eslint-disable-next-line no-control-regex
-                lResolvedDependency.resolved.replace(/\u0000#/g, "#")
-              )
-            )
-          )
-        )
+                lResolvedDependency.resolved.replace(/\u0000#/g, "#"),
+              ),
+            ),
+          ),
+        ),
       );
     } catch (pError) {
       lResolvedDependency.couldNotResolve = true;

@@ -1,9 +1,5 @@
 import meta from "../../meta.js";
-import {
-  determineFromExtras,
-  aggregateViolations,
-  determineTo,
-} from "./utl.mjs";
+import { determineFromExtras, aggregateViolations, determineTo } from "./utl.mjs";
 import template from "./error-html-template.mjs";
 
 function getViolatedRuleRowClass(pViolatedRule) {
@@ -49,10 +45,7 @@ function constructViolatedRulesTable(pResults) {
           <th>explanation</th>
         </tr>
       </thead>
-      ${aggregateViolations(
-        pResults.summary.violations,
-        pResults.summary.ruleSetUsed,
-      )
+      ${aggregateViolations(pResults.summary.violations, pResults.summary.ruleSetUsed)
         .map(buildViolatedRuleRow)
         .join("\n")}
       <tr>
@@ -152,10 +145,7 @@ function constructViolationsList(pResults) {
 function report(pResults) {
   return template
     .replace("{{totalCruised}}", pResults.summary.totalCruised)
-    .replace(
-      "{{totalDependenciesCruised}}",
-      pResults.summary.totalDependenciesCruised,
-    )
+    .replace("{{totalDependenciesCruised}}", pResults.summary.totalDependenciesCruised)
     .replace("{{error}}", pResults.summary.error)
     .replace("{{warn}}", pResults.summary.warn)
     .replace("{{info}}", pResults.summary.info)

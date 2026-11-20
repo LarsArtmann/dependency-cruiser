@@ -31,9 +31,6 @@ describe("[U] report/anon/random-string", () => {
   });
 
   it("returns a lower case ascii character when passed a single character", () => {
-    match(
-      randomString("better-someStuff_operator"),
-      /[a-z]{6}-[a-z]{4}[A-Z][a-z]{4}_[a-z]{8}/,
-    );
+    match(randomString("better-someStuff_operator"), /[a-z]{6}-[a-z]{4}[A-Z][a-z]{4}_[a-z]{8}/);
   });
 });

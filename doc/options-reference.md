@@ -94,11 +94,11 @@ modules to the `doNotFollow` option. A typical pattern you'd
 use with this is "node_modules":
 
 ```json
-    "options": {
-      "doNotFollow": {
-        "path": "node_modules"
-      }
-    }
+"options": {
+  "doNotFollow": {
+    "path": "node_modules"
+  }
+}
 ```
 
 #### Specifying dependency types in `doNotFollow`
@@ -112,18 +112,18 @@ In the options section you can restrict what gets cruised by specifying
 to follow external dependencies, instead of specifying the "node_modules" path:
 
 ```json
-    "options": {
-        "doNotFollow": {
-            // "path": "node_modules",
-            "dependencyTypes": [
-                "npm",
-                "npm-dev",
-                "npm-optional",
-                "npm-peer",
-                "npm-bundled"
-            ]
-        }
+"options": {
+    "doNotFollow": {
+        // "path": "node_modules",
+        "dependencyTypes": [
+            "npm",
+            "npm-dev",
+            "npm-optional",
+            "npm-peer",
+            "npm-bundled"
+        ]
     }
+}
 ```
 
 > #### How `doNotFollow` influences what gets cruised
@@ -725,7 +725,7 @@ babelConfig - dependency-cruiser will sort it out for you.
 
 ### `webpackConfig`: use (the resolution options of) a webpack configuration
 
-> :shell: command line option equivalent: `--webpack-config`  
+> :shell: command line option equivalent: `--webpack-config`\
 > passing `env` and `arguments` is only available in the configuration file's
 > options
 
@@ -1068,7 +1068,6 @@ dependency-cruiser looks like this:
 >   }
 > }
 > // ...
->
 > ```
 
 ### filtering (`dot`, `ddot` and `archi` reporters)
@@ -1311,8 +1310,8 @@ module.exports = {
 
 <details><summary>Example output</summary>
 
-<img width="722" 
-  alt="annotated screen shot of a markdown report - the real one is accessible" 
+<img width="722"
+  alt="annotated screen shot of a markdown report - the real one is accessible"
   src="assets/sample-markdown-output.png">
 
 </details>

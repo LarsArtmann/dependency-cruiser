@@ -23,12 +23,7 @@ export default class MetaDataStrategy {
    * @param {typeof addCheckSumToChangeSync=} pOptions.checksumFn
    * @returns {Promise<import("../../types/dependency-cruiser.js").IRevisionData>}
    */
-  async getRevisionData(
-    _pDirectory,
-    _pCachedCruiseResult,
-    pCruiseOptions,
-    pOptions
-  ) {
+  async getRevisionData(_pDirectory, _pCachedCruiseResult, pCruiseOptions, pOptions) {
     const lOptions = {
       shaRetrievalFn: getSHA,
       diffListFn: list,
@@ -39,14 +34,10 @@ export default class MetaDataStrategy {
       bus.debug("cache: - getting sha");
       const lSHA = await lOptions.shaRetrievalFn();
       bus.debug("cache: - getting diff");
-      const lDiff = /** @type {import("watskeburt").IChange[]} */ (
-        await lOptions.diffListFn(lSHA)
-      );
+      const lDiff = /** @type {import("watskeburt").IChange[]} */ (await lOptions.diffListFn(lSHA));
       const lChanges = lDiff
         .filter(({ name }) => excludeFilter(pCruiseOptions.exclude)(name))
-        .filter(({ name }) =>
-          includeOnlyFilter(pCruiseOptions.includeOnly)(name)
-        )
+        .filter(({ name }) => includeOnlyFilter(pCruiseOptions.includeOnly)(name))
         .filter(changeHasInterestingExtension(lOptions.extensions))
         .filter(isInterestingChangeType(lOptions.interestingChangeTypes));
       bus.debug("cache: - sha-summing diff");
@@ -56,7 +47,7 @@ export default class MetaDataStrategy {
       };
     } catch (pError) {
       throw new Error(
-        `The --cache option works in concert with git - and it seems either the current folder isn't version managed or git isn't installed. Error:${`\n\n          ${pError}\n`}`
+        `The --cache option works in concert with git - and it seems either the current folder isn't version managed or git isn't installed. Error:${`\n\n          ${pError}\n`}`,
       );
     }
   }

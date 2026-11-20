@@ -1,10 +1,7 @@
 import { join } from "node:path";
 import cloneDeep from "lodash/cloneDeep.js";
 
-export default function normBaseDirectory(
-  pUnprocessedJSON,
-  pBaseDirectory = process.cwd(),
-) {
+export default function normBaseDirectory(pUnprocessedJSON, pBaseDirectory = process.cwd()) {
   let lReturnValue = cloneDeep(pUnprocessedJSON);
   lReturnValue.summary.optionsUsed.baseDir = join(
     pBaseDirectory,

@@ -1,33 +1,22 @@
 import { bus } from "../utl/bus.mjs";
 import isSameViolation from "./summarize/is-same-violation.mjs";
 
-function softenModuleViolation(
-  pRule,
-  pModuleSource,
-  pKnownModuleViolations,
-  pSoftenedSeverity
-) {
+function softenModuleViolation(pRule, pModuleSource, pKnownModuleViolations, pSoftenedSeverity) {
   return {
     ...pRule,
     severity: pKnownModuleViolations.some(
-      (pKnownError) =>
-        pKnownError.from === pModuleSource &&
-        pKnownError.rule.name === pRule.name
+      (pKnownError) => pKnownError.from === pModuleSource && pKnownError.rule.name === pRule.name,
     )
       ? pSoftenedSeverity
       : pRule.severity,
   };
 }
 
-function softenDependencyViolation(
-  pViolationKey,
-  pKnownDependencyViolations,
-  pSoftenedSeverity
-) {
+function softenDependencyViolation(pViolationKey, pKnownDependencyViolations, pSoftenedSeverity) {
   return {
     ...pViolationKey.rule,
     severity: pKnownDependencyViolations.some((pKnownError) =>
-      isSameViolation(pKnownError, pViolationKey)
+      isSameViolation(pKnownError, pViolationKey),
     )
       ? pSoftenedSeverity
       : pViolationKey.rule.severity,
@@ -38,7 +27,7 @@ function softenDependencyViolations(
   pDependency,
   pModuleSource,
   pKnownDependencyViolations,
-  pSoftenedSeverity
+  pSoftenedSeverity,
 ) {
   if (!pDependency.valid) {
     return {
@@ -52,8 +41,8 @@ function softenDependencyViolations(
             cycle: pDependency.cycle,
           },
           pKnownDependencyViolations,
-          pSoftenedSeverity
-        )
+          pSoftenedSeverity,
+        ),
       ),
     };
   }
@@ -77,11 +66,10 @@ function softenKnownViolation(pModule, pKnownViolations, pSoftenedSeverity) {
           pRule,
           pModule.source,
           pKnownViolations.filter(
-            (pKnownError) =>
-              pKnownError.from === pKnownError.to && !pKnownError.cycle
+            (pKnownError) => pKnownError.from === pKnownError.to && !pKnownError.cycle,
           ),
-          pSoftenedSeverity
-        )
+          pSoftenedSeverity,
+        ),
       ),
     };
   }
@@ -93,11 +81,10 @@ function softenKnownViolation(pModule, pKnownViolations, pSoftenedSeverity) {
         pDependency,
         pModule.source,
         pKnownViolations.filter(
-          (pKnownError) =>
-            pKnownError.from !== pKnownError.to || pKnownError.cycle
+          (pKnownError) => pKnownError.from !== pKnownError.to || pKnownError.cycle,
         ),
-        pSoftenedSeverity
-      )
+        pSoftenedSeverity,
+      ),
     ),
   };
 
@@ -114,12 +101,12 @@ function softenKnownViolation(pModule, pKnownViolations, pSoftenedSeverity) {
 export default function softenKnownViolations(
   pModules,
   pKnownViolations,
-  pSoftenedSeverity = "ignore"
+  pSoftenedSeverity = "ignore",
 ) {
   if (pKnownViolations) {
     bus.info("analyzing: comparing against known errors");
     return pModules.map((pModule) =>
-      softenKnownViolation(pModule, pKnownViolations, pSoftenedSeverity)
+      softenKnownViolation(pModule, pKnownViolations, pSoftenedSeverity),
     );
   }
   return pModules;

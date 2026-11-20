@@ -15,8 +15,7 @@ export default {
   definitions: {
     OptionsUsedType: {
       type: "object",
-      description:
-        "the (command line) options used to generate the dependency-tree",
+      description: "the (command line) options used to generate the dependency-tree",
       additionalProperties: false,
       properties: {
         ...options.definitions.OptionsType.properties,
@@ -28,8 +27,7 @@ export default {
         // does not occur in the input schema
         rulesFile: {
           type: "string",
-          description:
-            "The rules file used to validate the dependencies (if any)",
+          description: "The rules file used to validate the dependencies (if any)",
         },
         // does not occur in the input schema
         outputTo: {

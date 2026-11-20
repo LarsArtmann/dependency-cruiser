@@ -15,17 +15,13 @@ const requireJSON = createRequireJSON(import.meta.url);
 const tsFixture = normBaseDirectory(requireJSON("./__fixtures__/ts.json"));
 const tsxFixture = normBaseDirectory(requireJSON("./__fixtures__/tsx.json"));
 const jsxFixture = normBaseDirectory(requireJSON("./__fixtures__/jsx.json"));
-const jsxAsObjectFixture = normBaseDirectory(
-  requireJSON("./__fixtures__/jsx-as-object.json"),
-);
+const jsxAsObjectFixture = normBaseDirectory(requireJSON("./__fixtures__/jsx-as-object.json"));
 
 const ajv = new Ajv();
 
 function pathPosixify(pOutput) {
   const lReturnValue = { ...pOutput };
-  lReturnValue.summary.optionsUsed.args = pathToPosix(
-    lReturnValue.summary.optionsUsed.args,
-  );
+  lReturnValue.summary.optionsUsed.args = pathToPosix(lReturnValue.summary.optionsUsed.args);
   return lReturnValue;
 }
 
@@ -49,22 +45,14 @@ describe("[E] main.cruise - main", () => {
   });
 
   it("processes tsx correctly", async () => {
-    const lResult = await cruise(
-      ["test/main/__mocks__/tsx"],
-      {},
-      { bustTheCache: true },
-    );
+    const lResult = await cruise(["test/main/__mocks__/tsx"], {}, { bustTheCache: true });
 
     deepEqual(pathPosixify(lResult.output), tsxFixture);
     ajv.validate(cruiseResultSchema, lResult.output);
   });
 
   it("processes jsx correctly", async () => {
-    const lResult = await cruise(
-      ["test/main/__mocks__/jsx"],
-      {},
-      { bustTheCache: true },
-    );
+    const lResult = await cruise(["test/main/__mocks__/jsx"], {}, { bustTheCache: true });
 
     deepEqual(pathPosixify(lResult.output), jsxFixture);
     ajv.validate(cruiseResultSchema, lResult.output);
@@ -95,10 +83,7 @@ describe("[E] main.cruise - main", () => {
       pathPosixify(lResult.output),
       normBaseDirectory(
         JSON.parse(
-          readFileSync(
-            "test/main/__mocks__/collapse-after-cruise/expected-result.json",
-            "utf8",
-          ),
+          readFileSync("test/main/__mocks__/collapse-after-cruise/expected-result.json", "utf8"),
         ),
       ),
     );

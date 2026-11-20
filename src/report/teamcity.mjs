@@ -14,16 +14,14 @@ function severity2teamcitySeverity(pSeverity) {
 
 function reportRules(pRules, pViolations) {
   return pRules
-    .filter((pRule) =>
-      pViolations.some((pViolation) => pRule.name === pViolation.rule.name)
-    )
+    .filter((pRule) => pViolations.some((pViolation) => pRule.name === pViolation.rule.name))
     .map((pRule) =>
       tsm.inspectionType({
         id: pRule.name,
         name: pRule.name,
         description: pRule.comment || pRule.name,
         category: CATEGORY,
-      })
+      }),
     );
 }
 
@@ -79,16 +77,12 @@ function formatCycleViolation(pViolation) {
 }
 
 function formatReachabilityViolation(pViolation) {
-  return `${formatDependencyViolation(pViolation)} ${pViolation.via.join(
-    " -> "
-  )}`;
+  return `${formatDependencyViolation(pViolation)} ${pViolation.via.join(" -> ")}`;
 }
 
 function formatInstabilityViolation(pViolation) {
-  return `${formatDependencyViolation(
-    pViolation
-  )} (instability: ${formatPercentage(
-    pViolation.metrics.from.instability
+  return `${formatDependencyViolation(pViolation)} (instability: ${formatPercentage(
+    pViolation.metrics.from.instability,
   )} -> ${formatPercentage(pViolation.metrics.to.instability)})`;
 }
 
@@ -100,11 +94,7 @@ function bakeViolationMessage(pViolation) {
     reachability: formatReachabilityViolation,
     instability: formatInstabilityViolation,
   };
-  return formatViolation(
-    pViolation,
-    lViolationType2Formatter,
-    formatDependencyViolation
-  );
+  return formatViolation(pViolation, lViolationType2Formatter, formatDependencyViolation);
 }
 
 function reportIgnoredViolation(pIgnoredCount) {
@@ -128,7 +118,7 @@ function reportViolations(pViolations, pIgnoredCount) {
         message: bakeViolationMessage(pViolation),
         file: pViolation.from,
         SEVERITY: severity2teamcitySeverity(pViolation.rule.severity),
-      })
+      }),
     )
     .concat(reportIgnoredViolation(pIgnoredCount));
 }
@@ -152,7 +142,7 @@ export default function teamcity(pResults) {
 
   const lRuleSet = pResults?.summary?.ruleSetUsed ?? [];
   const lViolations = (pResults?.summary?.violations ?? []).filter(
-    (pViolation) => pViolation.rule.severity !== "ignore"
+    (pViolation) => pViolation.rule.severity !== "ignore",
   );
   const lIgnoredCount = pResults?.summary?.ignore ?? 0;
 

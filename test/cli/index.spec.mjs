@@ -115,10 +115,7 @@ const TEST_PAIRS = [
       doNotFollow: "node_modules",
       ruleSet: {
         options: {
-          baseDir: join(
-            process.cwd(),
-            "test/cli/__fixtures__/alternate-basedir",
-          ),
+          baseDir: join(process.cwd(), "test/cli/__fixtures__/alternate-basedir"),
         },
       },
     },
@@ -154,10 +151,7 @@ function resetOutputDirectory() {
 function setModuleType(pTestPairs, pModuleType) {
   return pTestPairs.map((pTestPair) => {
     let lReturnValue = {
-      description: pTestPair.description.replace(
-        /{{moduleType}}/g,
-        pModuleType,
-      ),
+      description: pTestPair.description.replace(/{{moduleType}}/g, pModuleType),
       dirOrFile: pTestPair.dirOrFile.replace(/{{moduleType}}/g, pModuleType),
       expect: pTestPair.expect.replace(/{{moduleType}}/g, pModuleType),
       expectExitCode: pTestPair.expectExitCode || 0,
@@ -170,8 +164,10 @@ function setModuleType(pTestPairs, pModuleType) {
       pModuleType,
     );
     if (pTestPair.options.moduleSystems) {
-      lReturnValue.options.moduleSystems =
-        pTestPair.options.moduleSystems.replace(/{{moduleType}}/g, pModuleType);
+      lReturnValue.options.moduleSystems = pTestPair.options.moduleSystems.replace(
+        /{{moduleType}}/g,
+        pModuleType,
+      );
     }
 
     return lReturnValue;
@@ -185,15 +181,9 @@ function runFileBasedTests(pModuleType) {
 
       equal(lExitCode, pPair.expectExitCode);
       if (pPair.options.outputType === "json") {
-        assertJSONFileEqual(
-          pPair.options.outputTo,
-          path.join(FIX_DIR, pPair.expect),
-        );
+        assertJSONFileEqual(pPair.options.outputTo, path.join(FIX_DIR, pPair.expect));
       } else {
-        assertFileEqual(
-          pPair.options.outputTo,
-          path.join(FIX_DIR, pPair.expect),
-        );
+        assertFileEqual(pPair.options.outputTo, path.join(FIX_DIR, pPair.expect));
       }
     });
   });
@@ -272,12 +262,7 @@ describe("[E] cli/index", () => {
       unhookIntercept();
 
       equal(lExitCode, 0);
-      equal(
-        lCapturedStdout.includes(
-          "If you need a supported, but not enabled transpiler",
-        ),
-        true,
-      );
+      equal(lCapturedStdout.includes("If you need a supported, but not enabled transpiler"), true);
     });
 
     it("dependency-cruise -f cjs.dir.wontmarch.json this-doesnot-exist - non-existing generates an error", async () => {
@@ -324,9 +309,7 @@ describe("[E] cli/index", () => {
 
       equal(lExitCode, 1);
       equal(
-        lCapturedStderr.includes(
-          "didn't work. Error: ENOENT: no such file or directory, open",
-        ),
+        lCapturedStderr.includes("didn't work. Error: ENOENT: no such file or directory, open"),
         true,
       );
     });
@@ -373,27 +356,19 @@ describe("[E] cli/index", () => {
       })();
 
       equal(lExitCode, 0);
-      equal(
-        lCapturedStdout.includes(
-          `Successfully created '${lValidationFileName}'`,
-        ),
-        true,
-      );
+      equal(lCapturedStdout.includes(`Successfully created '${lValidationFileName}'`), true);
       deleteDammit(lValidationFileName);
     });
 
     it("dependency-cruise with a --webpack-config with an object export will respect the resolve stuff in there", async () => {
       const lOutputFileName = "webpack-config-alias.json";
       const lOutputTo = path.join(OUT_DIR, lOutputFileName);
-      const lExitCode = await cli(
-        ["test/cli/__fixtures__/webpackconfig/aliassy/src"],
-        {
-          outputTo: lOutputTo,
-          outputType: "json",
-          webpackConfig:
-            "test/cli/__fixtures__/webpackconfig/aliassy/webpack.regularexport.config.js",
-        },
-      );
+      const lExitCode = await cli(["test/cli/__fixtures__/webpackconfig/aliassy/src"], {
+        outputTo: lOutputTo,
+        outputType: "json",
+        webpackConfig:
+          "test/cli/__fixtures__/webpackconfig/aliassy/webpack.regularexport.config.js",
+      });
 
       equal(lExitCode, 0);
       assertJSONFileEqual(lOutputTo, path.join(FIX_DIR, lOutputFileName));
@@ -402,15 +377,12 @@ describe("[E] cli/index", () => {
     it("dependency-cruise with a .dependency-cruiser config with a webpackConfig section will respect that config", async () => {
       const lOutputFileName = "webpack-config-alias-cruiser-config.json";
       const lOutputTo = path.join(OUT_DIR, lOutputFileName);
-      const lExitCode = await cli(
-        ["test/cli/__fixtures__/webpackconfig/aliassy/src"],
-        {
-          outputTo: lOutputTo,
-          outputType: "json",
-          validate:
-            "test/cli/__fixtures__/webpackconfig/aliassy/dependency-cruiser-json-with-webpack-config.json",
-        },
-      );
+      const lExitCode = await cli(["test/cli/__fixtures__/webpackconfig/aliassy/src"], {
+        outputTo: lOutputTo,
+        outputType: "json",
+        validate:
+          "test/cli/__fixtures__/webpackconfig/aliassy/dependency-cruiser-json-with-webpack-config.json",
+      });
 
       equal(lExitCode, 0);
       assertJSONFileEqual(lOutputTo, path.join(FIX_DIR, lOutputFileName));
@@ -421,9 +393,7 @@ describe("[E] cli/index", () => {
     const lOutputFileName = "dynamic-import-ok.json";
     const lOutputTo = path.join(OUT_DIR, lOutputFileName);
     const lExitCode = await cli(
-      [
-        "test/cli/__fixtures__/typescriptconfig/cli-dynamic-imports/import_dynamically.ts",
-      ],
+      ["test/cli/__fixtures__/typescriptconfig/cli-dynamic-imports/import_dynamically.ts"],
       {
         outputTo: lOutputTo,
         outputType: "json",
@@ -440,9 +410,7 @@ describe("[E] cli/index", () => {
     const lOutputFileName = "dynamic-import-nok.json";
     const lOutputTo = path.join(OUT_DIR, lOutputFileName);
     const lExitCode = await cli(
-      [
-        "test/cli/__fixtures__/typescriptconfig/cli-dynamic-imports/import_dynamically2.ts",
-      ],
+      ["test/cli/__fixtures__/typescriptconfig/cli-dynamic-imports/import_dynamically2.ts"],
       {
         outputTo: lOutputTo,
         outputType: "json",
@@ -464,8 +432,7 @@ describe("[E] cli/index", () => {
       {
         outputTo: lOutputTo,
         outputType: "json",
-        tsConfig:
-          "test/cli/__fixtures__/typescriptconfig/cli-config-with-path/tsconfig.json",
+        tsConfig: "test/cli/__fixtures__/typescriptconfig/cli-config-with-path/tsconfig.json",
         webpackConfig:
           "test/cli/__fixtures__/typescriptconfig/cli-config-with-path/webpack.config.js",
       },
@@ -483,15 +450,11 @@ describe("[E] cli/index", () => {
       outputTo: lOutputTo,
       outputType: "json",
       babelConfig: "test/cli/__fixtures__/babel/es6/babelrc.valid.json",
-      webpackConfig:
-        "test/cli/__fixtures__/babel/es6/webpack-cache-bust.config.js",
+      webpackConfig: "test/cli/__fixtures__/babel/es6/webpack-cache-bust.config.js",
     });
 
     equal(lExitCode, 0);
-    assertJSONFileEqual(
-      lOutputTo,
-      path.join(FIX_DIR, "babel", lOutputFileName),
-    );
+    assertJSONFileEqual(lOutputTo, path.join(FIX_DIR, "babel", lOutputFileName));
   });
 
   it("dependency-cruise with a babelConfig will use that (TypeScript edition)", async () => {
@@ -502,15 +465,11 @@ describe("[E] cli/index", () => {
       outputTo: lOutputTo,
       outputType: "json",
       babelConfig: "test/cli/__fixtures__/babel/ts/babelrc.json",
-      webpackConfig:
-        "test/cli/__fixtures__/babel/ts/webpack-cache-bust.config.js",
+      webpackConfig: "test/cli/__fixtures__/babel/ts/webpack-cache-bust.config.js",
     });
 
     equal(lExitCode, 0);
-    assertJSONFileEqual(
-      lOutputTo,
-      path.join(FIX_DIR, "babel", lOutputFileName),
-    );
+    assertJSONFileEqual(lOutputTo, path.join(FIX_DIR, "babel", lOutputFileName));
   });
 
   it("dependency-cruise on a violation-ridden code base will return the errors", async () => {
@@ -518,14 +477,11 @@ describe("[E] cli/index", () => {
     const lOutputTo = path.join(OUT_DIR, lOutputFileName);
     const lExpectedAmountOfErrors = 2;
 
-    const lExitCode = await cli(
-      ["test/cli/__fixtures__/known-violations/src"],
-      {
-        outputTo: lOutputTo,
-        outputType: "err",
-        validate: "test/cli/__fixtures__/known-violations/config.js",
-      },
-    );
+    const lExitCode = await cli(["test/cli/__fixtures__/known-violations/src"], {
+      outputTo: lOutputTo,
+      outputType: "err",
+      validate: "test/cli/__fixtures__/known-violations/config.js",
+    });
 
     equal(lExitCode, lExpectedAmountOfErrors);
 
@@ -541,15 +497,12 @@ describe("[E] cli/index", () => {
     let lResult = "";
     const lExpectedAmountOfErrors = 1;
 
-    const lExitCode = await cli(
-      ["test/cli/__fixtures__/known-violations/src"],
-      {
-        outputTo: lOutputTo,
-        outputType: "err",
-        validate: "test/cli/__fixtures__/known-violations/config.js",
-        ignoreKnown: "test/cli/__fixtures__/known-violations/known.json",
-      },
-    );
+    const lExitCode = await cli(["test/cli/__fixtures__/known-violations/src"], {
+      outputTo: lOutputTo,
+      outputType: "err",
+      validate: "test/cli/__fixtures__/known-violations/config.js",
+      ignoreKnown: "test/cli/__fixtures__/known-violations/known.json",
+    });
 
     equal(lExitCode, lExpectedAmountOfErrors);
     doesNotThrow(() => {
@@ -569,16 +522,12 @@ describe("[E] cli/index", () => {
     const lOutputTo = path.join(OUT_DIR, lOutputFileName);
     const lExpectedAmountOfErrors = 1;
 
-    const lExitCode = await cli(
-      ["test/cli/__fixtures__/known-violations/src"],
-      {
-        outputTo: lOutputTo,
-        outputType: "err",
-        validate: "test/cli/__fixtures__/known-violations/config.js",
-        ignoreKnown:
-          "test/cli/__fixtures__/known-violations/invalid-known-violations-file.json",
-      },
-    );
+    const lExitCode = await cli(["test/cli/__fixtures__/known-violations/src"], {
+      outputTo: lOutputTo,
+      outputType: "err",
+      validate: "test/cli/__fixtures__/known-violations/config.js",
+      ignoreKnown: "test/cli/__fixtures__/known-violations/invalid-known-violations-file.json",
+    });
 
     equal(lExitCode, lExpectedAmountOfErrors);
     throws(() => {

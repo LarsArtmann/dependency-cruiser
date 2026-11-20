@@ -14,24 +14,19 @@ describe("[U] ast-extractors/extract-typescript - regular imports", () => {
   });
 
   it("extracts 'import some stuff only'", () => {
-    deepEqual(
-      extractTypescript("import { SomeSingleExport } from './ts-thing';"),
-      [
-        {
-          module: "./ts-thing",
-          moduleSystem: "es6",
-          dynamic: false,
-          exoticallyRequired: false,
-        },
-      ],
-    );
+    deepEqual(extractTypescript("import { SomeSingleExport } from './ts-thing';"), [
+      {
+        module: "./ts-thing",
+        moduleSystem: "es6",
+        dynamic: false,
+        exoticallyRequired: false,
+      },
+    ]);
   });
 
   it("extracts 'import some stuff only and rename that'", () => {
     deepEqual(
-      extractTypescript(
-        "import { SomeSingleExport as RenamedSingleExport } from './ts-thing';",
-      ),
+      extractTypescript("import { SomeSingleExport as RenamedSingleExport } from './ts-thing';"),
       [
         {
           module: "./ts-thing",
@@ -44,18 +39,13 @@ describe("[U] ast-extractors/extract-typescript - regular imports", () => {
   });
 
   it("extracts 'import everything into a variable'", () => {
-    deepEqual(
-      extractTypescript(
-        "import * as entireTsOtherThingAsVariable from './ts-thing';",
-      ),
-      [
-        {
-          module: "./ts-thing",
-          moduleSystem: "es6",
-          dynamic: false,
-          exoticallyRequired: false,
-        },
-      ],
-    );
+    deepEqual(extractTypescript("import * as entireTsOtherThingAsVariable from './ts-thing';"), [
+      {
+        module: "./ts-thing",
+        moduleSystem: "es6",
+        dynamic: false,
+        exoticallyRequired: false,
+      },
+    ]);
   });
 });

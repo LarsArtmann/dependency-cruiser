@@ -28,19 +28,12 @@ export function normalizeToREAsString(pStringish) {
   return pStringish;
 }
 
-export function normalizeREProperties(
-  pPropertyContainer,
-  pREProperties = RE_PROPERTIES
-) {
+export function normalizeREProperties(pPropertyContainer, pREProperties = RE_PROPERTIES) {
   let lPropertyContainer = cloneDeep(pPropertyContainer);
 
   for (const lProperty of pREProperties) {
     if (has(lPropertyContainer, lProperty)) {
-      set(
-        lPropertyContainer,
-        lProperty,
-        normalizeToREAsString(get(lPropertyContainer, lProperty))
-      );
+      set(lPropertyContainer, lProperty, normalizeToREAsString(get(lPropertyContainer, lProperty)));
     }
   }
   return lPropertyContainer;

@@ -68,17 +68,14 @@ export default {
         },
         dynamic: {
           type: "boolean",
-          description:
-            "Whether or not to match when the dependency is a dynamic one.",
+          description: "Whether or not to match when the dependency is a dynamic one.",
         },
         exoticallyRequired: {
           type: "boolean",
-          description:
-            "Whether or not to match when the dependency is exotically required.",
+          description: "Whether or not to match when the dependency is exotically required.",
         },
         exoticRequire: {
-          description:
-            "A regular expression to match against any 'exotic' require strings",
+          description: "A regular expression to match against any 'exotic' require strings",
           $ref: "#/definitions/REAsStringsType",
         },
         exoticRequireNot: {
@@ -178,8 +175,7 @@ export default {
       },
     },
     DependentsModuleRestrictionType: {
-      description:
-        "Criteria to select the module(s) this restriction should apply to",
+      description: "Criteria to select the module(s) this restriction should apply to",
       required: [],
       type: "object",
       additionalProperties: false,
@@ -238,8 +234,7 @@ export default {
       },
     },
     RequiredModuleRestrictionType: {
-      description:
-        "Criteria to select the module(s) this restriction should apply to",
+      description: "Criteria to select the module(s) this restriction should apply to",
       required: [],
       type: "object",
       additionalProperties: false,
@@ -255,8 +250,7 @@ export default {
       properties: {
         path: {
           description:
-            "Criteria at least one dependency of each matching module must " +
-            "adhere to.",
+            "Criteria at least one dependency of each matching module must " + "adhere to.",
           $ref: "#/definitions/REAsStringsType",
         },
       },

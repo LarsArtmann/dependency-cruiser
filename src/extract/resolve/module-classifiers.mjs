@@ -21,7 +21,7 @@ export function isRelativeModuleName(pModuleName) {
 export function isExternalModule(
   pResolvedModuleName,
   pModuleFolderNames = ["node_modules"],
-  pBaseDirectory = "."
+  pBaseDirectory = ".",
 ) {
   return (
     Boolean(pResolvedModuleName) &&
@@ -36,12 +36,10 @@ export function isExternalModule(
       // reference: https://webpack.js.org/configuration/resolve/#resolve-modules
       (pModuleFolderName) => {
         if (isAbsolute(pModuleFolderName)) {
-          return path_resolve(pBaseDirectory, pResolvedModuleName).startsWith(
-            pModuleFolderName
-          );
+          return path_resolve(pBaseDirectory, pResolvedModuleName).startsWith(pModuleFolderName);
         }
         return pResolvedModuleName.includes(pModuleFolderName);
-      }
+      },
     )
   );
 }
@@ -59,15 +57,7 @@ function determineFollowableExtensions(pResolveOptions) {
   // nonetheless - they can contain import statements and the
   // fallback javascript parser will happily parse them, which
   // will result in false positives.
-  const lKnownUnfollowables = [
-    ".json",
-    ".node",
-    ".css",
-    ".sass",
-    ".scss",
-    ".stylus",
-    ".less",
-  ];
+  const lKnownUnfollowables = [".json", ".node", ".css", ".sass", ".scss", ".stylus", ".less"];
 
   lKnownUnfollowables.forEach((pUnfollowable) => {
     lReturnValue.delete(pUnfollowable);
@@ -84,23 +74,14 @@ function getFollowableExtensions(pResolveOptions) {
 }
 
 export function isFollowable(pResolvedFilename, pResolveOptions) {
-  return getFollowableExtensions(pResolveOptions).has(
-    getExtension(pResolvedFilename)
-  );
+  return getFollowableExtensions(pResolveOptions).has(getExtension(pResolvedFilename));
 }
 
 function isWebPackAliased(pModuleName, pAliasObject) {
-  return Object.keys(pAliasObject || {}).some((pAliasLHS) =>
-    pModuleName.startsWith(pAliasLHS)
-  );
+  return Object.keys(pAliasObject || {}).some((pAliasLHS) => pModuleName.startsWith(pAliasLHS));
 }
 
-function isLikelyTSAliased(
-  pModuleName,
-  pResolvedModuleName,
-  pResolveOptions,
-  pBaseDirectory
-) {
+function isLikelyTSAliased(pModuleName, pResolvedModuleName, pResolveOptions, pBaseDirectory) {
   return (
     pResolveOptions.tsConfig &&
     !isRelativeModuleName(pModuleName) &&

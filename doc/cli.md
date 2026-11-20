@@ -986,8 +986,7 @@ the last commit[^2]. Especially when the number of modules of your project is
 limited this can be more effective than using the `--reaches` option for the
 same.
 
-[^2]:
-    This uses [watskeburt](https://github.com/sverweij/watskeburt) which by default
+[^2]: This uses [watskeburt](https://github.com/sverweij/watskeburt) which by default
     generates a regular expression that includes all modules changed since the last
     commit. Here we pass the `main` branch to it so we can see all modules that
     make up the diff between that branch and wherever we are currently in the
@@ -1123,7 +1122,7 @@ without the progress messages ending up in your output.
 <summary>Typical output</summary>
 
 ```
-  ◼◼◼◼◼◻◻◻◻ 60% reading files ...
+◼◼◼◼◼◻◻◻◻ 60% reading files ...
 ```
 
 </details>

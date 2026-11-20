@@ -6,10 +6,7 @@ import transpile from "../transpile/index.mjs";
 import getExtension from "../../utl/get-extension.mjs";
 
 /** @type {import('typescript')} */
-const typescript = await tryImport(
-  "typescript",
-  meta.supportedTranspilers.typescript
-);
+const typescript = await tryImport("typescript", meta.supportedTranspilers.typescript);
 
 /**
  * Compiles pTypescriptSource into a (typescript) AST
@@ -29,7 +26,7 @@ export function getASTFromSource(pFileRecord, pTranspileOptions) {
     pFileRecord.filename || "$internal-file-name",
     lSource,
     typescript.ScriptTarget.Latest,
-    false
+    false,
   );
 }
 
@@ -49,7 +46,7 @@ function getAST(pFileName, pTranspileOptions) {
       extension: getExtension(pFileName),
       filename: pFileName,
     },
-    pTranspileOptions
+    pTranspileOptions,
   );
 }
 

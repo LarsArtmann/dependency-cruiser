@@ -1,2 +1,2 @@
-require('./depindir')
-require('path')
+require("./depindir");
+require("path");

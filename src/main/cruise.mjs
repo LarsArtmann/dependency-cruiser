@@ -17,21 +17,18 @@ export default async function cruise(
   pFileAndDirectoryArray,
   pCruiseOptions,
   pResolveOptions,
-  pTranspileOptions
+  pTranspileOptions,
 ) {
   bus.summary("parsing options", c(1));
   /** @type {import("../../types/strict-options.js").IStrictCruiseOptions} */
   let lCruiseOptions = normalizeCruiseOptions(
     validateCruiseOptions(pCruiseOptions),
-    pFileAndDirectoryArray
+    pFileAndDirectoryArray,
   );
   let lCache = null;
 
   if (lCruiseOptions.cache) {
-    bus.summary(
-      `cache: checking freshness with ${lCruiseOptions.cache.strategy}`,
-      c(2)
-    );
+    bus.summary(`cache: checking freshness with ${lCruiseOptions.cache.strategy}`, c(2));
 
     const { default: Cache } = await import("../cache/cache.mjs");
     lCache = new Cache(lCruiseOptions.cache.strategy);
@@ -64,20 +61,16 @@ export default async function cruise(
 
   if (lCruiseOptions.ruleSet) {
     bus.summary("parsing rule set", c(4));
-    lCruiseOptions.ruleSet = normalizeRuleSet(
-      validateRuleSet(lCruiseOptions.ruleSet)
-    );
+    lCruiseOptions.ruleSet = normalizeRuleSet(validateRuleSet(lCruiseOptions.ruleSet));
   }
 
-  const lNormalizedFileAndDirectoryArray = normalizeFilesAndDirectories(
-    pFileAndDirectoryArray
-  );
+  const lNormalizedFileAndDirectoryArray = normalizeFilesAndDirectories(pFileAndDirectoryArray);
 
   bus.summary("determining how to resolve", c(5));
   const lNormalizedResolveOptions = await normalizeResolveOptions(
     pResolveOptions,
     lCruiseOptions,
-    pTranspileOptions?.tsConfig
+    pTranspileOptions?.tsConfig,
   );
 
   bus.summary("reading files", c(6));
@@ -85,15 +78,11 @@ export default async function cruise(
     lNormalizedFileAndDirectoryArray,
     lCruiseOptions,
     lNormalizedResolveOptions,
-    pTranspileOptions
+    pTranspileOptions,
   );
 
   bus.summary("analyzing", c(7));
-  const lCruiseResult = enrich(
-    lExtractionResult,
-    lCruiseOptions,
-    lNormalizedFileAndDirectoryArray
-  );
+  const lCruiseResult = enrich(lExtractionResult, lCruiseOptions, lNormalizedFileAndDirectoryArray);
 
   if (lCruiseOptions.cache) {
     bus.summary("cache: saving", c(8));

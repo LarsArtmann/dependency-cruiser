@@ -93,18 +93,12 @@ describe("[U] report/error-html/utl", () => {
   });
 
   it("mergeCountIntoRule - some violations", () => {
-    deepEqual(
-      utl.mergeCountsIntoRule(
-        { name: "blah" },
-        { blah: { count: 69, ignoredCount: 0 } },
-      ),
-      {
-        name: "blah",
-        count: 69,
-        ignoredCount: 0,
-        unviolated: false,
-      },
-    );
+    deepEqual(utl.mergeCountsIntoRule({ name: "blah" }, { blah: { count: 69, ignoredCount: 0 } }), {
+      name: "blah",
+      count: 69,
+      ignoredCount: 0,
+      unviolated: false,
+    });
   });
 
   it("formatSummaryForReport - empty", () => {

@@ -20,18 +20,10 @@ describe("[I] extract/getDependencies - CoffeeScript - ", () => {
 describe("[I] extract/getDependencies - Error scenarios - ", () => {
   it("Does not raise an exception on syntax errors (because we're on the loose parser)", async () => {
     const lOptions = normalizeCruiseOptions({});
-    const lResolveOptions = await normalizeResolveOptions(
-      { bustTheCache: true },
-      lOptions,
-    );
+    const lResolveOptions = await normalizeResolveOptions({ bustTheCache: true }, lOptions);
 
     doesNotThrow(
-      () =>
-        getDependencies(
-          "test/extract/__mocks__/syntax-error.js",
-          lOptions,
-          lResolveOptions,
-        ),
+      () => getDependencies("test/extract/__mocks__/syntax-error.js", lOptions, lResolveOptions),
       /Extracting dependencies ran afoul of... Unexpected token \(1:3\)/,
     );
   });
@@ -48,10 +40,7 @@ describe("[I] extract/getDependencies - even when require gets non-string argume
 
   before("normalize options & resolve options", async () => {
     lOptions = normalizeCruiseOptions({});
-    lResolveOptions = await normalizeResolveOptions(
-      { bustTheCache: true },
-      lOptions,
-    );
+    lResolveOptions = await normalizeResolveOptions({ bustTheCache: true }, lOptions);
   });
 
   it("Just skips require(481)", () => {
@@ -93,34 +82,20 @@ describe("[I] extract/getDependencies - include", () => {
     const lOptions = normalizeCruiseOptions({
       includeOnly: "will-not-match-dependencies-for-this-file",
     });
-    const lResolveOptions = await normalizeResolveOptions(
-      { bustTheCache: true },
-      lOptions,
-    );
+    const lResolveOptions = await normalizeResolveOptions({ bustTheCache: true }, lOptions);
 
     deepEqual(
-      getDependencies(
-        "./test/extract/__mocks__/include/src/index.js",
-        lOptions,
-        lResolveOptions,
-      ),
+      getDependencies("./test/extract/__mocks__/include/src/index.js", lOptions, lResolveOptions),
       [],
     );
   });
 
   it('only includes dependencies matching the passed "includeOnly" (1)', async () => {
     const lOptions = normalizeCruiseOptions({ includeOnly: "/src/" });
-    const lResolveOptions = await normalizeResolveOptions(
-      { bustTheCache: true },
-      lOptions,
-    );
+    const lResolveOptions = await normalizeResolveOptions({ bustTheCache: true }, lOptions);
 
     deepEqual(
-      getDependencies(
-        "./test/extract/__mocks__/include/src/index.js",
-        lOptions,
-        lResolveOptions,
-      ),
+      getDependencies("./test/extract/__mocks__/include/src/index.js", lOptions, lResolveOptions),
       [
         {
           coreModule: false,
@@ -140,17 +115,10 @@ describe("[I] extract/getDependencies - include", () => {
 
   it('only includes dependencies matching the passed "includeOnly" (2)', async () => {
     const lOptions = normalizeCruiseOptions({ includeOnly: "include" });
-    const lResolveOptions = await normalizeResolveOptions(
-      { bustTheCache: true },
-      lOptions,
-    );
+    const lResolveOptions = await normalizeResolveOptions({ bustTheCache: true }, lOptions);
 
     deepEqual(
-      getDependencies(
-        "./test/extract/__mocks__/include/src/index.js",
-        lOptions,
-        lResolveOptions,
-      ),
+      getDependencies("./test/extract/__mocks__/include/src/index.js", lOptions, lResolveOptions),
       [
         {
           coreModule: false,
@@ -182,10 +150,7 @@ describe("[I] extract/getDependencies - include", () => {
 
   it("annotates the exotic require", async () => {
     const lOptions = normalizeCruiseOptions({ exoticRequireStrings: ["need"] });
-    const lResolveOptions = await normalizeResolveOptions(
-      { bustTheCache: true },
-      lOptions,
-    );
+    const lResolveOptions = await normalizeResolveOptions({ bustTheCache: true }, lOptions);
 
     deepEqual(
       getDependencies(
@@ -205,8 +170,7 @@ describe("[I] extract/getDependencies - include", () => {
           module: "./required-with-need",
           moduleSystem: "cjs",
           exoticRequire: "need",
-          resolved:
-            "test/extract/__mocks__/exotic-require/required-with-need.js",
+          resolved: "test/extract/__mocks__/exotic-require/required-with-need.js",
         },
       ],
     );
@@ -216,10 +180,7 @@ describe("[I] extract/getDependencies - include", () => {
     const lOptions = normalizeCruiseOptions({
       extraExtensionsToScan: [".bentknee", ".yolo"],
     });
-    const lResolveOptions = await normalizeResolveOptions(
-      { bustTheCache: true },
-      lOptions,
-    );
+    const lResolveOptions = await normalizeResolveOptions({ bustTheCache: true }, lOptions);
 
     deepEqual(
       getDependencies(
@@ -235,10 +196,7 @@ describe("[I] extract/getDependencies - include", () => {
     const lOptions = normalizeCruiseOptions({
       tsPreCompilationDeps: "specify",
     });
-    const lResolveOptions = await normalizeResolveOptions(
-      { bustTheCache: true },
-      lOptions,
-    );
+    const lResolveOptions = await normalizeResolveOptions({ bustTheCache: true }, lOptions);
 
     deepEqual(
       getDependencies(
@@ -258,8 +216,7 @@ describe("[I] extract/getDependencies - include", () => {
           module: "./pre-compilation-only",
           moduleSystem: "es6",
           preCompilationOnly: true,
-          resolved:
-            "test/extract/__mocks__/specifyTsPreCompilationDeps/pre-compilation-only.d.ts",
+          resolved: "test/extract/__mocks__/specifyTsPreCompilationDeps/pre-compilation-only.d.ts",
         },
         {
           coreModule: false,
@@ -272,8 +229,7 @@ describe("[I] extract/getDependencies - include", () => {
           module: "./real-deal",
           moduleSystem: "es6",
           preCompilationOnly: false,
-          resolved:
-            "test/extract/__mocks__/specifyTsPreCompilationDeps/real-deal.ts",
+          resolved: "test/extract/__mocks__/specifyTsPreCompilationDeps/real-deal.ts",
         },
       ],
     );

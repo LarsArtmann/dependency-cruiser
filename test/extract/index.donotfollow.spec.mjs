@@ -46,10 +46,7 @@ describe("[I] extract/index - do not follow", () => {
       lResolveOptions,
     );
 
-    deepEqual(
-      lResult,
-      requireJSON("./__fixtures__/donotfollow-dependency-types.json"),
-    );
+    deepEqual(lResult, requireJSON("./__fixtures__/donotfollow-dependency-types.json"));
   });
 });
 

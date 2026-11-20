@@ -42,7 +42,7 @@ export default function findExtensions(pDirectories, pOptions) {
         ignoreFileContents: lOptions?.ignoreFileContents,
       })
         .map(getExtension)
-        .filter(Boolean)
+        .filter(Boolean),
     )
     .reduce(reduceToCounts, {});
 

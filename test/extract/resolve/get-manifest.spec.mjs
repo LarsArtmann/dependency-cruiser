@@ -5,10 +5,7 @@ import { deepEqual, equal, throws } from "node:assert/strict";
 import { getManifest } from "../../../src/extract/resolve/get-manifest.mjs";
 
 const rootPackageJson = JSON.parse(
-  readFileSync(
-    fileURLToPath(new URL("../../../package.json", import.meta.url)),
-    "utf8",
-  ),
+  readFileSync(fileURLToPath(new URL("../../../package.json", import.meta.url)), "utf8"),
 );
 
 const FIXTUREDIR = "test/extract/resolve/__fixtures__";
@@ -40,10 +37,7 @@ describe("[I] extract/resolve/get-manifest - classic strategy", () => {
   });
 
   it("looks up the closest package.json", () => {
-    deepEqual(
-      getManifest(join(FIXTUREDIR, "no-package-json")),
-      rootPackageJson,
-    );
+    deepEqual(getManifest(join(FIXTUREDIR, "no-package-json")), rootPackageJson);
   });
 });
 
@@ -58,14 +52,7 @@ describe("[I] extract/resolve/get-manifest - combined dependencies strategy", ()
   });
 
   it("returns 'null' if the package.json is invalid", () => {
-    equal(
-      getManifest(
-        join(FIXTUREDIR, "invalid-package-json"),
-        join(FIXTUREDIR),
-        true,
-      ),
-      null,
-    );
+    equal(getManifest(join(FIXTUREDIR, "invalid-package-json"), join(FIXTUREDIR), true), null);
   });
 
   it("returns the deps if the package.json exists in the baseDir", () => {
@@ -79,29 +66,18 @@ describe("[I] extract/resolve/get-manifest - combined dependencies strategy", ()
 
   it("returns the combined deps if there's a package.json in both base and sub package", () => {
     process.chdir("test/extract/resolve/__fixtures__/two-level-package-jsons");
-    deepEqual(
-      getManifest(
-        join(process.cwd(), "packages", "subthing"),
-        process.cwd(),
-        true,
-      ),
-      {
-        dependencies: {
-          "base-only": "1.0.0",
-          "base-and-subthing": "1.2.3-subthing",
-          "subthing-only": "11.11.11",
-        },
-        devDependencies: {
-          esdoorn: "4.2.1",
-          snorkel: "1.2.1",
-        },
-        bundledDependencies: [
-          "subthing-only",
-          "base-and-subthing",
-          "base-only",
-        ],
+    deepEqual(getManifest(join(process.cwd(), "packages", "subthing"), process.cwd(), true), {
+      dependencies: {
+        "base-only": "1.0.0",
+        "base-and-subthing": "1.2.3-subthing",
+        "subthing-only": "11.11.11",
       },
-    );
+      devDependencies: {
+        esdoorn: "4.2.1",
+        snorkel: "1.2.1",
+      },
+      bundledDependencies: ["subthing-only", "base-and-subthing", "base-only"],
+    });
   });
 
   it("returns the combined deps if there's a package.json in both base and sub package - subdir of sub", () => {
@@ -122,28 +98,20 @@ describe("[I] extract/resolve/get-manifest - combined dependencies strategy", ()
           esdoorn: "4.2.1",
           snorkel: "1.2.1",
         },
-        bundledDependencies: [
-          "subthing-only",
-          "base-and-subthing",
-          "base-only",
-        ],
+        bundledDependencies: ["subthing-only", "base-and-subthing", "base-only"],
       },
     );
   });
 
   it("passing a non-matching or non-existing basedir doesn't make combining dependencies loop eternaly", () => {
-    process.chdir(
-      "test/extract/resolve/__fixtures__/amok-prevention-non-exist",
-    );
+    process.chdir("test/extract/resolve/__fixtures__/amok-prevention-non-exist");
     throws(() => {
       getManifest(process.cwd(), "bullocks-or-non-valid-basedir", true);
     }, /Unusual baseDir passed to package reading function/);
   });
 
   it("passing a basedir that weirdly ends in '/' doesn't make combining dependencies loop eternaly", () => {
-    process.chdir(
-      "test/extract/resolve/__fixtures__/amok-prevention-bogus-sub",
-    );
+    process.chdir("test/extract/resolve/__fixtures__/amok-prevention-bogus-sub");
     throws(() => {
       getManifest(process.cwd(), `${dirname(process.cwd())}/`, true);
     }, /Unusual baseDir passed to package reading function/);

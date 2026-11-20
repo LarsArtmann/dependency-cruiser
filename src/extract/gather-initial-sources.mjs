@@ -28,8 +28,7 @@ function shouldBeIncluded(pFullPathToFile, pOptions) {
 
 function shouldNotBeExcluded(pFullPathToFile, pOptions) {
   return (
-    (!pOptions?.exclude?.path ||
-      !filenameMatchesPattern(pFullPathToFile, pOptions.exclude.path)) &&
+    (!pOptions?.exclude?.path || !filenameMatchesPattern(pFullPathToFile, pOptions.exclude.path)) &&
     (!pOptions?.doNotFollow?.path ||
       !filenameMatchesPattern(pFullPathToFile, pOptions.doNotFollow.path))
   );
@@ -44,9 +43,7 @@ function shouldNotBeExcluded(pFullPathToFile, pOptions) {
 function gatherScannableFilesFromDirectory(pDirectoryName, pOptions) {
   return readdirSync(join(pOptions.baseDir, pDirectoryName))
     .map((pFileName) => join(pDirectoryName, pFileName))
-    .filter((pFullPathToFile) =>
-      shouldNotBeExcluded(pathToPosix(pFullPathToFile), pOptions)
-    )
+    .filter((pFullPathToFile) => shouldNotBeExcluded(pathToPosix(pFullPathToFile), pOptions))
     .reduce((pSum, pFullPathToFile) => {
       let lStat = statSync(join(pOptions.baseDir, pFullPathToFile), {
         throwIfNoEntry: false,
@@ -54,9 +51,7 @@ function gatherScannableFilesFromDirectory(pDirectoryName, pOptions) {
 
       if (lStat) {
         if (lStat.isDirectory()) {
-          return pSum.concat(
-            gatherScannableFilesFromDirectory(pFullPathToFile, pOptions)
-          );
+          return pSum.concat(gatherScannableFilesFromDirectory(pFullPathToFile, pOptions));
         }
         if (fileIsScannable(pOptions, pFullPathToFile)) {
           return pSum.concat(pFullPathToFile);
@@ -100,15 +95,13 @@ export default function gatherInitialSources(pFileAndDirectoryArray, pOptions) {
         pAll.concat(
           glob.sync(pathToPosix(pFileOrDirectory), {
             cwd: pathToPosix(lOptions.baseDir),
-          })
+          }),
         ),
-      []
+      [],
     )
     .reduce((pAll, pFileOrDirectory) => {
       if (statSync(join(lOptions.baseDir, pFileOrDirectory)).isDirectory()) {
-        return pAll.concat(
-          gatherScannableFilesFromDirectory(pFileOrDirectory, lOptions)
-        );
+        return pAll.concat(gatherScannableFilesFromDirectory(pFileOrDirectory, lOptions));
       } else {
         return pAll.concat(pathToPosix(pFileOrDirectory));
       }

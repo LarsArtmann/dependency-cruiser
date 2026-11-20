@@ -35,15 +35,7 @@ export const EXTENSION2WRAPPER = new Map([
   [".cjsx", coffeeVanillaWrap],
 ]);
 
-const BABELEABLE_EXTENSIONS = [
-  ".js",
-  ".cjs",
-  ".mjs",
-  ".jsx",
-  ".ts",
-  ".tsx",
-  ".d.ts",
-];
+const BABELEABLE_EXTENSIONS = [".js", ".cjs", ".mjs", ".jsx", ".ts", ".tsx", ".d.ts"];
 
 /**
  * returns the babel wrapper if there's a babelConfig in the transpiler
@@ -89,10 +81,7 @@ export function getWrapper(pExtension, pTranspilerOptions) {
  *                                itself when the function could not find a
  *                                transpiler matching pExtension
  */
-export default function transpile(
-  { extension, source, filename },
-  pTranspilerOptions
-) {
+export default function transpile({ extension, source, filename }, pTranspilerOptions) {
   const lWrapper = getWrapper(extension, pTranspilerOptions);
 
   if (lWrapper.isAvailable()) {

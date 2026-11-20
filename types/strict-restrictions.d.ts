@@ -29,19 +29,16 @@ interface IStrictToRestriction extends IToRestriction {
   licenseNot?: string;
 }
 
-export interface IStrictReachabilityToRestrictionType
-  extends IReachabilityToRestrictionType {
+export interface IStrictReachabilityToRestrictionType extends IReachabilityToRestrictionType {
   path?: string;
   pathNot?: string;
 }
 
-export interface IStrictRequiredToRestrictionType
-  extends IRequiredToRestrictionType {
+export interface IStrictRequiredToRestrictionType extends IRequiredToRestrictionType {
   path?: string;
 }
 
-export interface IStrictDependentsModuleRestrictionType
-  extends IDependentsModuleRestrictionType {
+export interface IStrictDependentsModuleRestrictionType extends IDependentsModuleRestrictionType {
   path?: string;
   pathNot?: string;
 }

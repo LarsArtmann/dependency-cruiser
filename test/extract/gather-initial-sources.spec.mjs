@@ -15,10 +15,9 @@ const EMPTYOPTIONS = normalizeCruiseOptions({});
 describe("[I] extract/gatherInitialSources", () => {
   it("one file stays one file", () => {
     deepEqual(
-      gatherInitialSources(
-        ["test/extract/__mocks__/cjs/root_one.js"],
-        EMPTYOPTIONS,
-      ).map(pathToPosix),
+      gatherInitialSources(["test/extract/__mocks__/cjs/root_one.js"], EMPTYOPTIONS).map(
+        pathToPosix,
+      ),
       ["test/extract/__mocks__/cjs/root_one.js"],
     );
   });
@@ -26,32 +25,21 @@ describe("[I] extract/gatherInitialSources", () => {
   it("two files from different folders", () => {
     deepEqual(
       gatherInitialSources(
-        [
-          "test/extract/__mocks__/cjs/root_one.js",
-          "test/extract/__mocks__/ts/index.ts",
-        ],
+        ["test/extract/__mocks__/cjs/root_one.js", "test/extract/__mocks__/ts/index.ts"],
         EMPTYOPTIONS,
       ).map(pathToPosix),
-      [
-        "test/extract/__mocks__/cjs/root_one.js",
-        "test/extract/__mocks__/ts/index.ts",
-      ],
+      ["test/extract/__mocks__/cjs/root_one.js", "test/extract/__mocks__/ts/index.ts"],
     );
   });
 
   it("expands the scannable files in a folder", () => {
-    deepEqual(
-      gatherInitialSources(["test/extract/__mocks__/ts"], EMPTYOPTIONS).map(
-        pathToPosix,
-      ),
-      [
-        "test/extract/__mocks__/ts/index.ts",
-        "test/extract/__mocks__/ts/javascriptThing.js",
-        "test/extract/__mocks__/ts/sub/index.ts",
-        "test/extract/__mocks__/ts/sub/kaching.ts",
-        "test/extract/__mocks__/ts/sub/willBeReExported.ts",
-      ],
-    );
+    deepEqual(gatherInitialSources(["test/extract/__mocks__/ts"], EMPTYOPTIONS).map(pathToPosix), [
+      "test/extract/__mocks__/ts/index.ts",
+      "test/extract/__mocks__/ts/javascriptThing.js",
+      "test/extract/__mocks__/ts/sub/index.ts",
+      "test/extract/__mocks__/ts/sub/kaching.ts",
+      "test/extract/__mocks__/ts/sub/willBeReExported.ts",
+    ]);
   });
 
   it("expands and concats the scannable files in two folders", () => {
@@ -215,12 +203,9 @@ describe("[I] extract/gatherInitialSources", () => {
 
   it("only gathers stuff in the includeOnly pattern", () => {
     deepEqual(
-      gatherInitialSources(
-        ["test/extract/__mocks__/gather-globbing/packages"],
-        {
-          includeOnly: { path: "/loki/" },
-        },
-      ).map(pathToPosix),
+      gatherInitialSources(["test/extract/__mocks__/gather-globbing/packages"], {
+        includeOnly: { path: "/loki/" },
+      }).map(pathToPosix),
       [
         "test/extract/__mocks__/gather-globbing/packages/loki/index.ts",
         "test/extract/__mocks__/gather-globbing/packages/loki/script/hots.js",
@@ -265,15 +250,7 @@ describe("[I] extract/gatherInitialSources", () => {
   });
 
   it("filters invalid symlinks", () => {
-    equal(
-      lstatSync(
-        "./test/extract/__mocks__/invalid-symlink/index.js",
-      ).isSymbolicLink(),
-      true,
-    );
-    deepEqual(
-      gatherInitialSources(["test/extract/__mocks__/invalid-symlink"]),
-      [],
-    );
+    equal(lstatSync("./test/extract/__mocks__/invalid-symlink/index.js").isSymbolicLink(), true);
+    deepEqual(gatherInitialSources(["test/extract/__mocks__/invalid-symlink"]), []);
   });
 });

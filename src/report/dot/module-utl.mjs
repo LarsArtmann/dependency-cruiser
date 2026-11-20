@@ -16,16 +16,14 @@ function attributizeObject(pObject) {
 
 function extractFirstTransgression(pModule) {
   return {
-    ...(has(pModule, "rules[0]")
-      ? { ...pModule, tooltip: pModule.rules[0].name }
-      : pModule),
+    ...(has(pModule, "rules[0]") ? { ...pModule, tooltip: pModule.rules[0].name } : pModule),
     dependencies: pModule.dependencies.map((pDependency) =>
       pDependency.rules
         ? {
             ...pDependency,
             rule: pDependency.rules[0],
           }
-        : pDependency
+        : pDependency,
     ),
   };
 }
@@ -37,16 +35,14 @@ function applyTheme(pTheme) {
       .map((pDependency) => ({
         ...pDependency,
         themeAttrs: attributizeObject(
-          theming.determineAttributes(pDependency, pTheme.dependencies)
+          theming.determineAttributes(pDependency, pTheme.dependencies),
         ),
       }))
       .map((pDependency) => ({
         ...pDependency,
         hasExtraAttributes: Boolean(pDependency.rule || pDependency.themeAttrs),
       })),
-    themeAttrs: attributizeObject(
-      theming.determineAttributes(pModule, pTheme.modules)
-    ),
+    themeAttrs: attributizeObject(theming.determineAttributes(pModule, pTheme.modules)),
   });
 }
 
@@ -57,9 +53,7 @@ function toFullPath(pAll, pCurrent) {
 function aggregate(pPathSnippet, pCounter, pPathArray) {
   return {
     snippet: pPathSnippet,
-    aggregateSnippet: `${pPathArray
-      .slice(0, pCounter)
-      .reduce(toFullPath, "")}${pPathSnippet}`,
+    aggregateSnippet: `${pPathArray.slice(0, pCounter).reduce(toFullPath, "")}${pPathSnippet}`,
   };
 }
 
@@ -68,7 +62,7 @@ function makeInstabilityString(pModule, pShowMetrics = false) {
 
   if (pShowMetrics && has(pModule, "instability") && !pModule.consolidated) {
     lInstabilityString = ` <FONT color="#808080" point-size="8">${formatPercentage(
-      pModule.instability
+      pModule.instability,
     )}</FONT>`;
   }
   return lInstabilityString;
@@ -86,7 +80,7 @@ function folderify(pShowMetrics) {
 
     lAdditions.label = `<${basename(pModule.source)}${makeInstabilityString(
       pModule,
-      pShowMetrics
+      pShowMetrics,
     )}>`;
     lAdditions.tooltip = basename(pModule.source);
 
@@ -128,7 +122,7 @@ function addURL(pPrefix) {
 
 function makeLabel(pModule, pShowMetrics) {
   return `<${dirname(pModule.source)}/<BR/><B>${basename(
-    pModule.source
+    pModule.source,
   )}</B>${makeInstabilityString(pModule, pShowMetrics)}>`;
 }
 

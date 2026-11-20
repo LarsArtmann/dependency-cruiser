@@ -8,14 +8,12 @@ export default {
       additionalProperties: false,
       properties: {
         path: {
-          description:
-            "a regular expression for modules to exclude from being cruised",
+          description: "a regular expression for modules to exclude from being cruised",
           $ref: "#/definitions/REAsStringsType",
         },
         dynamic: {
           type: "boolean",
-          description:
-            "a boolean indicating whether or not to exclude dynamic dependencies",
+          description: "a boolean indicating whether or not to exclude dynamic dependencies",
         },
       },
     },

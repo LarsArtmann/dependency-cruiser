@@ -46,10 +46,7 @@ describe("[I] extract/index - exclude", () => {
       lResolveOptions,
     );
 
-    deepEqual(
-      lResult,
-      requireJSON("./__mocks__/exclude/dynamic/es/output.json"),
-    );
+    deepEqual(lResult, requireJSON("./__mocks__/exclude/dynamic/es/output.json"));
   });
 });
 

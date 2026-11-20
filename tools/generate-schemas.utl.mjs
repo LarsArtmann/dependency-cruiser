@@ -20,12 +20,9 @@ function stripAttribute(pObject, pAttribute) {
 function emitConsolidatedSchema(pOutputFileName) {
   if (extname(pOutputFileName) === ".json") {
     return async (pJSONSchemaObject) => {
-      const lData = await prettier.format(
-        JSON.stringify(pJSONSchemaObject.default),
-        {
-          parser: "json",
-        },
-      );
+      const lData = await prettier.format(JSON.stringify(pJSONSchemaObject.default), {
+        parser: "json",
+      });
       writeFileSync(pOutputFileName, lData, "utf8");
     };
   }

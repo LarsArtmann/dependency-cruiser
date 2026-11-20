@@ -18,10 +18,7 @@ describe("[U] extract/resolve/module-classifiers - isExternalModule", () => {
     equal(isExternalModule("a-path", ["node_modules"]), false);
   });
   it("returns true when passed a path that includes the one passed external module folder", () => {
-    equal(
-      isExternalModule("node_modules/a-path-to/index.js", ["node_modules"]),
-      true,
-    );
+    equal(isExternalModule("node_modules/a-path-to/index.js", ["node_modules"]), true);
   });
   it("returns true when passed a path that includes one of the passed external module folders", () => {
     equal(

@@ -1,10 +1,7 @@
 import tryImport from "semver-try-require";
 import meta from "../../meta.js";
 
-const typescript = await tryImport(
-  "typescript",
-  meta.supportedTranspilers.typescript
-);
+const typescript = await tryImport("typescript", meta.supportedTranspilers.typescript);
 
 function getCompilerOptions(pFlavor, pTSConfig) {
   let lCompilerOptions = {};
@@ -39,10 +36,7 @@ export default function typescriptWrap(pFlavor) {
     transpile: (pSource, _pFileName, pTranspileOptions = {}) =>
       typescript.transpileModule(pSource, {
         ...pTranspileOptions.tsConfig,
-        compilerOptions: getCompilerOptions(
-          pFlavor,
-          pTranspileOptions.tsConfig || {}
-        ),
+        compilerOptions: getCompilerOptions(pFlavor, pTranspileOptions.tsConfig || {}),
       }).outputText,
   };
 }

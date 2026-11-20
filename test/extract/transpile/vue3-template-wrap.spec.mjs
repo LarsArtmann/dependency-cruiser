@@ -13,38 +13,25 @@ const proxyquire = require("proxyquire").noPreserveCache();
 const __dirname = fileURLToPath(new URL(".", import.meta.url));
 
 // instead of requiring the module under test, proxyquire it
-const wrap = proxyquire.load(
-  "../../../src/extract/transpile/vue-template-wrap.cjs",
-  {
-    // Force the tryRequire on "vue-template-compiler" to fail
-    // so that we ensure we are using Vue 3 for this test
-    "semver-try-require": (pModuleName) =>
-      pModuleName === "vue-template-compiler"
-        ? false
-        : require("@vue/compiler-sfc"),
-  },
-);
+const wrap = proxyquire.load("../../../src/extract/transpile/vue-template-wrap.cjs", {
+  // Force the tryRequire on "vue-template-compiler" to fail
+  // so that we ensure we are using Vue 3 for this test
+  "semver-try-require": (pModuleName) =>
+    pModuleName === "vue-template-compiler" ? false : require("@vue/compiler-sfc"),
+});
 
 describe("[I] vue transpiler", () => {
   it("extracts the script content from a vue SFC", () => {
     equal(
-      normalizeNewline(
-        wrap.transpile(
-          readFileSync(join(__dirname, "__mocks__/vue.vue"), "utf8"),
-        ),
-      ),
-      normalizeNewline(
-        readFileSync(join(__dirname, "__fixtures__/vue.js"), "utf8"),
-      ),
+      normalizeNewline(wrap.transpile(readFileSync(join(__dirname, "__mocks__/vue.vue"), "utf8"))),
+      normalizeNewline(readFileSync(join(__dirname, "__fixtures__/vue.js"), "utf8")),
     );
   });
 
   it("returns the empty string from a vue SFC without a script part", () => {
     equal(
       normalizeNewline(
-        wrap.transpile(
-          readFileSync(join(__dirname, "__mocks__/vue-noscript.vue"), "utf8"),
-        ),
+        wrap.transpile(readFileSync(join(__dirname, "__mocks__/vue-noscript.vue"), "utf8")),
       ),
       normalizeNewline(""),
     );
@@ -53,9 +40,7 @@ describe("[I] vue transpiler", () => {
   it("handles invalid vue (silently - for backwards compatibility with Vue 2)", () => {
     equal(
       normalizeNewline(
-        wrap.transpile(
-          readFileSync(join(__dirname, "__mocks__/vue-invalid.vue"), "utf8"),
-        ),
+        wrap.transpile(readFileSync(join(__dirname, "__mocks__/vue-invalid.vue"), "utf8")),
       ),
       normalizeNewline(""),
     );
@@ -64,19 +49,9 @@ describe("[I] vue transpiler", () => {
   it("extracts the script setup content from a vue SFC", () => {
     equal(
       normalizeNewline(
-        wrap.transpile(
-          readFileSync(
-            join(__dirname, "__mocks__/vue-script-setup.vue"),
-            "utf8",
-          ),
-        ),
+        wrap.transpile(readFileSync(join(__dirname, "__mocks__/vue-script-setup.vue"), "utf8")),
       ),
-      normalizeNewline(
-        readFileSync(
-          join(__dirname, "__fixtures__/vue-script-setup.js"),
-          "utf8",
-        ),
-      ),
+      normalizeNewline(readFileSync(join(__dirname, "__fixtures__/vue-script-setup.js"), "utf8")),
     );
   });
 
@@ -84,17 +59,11 @@ describe("[I] vue transpiler", () => {
     equal(
       normalizeNewline(
         wrap.transpile(
-          readFileSync(
-            join(__dirname, "__mocks__/vue-script-setup-and-script.vue"),
-            "utf8",
-          ),
+          readFileSync(join(__dirname, "__mocks__/vue-script-setup-and-script.vue"), "utf8"),
         ),
       ),
       normalizeNewline(
-        readFileSync(
-          join(__dirname, "__fixtures__/vue-script-setup-and-script.js"),
-          "utf8",
-        ),
+        readFileSync(join(__dirname, "__fixtures__/vue-script-setup-and-script.js"), "utf8"),
       ),
     );
   });

@@ -20,14 +20,9 @@ describe("[U] enrich/soften-known-violations - modules violations", () => {
 
   it("valid modules are kept alone", () => {
     /** @type import("../../types/cruise-result").IModule[] */
-    const lModules = [
-      { source: "alez-houpe.js", valid: true, dependencies: [] },
-    ];
+    const lModules = [{ source: "alez-houpe.js", valid: true, dependencies: [] }];
 
-    deepEqual(
-      softenKnownViolations(lModules, lKnownModuleViolations),
-      lModules,
-    );
+    deepEqual(softenKnownViolations(lModules, lKnownModuleViolations), lModules);
   });
 
   it("invalid modules that are not in known violations are kept alone", () => {
@@ -41,10 +36,7 @@ describe("[U] enrich/soften-known-violations - modules violations", () => {
       },
     ];
 
-    deepEqual(
-      softenKnownViolations(lModules, lKnownModuleViolations),
-      lModules,
-    );
+    deepEqual(softenKnownViolations(lModules, lKnownModuleViolations), lModules);
   });
 
   it("invalid modules that are in known violations are softened (default to 'ignore')", () => {
@@ -67,10 +59,7 @@ describe("[U] enrich/soften-known-violations - modules violations", () => {
       },
     ];
 
-    deepEqual(
-      softenKnownViolations(lModules, lKnownModuleViolations),
-      lSoftenedModules,
-    );
+    deepEqual(softenKnownViolations(lModules, lKnownModuleViolations), lSoftenedModules);
   });
 
   it("invalid modules that are in known violations are softened (to the specified level)", () => {
@@ -93,10 +82,7 @@ describe("[U] enrich/soften-known-violations - modules violations", () => {
       },
     ];
 
-    deepEqual(
-      softenKnownViolations(lModules, lKnownModuleViolations, "info"),
-      lSoftenedModules,
-    );
+    deepEqual(softenKnownViolations(lModules, lKnownModuleViolations, "info"), lSoftenedModules);
   });
 });
 
@@ -143,10 +129,7 @@ describe("[U] enrich/soften-known-violations - dependency violations", () => {
       },
     ];
 
-    deepEqual(
-      softenKnownViolations(lModules, lKnownDependencyViolations),
-      lModules,
-    );
+    deepEqual(softenKnownViolations(lModules, lKnownDependencyViolations), lModules);
   });
 
   it("invalid dependencies that are not in known violations are left alone (violation not in unknown)", () => {
@@ -165,10 +148,7 @@ describe("[U] enrich/soften-known-violations - dependency violations", () => {
       },
     ];
 
-    deepEqual(
-      softenKnownViolations(lModules, lKnownDependencyViolations),
-      lModules,
-    );
+    deepEqual(softenKnownViolations(lModules, lKnownDependencyViolations), lModules);
   });
 
   it("invalid dependencies that are not in known violations are left alone (dependency not in unknown)", () => {
@@ -187,10 +167,7 @@ describe("[U] enrich/soften-known-violations - dependency violations", () => {
       },
     ];
 
-    deepEqual(
-      softenKnownViolations(lModules, lKnownDependencyViolations),
-      lModules,
-    );
+    deepEqual(softenKnownViolations(lModules, lKnownDependencyViolations), lModules);
   });
 
   it("invalid dependencies that are in known violations are softened (default to 'ignore')", () => {
@@ -223,10 +200,7 @@ describe("[U] enrich/soften-known-violations - dependency violations", () => {
       },
     ];
 
-    deepEqual(
-      softenKnownViolations(lModules, lKnownDependencyViolations),
-      lSoftenedModules,
-    );
+    deepEqual(softenKnownViolations(lModules, lKnownDependencyViolations), lSoftenedModules);
   });
 
   it("invalid dependencies that are in known violations are softened (to the specified level)", () => {
@@ -357,10 +331,7 @@ describe("[U] enrich/soften-known-violations - dependency violations", () => {
       },
     ];
 
-    deepEqual(
-      softenKnownViolations(lModules, lKnownCyclicViolations, "info"),
-      lSoftenedModules,
-    );
+    deepEqual(softenKnownViolations(lModules, lKnownCyclicViolations, "info"), lSoftenedModules);
   });
 
   it("also softens 'self-referencing' modules", () => {
@@ -403,8 +374,7 @@ describe("[U] enrich/soften-known-violations - dependency violations", () => {
             moduleSystem: "es6",
             dynamic: false,
             exoticallyRequired: false,
-            resolved:
-              "packages/react-dom/src/events/forks/EventListener-www.js",
+            resolved: "packages/react-dom/src/events/forks/EventListener-www.js",
             coreModule: false,
             followable: true,
             couldNotResolve: false,
@@ -451,8 +421,7 @@ describe("[U] enrich/soften-known-violations - dependency violations", () => {
             moduleSystem: "es6",
             dynamic: false,
             exoticallyRequired: false,
-            resolved:
-              "packages/react-dom/src/events/forks/EventListener-www.js",
+            resolved: "packages/react-dom/src/events/forks/EventListener-www.js",
             coreModule: false,
             followable: true,
             couldNotResolve: false,

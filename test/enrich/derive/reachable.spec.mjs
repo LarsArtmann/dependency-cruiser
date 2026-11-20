@@ -152,11 +152,7 @@ describe("[U] enrich/derive/reachable/index - reachability detection", () => {
             modules: [
               {
                 source: "./src/hajoo.js",
-                via: [
-                  "./src/index.js",
-                  "./src/intermediate.js",
-                  "./src/hajoo.js",
-                ],
+                via: ["./src/index.js", "./src/intermediate.js", "./src/hajoo.js"],
               },
             ],
           },
@@ -225,11 +221,7 @@ describe("[U] enrich/derive/reachable/index - reachability detection", () => {
             modules: [
               {
                 source: "./src/hajoo.js",
-                via: [
-                  "./src/index.js",
-                  "./src/intermediate.js",
-                  "./src/hajoo.js",
-                ],
+                via: ["./src/index.js", "./src/intermediate.js", "./src/hajoo.js"],
               },
             ],
           },
@@ -301,11 +293,7 @@ describe("[U] enrich/derive/reachable/index - reachability detection", () => {
             modules: [
               {
                 source: "./src/hajoo.js",
-                via: [
-                  "./src/index.js",
-                  "./src/intermediate.js",
-                  "./src/hajoo.js",
-                ],
+                via: ["./src/index.js", "./src/intermediate.js", "./src/hajoo.js"],
               },
               {
                 source: "./src/hajee.js",
@@ -335,11 +323,7 @@ describe("[U] enrich/derive/reachable/index - reachability detection", () => {
               },
               {
                 source: "./src/hajee.js",
-                via: [
-                  "./src/intermediate.js",
-                  "./src/index.js",
-                  "./src/hajee.js",
-                ],
+                via: ["./src/intermediate.js", "./src/index.js", "./src/hajee.js"],
               },
             ],
           },
@@ -605,10 +589,7 @@ describe("[U] enrich/derive/reachable/index - reachability detection", () => {
       },
     ];
 
-    deepEqual(
-      addReachability(lSourceGraph, normalize(lPoorMansTestCoverageRule)),
-      lResultGraph,
-    );
+    deepEqual(addReachability(lSourceGraph, normalize(lPoorMansTestCoverageRule)), lResultGraph);
   });
 
   it("leaves reachability on the same object, but from the another rule alone", () => {
@@ -745,10 +726,7 @@ describe("[U] enrich/derive/reachable/index - reachability detection", () => {
       },
     ];
 
-    deepEqual(
-      addReachability(lSourceGraph, normalize(lTwoDifferentRules)),
-      lResultGraph,
-    );
+    deepEqual(addReachability(lSourceGraph, normalize(lTwoDifferentRules)), lResultGraph);
   });
 
   it("leaves reaches on the same object, but from the another rule alone", () => {
@@ -810,10 +788,7 @@ describe("[U] enrich/derive/reachable/index - reachability detection", () => {
       },
       {
         source: "./src/intermediate.js",
-        dependencies: [
-          { resolved: "./src/index.js" },
-          { resolved: "./src/hajoo.js" },
-        ],
+        dependencies: [{ resolved: "./src/index.js" }, { resolved: "./src/hajoo.js" }],
         reaches: [
           {
             asDefinedInRule: "dont-touch-index",
@@ -844,10 +819,7 @@ describe("[U] enrich/derive/reachable/index - reachability detection", () => {
         dependencies: [{ resolved: "./src/index.js" }],
       },
     ];
-    deepEqual(
-      addReachability(lSourceGraph, normalize(lTwoDifferentRules)),
-      lResultGraph,
-    );
+    deepEqual(addReachability(lSourceGraph, normalize(lTwoDifferentRules)), lResultGraph);
   });
 
   it("correctly processes capture groups", () => {
@@ -892,10 +864,7 @@ describe("[U] enrich/derive/reachable/index - reachability detection", () => {
       },
       {
         source: "src/bar/ister.js",
-        dependencies: [
-          { resolved: "src/bar/stool.js" },
-          { resolved: "src/bar/iton.js" },
-        ],
+        dependencies: [{ resolved: "src/bar/stool.js" }, { resolved: "src/bar/iton.js" }],
       },
       {
         source: "src/bar/stool.js",

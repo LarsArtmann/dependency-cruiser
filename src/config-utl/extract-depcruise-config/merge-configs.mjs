@@ -10,7 +10,7 @@ function extendNamedRule(pExtendedRule, pForbiddenArrayBase) {
         ...pBaseRule,
         ...pAll,
       }),
-      pExtendedRule
+      pExtendedRule,
     );
 }
 
@@ -32,7 +32,7 @@ function mergeRules(pRuleArrayExtended, pRuleArrayBase) {
   // merge anonymous on 100% equality
   let lAnonymousRules = uniqWith(
     pRuleArrayExtended.concat(pRuleArrayBase).filter(({ name }) => !name),
-    isDeepStrictEqual
+    isDeepStrictEqual,
   );
 
   let lNamedRules = pRuleArrayExtended
@@ -48,7 +48,7 @@ function mergeRules(pRuleArrayExtended, pRuleArrayBase) {
     // the other concats (anonymous, allowed) don't need it
     // but have it to be consistent with this
     lNamedRules.concat(pRuleArrayBase).filter(({ name }) => name),
-    ({ name }) => name
+    ({ name }) => name,
   );
 
   return lNamedRules.concat(lAnonymousRules);
@@ -65,10 +65,7 @@ function mergeRules(pRuleArrayExtended, pRuleArrayBase) {
  * @return {Array} - the merged array
  */
 function mergeAllowedRules(pAllowedArrayExtended, pAllowedArrayBase) {
-  return uniqWith(
-    pAllowedArrayExtended.concat(pAllowedArrayBase),
-    isDeepStrictEqual
-  );
+  return uniqWith(pAllowedArrayExtended.concat(pAllowedArrayBase), isDeepStrictEqual);
 }
 
 function mergeOptions(pOptionsExtended, pOptionsBase) {
@@ -86,9 +83,7 @@ function mergeOptions(pOptionsExtended, pOptionsBase) {
  * @returns {string} - a string from the SeverityType value set
  */
 function mergeAllowedSeverities(pConfigExtended, pConfigBase) {
-  return (
-    pConfigExtended?.allowedSeverity ?? pConfigBase?.allowedSeverity ?? "warn"
-  );
+  return pConfigExtended?.allowedSeverity ?? pConfigBase?.allowedSeverity ?? "warn";
 }
 
 /**
@@ -107,18 +102,9 @@ function mergeAllowedSeverities(pConfigExtended, pConfigBase) {
  */
 // eslint-disable-next-line complexity
 export default (pConfigExtended, pConfigBase) => {
-  const lForbidden = mergeRules(
-    pConfigExtended?.forbidden ?? [],
-    pConfigBase?.forbidden ?? []
-  );
-  const lRequired = mergeRules(
-    pConfigExtended?.required ?? [],
-    pConfigBase?.required ?? []
-  );
-  const lAllowed = mergeAllowedRules(
-    pConfigExtended?.allowed ?? [],
-    pConfigBase?.allowed ?? []
-  );
+  const lForbidden = mergeRules(pConfigExtended?.forbidden ?? [], pConfigBase?.forbidden ?? []);
+  const lRequired = mergeRules(pConfigExtended?.required ?? [], pConfigBase?.required ?? []);
+  const lAllowed = mergeAllowedRules(pConfigExtended?.allowed ?? [], pConfigBase?.allowed ?? []);
 
   return {
     ...(lForbidden.length > 0 ? { forbidden: lForbidden } : {}),
@@ -129,9 +115,6 @@ export default (pConfigExtended, pConfigBase) => {
           allowedSeverity: mergeAllowedSeverities(pConfigExtended, pConfigBase),
         }
       : {}),
-    options: mergeOptions(
-      pConfigExtended?.options ?? {},
-      pConfigBase?.options ?? {}
-    ),
+    options: mergeOptions(pConfigExtended?.options ?? {}, pConfigBase?.options ?? {}),
   };
 };

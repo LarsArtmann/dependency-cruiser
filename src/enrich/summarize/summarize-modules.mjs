@@ -8,9 +8,7 @@ import isSameViolation from "./is-same-violation.mjs";
 function cutNonTransgressions(pModule) {
   return {
     ...pModule,
-    dependencies: pModule.dependencies.filter(
-      (pDependency) => pDependency.valid === false
-    ),
+    dependencies: pModule.dependencies.filter((pDependency) => pDependency.valid === false),
   };
 }
 
@@ -22,10 +20,7 @@ function toDependencyViolationSummary(pRule, pModule, pDependency, pRuleSet) {
     rule: pRule,
   };
 
-  if (
-    has(pDependency, "cycle") &&
-    findRuleByName(pRuleSet, pRule.name)?.to?.circular
-  ) {
+  if (has(pDependency, "cycle") && findRuleByName(pRuleSet, pRule.name)?.to?.circular) {
     lReturnValue = {
       ...lReturnValue,
       type: "cycle",
@@ -76,17 +71,15 @@ function extractDependencyViolations(pModules, pRuleSet) {
       .map((pModule) =>
         pModule.dependencies.map((pDependency) =>
           pDependency.rules.map((pRule) =>
-            toDependencyViolationSummary(pRule, pModule, pDependency, pRuleSet)
-          )
-        )
-      )
+            toDependencyViolationSummary(pRule, pModule, pDependency, pRuleSet),
+          ),
+        ),
+      ),
   );
 }
 
 function toModuleViolationSummary(pRule, pModule, pRuleSet) {
-  let lReturnValue = [
-    { type: "module", from: pModule.source, to: pModule.source, rule: pRule },
-  ];
+  let lReturnValue = [{ type: "module", from: pModule.source, to: pModule.source, rule: pRule }];
   if (pModule.reaches && findRuleByName(pRuleSet, pRule.name)?.to?.reachable) {
     lReturnValue = pModule.reaches
       .filter((pReachable) => pReachable.asDefinedInRule === pRule.name)
@@ -96,9 +89,9 @@ function toModuleViolationSummary(pRule, pModule, pRuleSet) {
             pReachable.modules.map((pReachableModule) => ({
               to: pReachableModule.source,
               via: pReachableModule.via,
-            }))
+            })),
           ),
-        []
+        [],
       )
       .map((pToModule) => ({
         type: "reachability",
@@ -120,13 +113,11 @@ function extractModuleViolations(pModules, pRuleSet) {
         pAllModules.concat(
           pModule.rules.reduce(
             (pAllRules, pRule) =>
-              pAllRules.concat(
-                toModuleViolationSummary(pRule, pModule, pRuleSet)
-              ),
-            []
-          )
+              pAllRules.concat(toModuleViolationSummary(pRule, pModule, pRuleSet)),
+            [],
+          ),
         ),
-      []
+      [],
     );
 }
 
@@ -135,6 +126,6 @@ export default function summarizeModules(pModules, pRuleSet) {
     extractDependencyViolations(pModules, pRuleSet)
       .concat(extractModuleViolations(pModules, pRuleSet))
       .sort(compare.violations),
-    isSameViolation
+    isSameViolation,
   );
 }

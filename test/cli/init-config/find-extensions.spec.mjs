@@ -54,8 +54,7 @@ describe("[U] cli/init-config/find-extensions", () => {
   it("ignores path elements that aren't worth scanning", () => {
     const lFound = findExtensions(["both-js-and-ts-extensions"], {
       baseDir: "test/cli/init-config/__mocks__/extensions",
-      ignoreFileContents:
-        "# ignore everything in the javascript only folder\nonly-javascript/",
+      ignoreFileContents: "# ignore everything in the javascript only folder\nonly-javascript/",
       scannableExtensions: [
         ".js",
         ".mjs",

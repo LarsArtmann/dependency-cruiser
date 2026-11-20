@@ -3,10 +3,7 @@ import tryImport from "semver-try-require";
 import meta from "../../meta.js";
 
 /** @type {import("typescript")} */
-const typescript = await tryImport(
-  "typescript",
-  meta.supportedTranspilers.typescript
-);
+const typescript = await tryImport("typescript", meta.supportedTranspilers.typescript);
 
 function isTypeOnly(pStatement) {
   return (
@@ -41,7 +38,7 @@ function extractImportsAndExports(pAST) {
       (pStatement) =>
         (typescript.SyntaxKind[pStatement.kind] === "ImportDeclaration" ||
           typescript.SyntaxKind[pStatement.kind] === "ExportDeclaration") &&
-        Boolean(pStatement.moduleSpecifier)
+        Boolean(pStatement.moduleSpecifier),
     )
     .map((pStatement) => ({
       module: pStatement.moduleSpecifier.text,
@@ -69,7 +66,7 @@ function extractImportEquals(pAST) {
         typescript.SyntaxKind[pStatement.kind] === "ImportEqualsDeclaration" &&
         pStatement.moduleReference &&
         pStatement.moduleReference.expression &&
-        pStatement.moduleReference.expression.text
+        pStatement.moduleReference.expression.text,
     )
     .map((pStatement) => ({
       module: pStatement.moduleReference.expression.text,
@@ -97,14 +94,14 @@ function extractTripleSlashDirectives(pAST) {
         module: pReference.fileName,
         moduleSystem: "tsd",
         exoticallyRequired: false,
-      }))
+      })),
     )
     .concat(
       pAST.amdDependencies.map((pReference) => ({
         module: pReference.path,
         moduleSystem: "tsd",
         exoticallyRequired: false,
-      }))
+      })),
     );
 }
 
@@ -121,10 +118,7 @@ function firstArgumentIsAString(pASTNode) {
 }
 
 function isRequireCallExpression(pASTNode) {
-  if (
-    typescript.SyntaxKind[pASTNode.kind] === "CallExpression" &&
-    pASTNode.expression
-  ) {
+  if (typescript.SyntaxKind[pASTNode.kind] === "CallExpression" && pASTNode.expression) {
     /*
      * from typescript 5.0.0 the `originalKeywordKind` attribute is deprecated
      * and from 5.2.0 it will be gone. However, in typescript < 5.0.0 (still used
@@ -133,9 +127,7 @@ function isRequireCallExpression(pASTNode) {
      * compatible
      */
     const lSyntaxKind = typescript.identifierToKeywordKind
-      ? typescript.SyntaxKind[
-          typescript.identifierToKeywordKind(pASTNode.expression)
-        ]
+      ? typescript.SyntaxKind[typescript.identifierToKeywordKind(pASTNode.expression)]
       : /* c8 ignore next 1 */
         typescript.SyntaxKind[pASTNode.expression.originalKeywordKind];
     return lSyntaxKind === "RequireKeyword" && firstArgumentIsAString(pASTNode);
@@ -157,11 +149,9 @@ function isCompositeExoticRequire(pASTNode, pObjectName, pPropertyName) {
   return (
     typescript.SyntaxKind[pASTNode.kind] === "CallExpression" &&
     pASTNode.expression &&
-    typescript.SyntaxKind[pASTNode.expression.kind] ===
-      "PropertyAccessExpression" &&
+    typescript.SyntaxKind[pASTNode.expression.kind] === "PropertyAccessExpression" &&
     pASTNode.expression.expression &&
-    typescript.SyntaxKind[pASTNode.expression.expression.kind] ===
-      "Identifier" &&
+    typescript.SyntaxKind[pASTNode.expression.expression.kind] === "Identifier" &&
     pASTNode.expression.expression.escapedText === pObjectName &&
     pASTNode.expression.name &&
     typescript.SyntaxKind[pASTNode.expression.name.kind] === "Identifier" &&
@@ -193,10 +183,8 @@ function isTypeImport(pASTNode) {
     pASTNode.argument &&
     typescript.SyntaxKind[pASTNode.argument.kind] === "LiteralType" &&
     ((pASTNode.argument.literal &&
-      typescript.SyntaxKind[pASTNode.argument.literal.kind] ===
-        "StringLiteral") ||
-      typescript.SyntaxKind[pASTNode.argument.literal.kind] ===
-        "FirstTemplateToken")
+      typescript.SyntaxKind[pASTNode.argument.literal.kind] === "StringLiteral") ||
+      typescript.SyntaxKind[pASTNode.argument.literal.kind] === "FirstTemplateToken")
   );
 }
 function walk(pResult, pExoticRequireStrings) {
@@ -265,17 +253,12 @@ function extractNestedDependencies(pAST, pExoticRequireStrings) {
  *
  * @type {(pTypeScriptAST: (import("typescript").Node), pExoticRequireStrings: string[]) => {module: string, moduleSystem: string, dynamic: boolean}[]}
  */
-export default function extractTypeScriptDependencies(
-  pTypeScriptAST,
-  pExoticRequireStrings
-) {
+export default function extractTypeScriptDependencies(pTypeScriptAST, pExoticRequireStrings) {
   return typescript
     ? extractImportsAndExports(pTypeScriptAST)
         .concat(extractImportEquals(pTypeScriptAST))
         .concat(extractTripleSlashDirectives(pTypeScriptAST))
-        .concat(
-          extractNestedDependencies(pTypeScriptAST, pExoticRequireStrings)
-        )
+        .concat(extractNestedDependencies(pTypeScriptAST, pExoticRequireStrings))
         .map((pModule) => ({ dynamic: false, ...pModule }))
     : /* c8 ignore next */ [];
 }

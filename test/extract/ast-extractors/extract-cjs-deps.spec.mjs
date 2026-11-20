@@ -2,11 +2,7 @@ import { deepEqual } from "node:assert/strict";
 import extractcommonJSDeps from "../../../src/extract/ast-extractors/extract-cjs-deps.mjs";
 import { getASTFromSource } from "../../../src/extract/parse/to-javascript-ast.mjs";
 
-const extractcommonJS = (
-  pJavaScriptSource,
-  pDependencies,
-  pExoticRequireStrings = [],
-) =>
+const extractcommonJS = (pJavaScriptSource, pDependencies, pExoticRequireStrings = []) =>
   extractcommonJSDeps(
     getASTFromSource({ source: pJavaScriptSource, extension: ".js" }),
     pDependencies,
@@ -32,11 +28,9 @@ describe("[U] ast-extractors/extract-cjs-deps", () => {
   it("use an exotic require and specify it as exoticRequireString", () => {
     let lDeps = [];
 
-    extractcommonJS(
-      "const need = require; const x = need('./static-required-with-need')",
-      lDeps,
-      ["need"],
-    );
+    extractcommonJS("const need = require; const x = need('./static-required-with-need')", lDeps, [
+      "need",
+    ]);
     deepEqual(lDeps, [
       {
         module: "./static-required-with-need",
@@ -51,11 +45,9 @@ describe("[U] ast-extractors/extract-cjs-deps", () => {
   it("use an exotic combined require and specify it as exoticRequireString", () => {
     let lDeps = [];
 
-    extractcommonJS(
-      "const x = window.require('./static-required-with-need')",
-      lDeps,
-      ["window.require"],
-    );
+    extractcommonJS("const x = window.require('./static-required-with-need')", lDeps, [
+      "window.require",
+    ]);
     deepEqual(lDeps, [
       {
         module: "./static-required-with-need",
@@ -70,10 +62,7 @@ describe("[U] ast-extractors/extract-cjs-deps", () => {
   it("use an exotic require and don't specify it as exoticRequireString", () => {
     let lDeps = [];
 
-    extractcommonJS(
-      "const need = require; const x = need('./static-required-with-need')",
-      lDeps,
-    );
+    extractcommonJS("const need = require; const x = need('./static-required-with-need')", lDeps);
     deepEqual(lDeps, []);
   });
 

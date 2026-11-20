@@ -1,11 +1,5 @@
 // @ts-check
-import {
-  readFileSync,
-  readdirSync,
-  accessSync,
-  statSync,
-  constants as fsConstants,
-} from "node:fs";
+import { readFileSync, readdirSync, accessSync, statSync, constants as fsConstants } from "node:fs";
 import { join } from "node:path";
 import has from "lodash/has.js";
 import { DEFAULT_CONFIG_FILE_NAME } from "../defaults.mjs";
@@ -81,7 +75,7 @@ export function isTypeModule() {
  */
 function getFolderNames(pFolderName) {
   return readdirSync(pFolderName, "utf8").filter((pFileName) =>
-    statSync(join(pFolderName, pFileName)).isDirectory()
+    statSync(join(pFolderName, pFileName)).isDirectory(),
   );
 }
 
@@ -92,9 +86,7 @@ function getFolderNames(pFolderName) {
  */
 function getMatchingFileNames(pPattern, pFolderName = process.cwd()) {
   return readdirSync(pFolderName, "utf8").filter(
-    (pFileName) =>
-      statSync(join(pFolderName, pFileName)).isFile() &&
-      pFileName.match(pPattern)
+    (pFileName) => statSync(join(pFolderName, pFileName)).isFile() && pFileName.match(pPattern),
   );
 }
 
@@ -107,16 +99,12 @@ export function isLikelyMonoRepo(pFolderNames = getFolderNames(process.cwd())) {
 }
 
 export function hasTestsWithinSource(pTestLocations, pSourceLocations) {
-  return pTestLocations.every((pTestLocation) =>
-    pSourceLocations.includes(pTestLocation)
-  );
+  return pTestLocations.every((pTestLocation) => pSourceLocations.includes(pTestLocation));
 }
 
 export function getFolderCandidates(pCandidateFolderArray) {
   return (pFolderNames = getFolderNames(process.cwd())) => {
-    return pFolderNames.filter((pFolderName) =>
-      pCandidateFolderArray.includes(pFolderName)
-    );
+    return pFolderNames.filter((pFolderName) => pCandidateFolderArray.includes(pFolderName));
   };
 }
 
@@ -139,11 +127,8 @@ function getManifestFilesWithABabelConfig() {
 }
 
 export const getBabelConfigCandidates = () =>
-  getManifestFilesWithABabelConfig().concat(
-    getMatchingFileNames(BABEL_CONFIG_CANDIDATE_PATTERN)
-  );
-export const hasBabelConfigCandidates = () =>
-  getBabelConfigCandidates().length > 0;
+  getManifestFilesWithABabelConfig().concat(getMatchingFileNames(BABEL_CONFIG_CANDIDATE_PATTERN));
+export const hasBabelConfigCandidates = () => getBabelConfigCandidates().length > 0;
 
 export const getTSConfigCandidates = (pFolderName = process.cwd()) =>
   getMatchingFileNames(TSCONFIG_CANDIDATE_PATTERN, pFolderName);
@@ -154,19 +139,13 @@ export const getJSConfigCandidates = (pFolderName = process.cwd()) =>
 export const hasJSConfigCandidates = (pFolderName = process.cwd()) =>
   getJSConfigCandidates(pFolderName).length > 0;
 
-export const getWebpackConfigCandidates = () =>
-  getMatchingFileNames(WEBPACK_CANDIDATE_PATTERN);
-export const hasWebpackConfigCandidates = () =>
-  getWebpackConfigCandidates().length > 0;
+export const getWebpackConfigCandidates = () => getMatchingFileNames(WEBPACK_CANDIDATE_PATTERN);
+export const hasWebpackConfigCandidates = () => getWebpackConfigCandidates().length > 0;
 
-export const getSourceFolderCandidates = getFolderCandidates(
-  LIKELY_SOURCE_FOLDERS
-);
+export const getSourceFolderCandidates = getFolderCandidates(LIKELY_SOURCE_FOLDERS);
 export const getTestFolderCandidates = getFolderCandidates(LIKELY_TEST_FOLDERS);
 
-export const getMonoRepoPackagesCandidates = getFolderCandidates(
-  LIKELY_PACKAGES_FOLDERS
-);
+export const getMonoRepoPackagesCandidates = getFolderCandidates(LIKELY_PACKAGES_FOLDERS);
 
 /**
  * @returns {string}

@@ -29,10 +29,8 @@ function toFlatModuleDependencies(pModule, pModulesInFocus, pHighlightFocused) {
 function toFlatDependencies(pModules, pModulesInFocus, pHighlightFocused) {
   return pModules.reduce(
     (pAll, pModule) =>
-      pAll.concat(
-        toFlatModuleDependencies(pModule, pModulesInFocus, pHighlightFocused)
-      ),
-    []
+      pAll.concat(toFlatModuleDependencies(pModule, pModulesInFocus, pHighlightFocused)),
+    [],
   );
 }
 
@@ -55,7 +53,7 @@ function getModulesInFocus(pModules) {
   return new Set(
     pModules
       .filter((pModule) => pModule.matchesFocus || pModule.matchesReaches)
-      .map((pModule) => pModule.source)
+      .map((pModule) => pModule.source),
   );
 }
 
@@ -71,11 +69,8 @@ function report(pResults, pOptions) {
   return toFlatDependencies(
     pResults.modules,
     getModulesInFocus(pResults.modules),
-    lOptions.highlightFocused === true
-  ).reduce(
-    (pAll, pDependency) => pAll.concat(stringify(pDependency)).concat(EOL),
-    ""
-  );
+    lOptions.highlightFocused === true,
+  ).reduce((pAll, pDependency) => pAll.concat(stringify(pDependency)).concat(EOL), "");
 }
 
 /**

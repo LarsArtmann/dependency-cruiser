@@ -1,10 +1,7 @@
 import { writeFileSync } from "node:fs";
 import figures from "figures";
 import chalk from "chalk";
-import {
-  fileExists,
-  getDefaultConfigFileName,
-} from "./environment-helpers.mjs";
+import { fileExists, getDefaultConfigFileName } from "./environment-helpers.mjs";
 
 /**
  * Write a .dependency-cruiser config to the current directory
@@ -18,25 +15,18 @@ import {
  *                  - writing to the file doesn't work
  *
  */
-export default function writeConfig(
-  pConfig,
-  pFileName = getDefaultConfigFileName()
-) {
+export default function writeConfig(pConfig, pFileName = getDefaultConfigFileName()) {
   if (fileExists(pFileName)) {
     throw new Error(`A '${pFileName}' already exists here - leaving it be.\n`);
   } else {
     try {
       writeFileSync(pFileName, pConfig);
       process.stdout.write(
-        `\n  ${chalk.green(
-          figures.tick
-        )} Successfully created '${pFileName}'\n\n`
+        `\n  ${chalk.green(figures.tick)} Successfully created '${pFileName}'\n\n`,
       );
       /* c8 ignore start */
     } catch (pError) {
-      throw new Error(
-        `ERROR: Writing to '${pFileName}' didn't work. ${pError}\n`
-      );
+      throw new Error(`ERROR: Writing to '${pFileName}' didn't work. ${pError}\n`);
     }
     /* c8 ignore stop */
   }

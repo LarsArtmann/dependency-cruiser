@@ -3,11 +3,7 @@ import addRuleSetUsed from "./add-rule-set-used.mjs";
 import summarizeModules from "./summarize-modules.mjs";
 import summarizeFolders from "./summarize-folders.mjs";
 import summarizeOptions from "./summarize-options.mjs";
-import {
-  getViolationStats,
-  getModulesCruised,
-  getDependenciesCruised,
-} from "./get-stats.mjs";
+import { getViolationStats, getModulesCruised, getDependenciesCruised } from "./get-stats.mjs";
 
 /**
  *
@@ -23,12 +19,7 @@ import {
  * @returns {import("../../../types/cruise-result.js").ISummary} -
  *    a summary of the found modules, dependencies and any violations
  */
-export default function summarize(
-  pModules,
-  pOptions,
-  pFileDirectoryArray,
-  pFolders
-) {
+export default function summarize(pModules, pOptions, pFileDirectoryArray, pFolders) {
   const lViolations = summarizeModules(pModules, pOptions.ruleSet)
     .concat(summarizeFolders(pFolders || [], pOptions.ruleSet))
     .sort(compare.violations);

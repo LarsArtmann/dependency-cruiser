@@ -18,10 +18,7 @@ describe("[E] cli/format", () => {
       outputTo: lOutFile,
     });
 
-    equal(
-      readFileSync(lOutFile, "utf8").includes("dependencies cruised"),
-      true,
-    );
+    equal(readFileSync(lOutFile, "utf8").includes("dependencies cruised"), true);
     equal(lExitCode, 0);
     deleteDammit(lOutFile);
   });
@@ -45,27 +42,13 @@ describe("[E] cli/format", () => {
     equal(lResult.summary.totalDependenciesCruised < 298, true);
     equal(lResult.summary.violations.length, 1);
     equal(
-      lResult.modules
-        .map((pModule) => pModule.source)
-        .includes("bin/depcruise-fmt.mjs"),
+      lResult.modules.map((pModule) => pModule.source).includes("bin/depcruise-fmt.mjs"),
       false,
     );
+    equal(lResult.modules.map((pModule) => pModule.source).includes("src/main/index.js"), true);
+    equal(lResult.modules.map((pModule) => pModule.source).includes("src/cli/index.js"), true);
     equal(
-      lResult.modules
-        .map((pModule) => pModule.source)
-        .includes("src/main/index.js"),
-      true,
-    );
-    equal(
-      lResult.modules
-        .map((pModule) => pModule.source)
-        .includes("src/cli/index.js"),
-      true,
-    );
-    equal(
-      lResult.modules
-        .map((pModule) => pModule.source)
-        .includes("src/cli/init-config/index.js"),
+      lResult.modules.map((pModule) => pModule.source).includes("src/cli/init-config/index.js"),
       false,
     );
     equal(lExitCode, 0);
@@ -78,14 +61,11 @@ describe("[E] cli/format", () => {
 
     deleteDammit(lOutFile);
 
-    await format(
-      relative("__fixtures__/result-has-a-dependency-violation.json"),
-      {
-        outputTo: lOutFile,
-        outputType: "json",
-        prefix: lAlternatePrefix,
-      },
-    );
+    await format(relative("__fixtures__/result-has-a-dependency-violation.json"), {
+      outputTo: lOutFile,
+      outputType: "json",
+      prefix: lAlternatePrefix,
+    });
     const lResult = JSON.parse(readFileSync(lOutFile, "utf8"));
 
     equal(lResult.summary.optionsUsed.prefix, lAlternatePrefix);

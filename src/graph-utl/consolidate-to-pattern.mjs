@@ -32,20 +32,14 @@ function squashModuleToPattern(pCollapsePattern) {
     return {
       ...pModule,
       source: lCollapseMatch ? lCollapseMatch[0] : pModule.source,
-      consolidated: determineConsolidatedness(
-        pModule.consolidated,
-        lCollapseMatch,
-        pModule.source
-      ),
-      dependencies: pModule.dependencies.map(
-        squashDependencyToPattern(pCollapsePattern)
-      ),
+      consolidated: determineConsolidatedness(pModule.consolidated, lCollapseMatch, pModule.source),
+      dependencies: pModule.dependencies.map(squashDependencyToPattern(pCollapsePattern)),
     };
   };
 }
 
 export default function consolidateToPattern(pModules, pCollapsePattern) {
-  return consolidateModules(
-    pModules.map(squashModuleToPattern(pCollapsePattern))
-  ).map(consolidateModuleDependencies);
+  return consolidateModules(pModules.map(squashModuleToPattern(pCollapsePattern))).map(
+    consolidateModuleDependencies,
+  );
 }

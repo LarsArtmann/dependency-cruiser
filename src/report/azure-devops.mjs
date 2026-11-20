@@ -1,8 +1,5 @@
 import { EOL } from "node:os";
-import {
-  formatPercentage,
-  formatViolation as _formatViolation,
-} from "./utl/index.mjs";
+import { formatPercentage, formatViolation as _formatViolation } from "./utl/index.mjs";
 
 const SEVERITY2VSO_TYPE = new Map([
   // "error" | "warn" | "info" | "ignore"
@@ -50,9 +47,7 @@ function formatCycleViolation(pViolation) {
  * @returns {string}
  */
 function formatReachabilityViolation(pViolation) {
-  return `${pViolation.from} -> ${pViolation.to} (via ${pViolation.via.join(
-    " -> "
-  )})`;
+  return `${pViolation.from} -> ${pViolation.to} (via ${pViolation.via.join(" -> ")})`;
 }
 
 /**
@@ -60,10 +55,8 @@ function formatReachabilityViolation(pViolation) {
  * @returns {string}
  */
 function formatInstabilityViolation(pViolation) {
-  return `${pViolation.from} -> ${
-    pViolation.to
-  } (instability: ${formatPercentage(
-    pViolation.metrics.from.instability
+  return `${pViolation.from} -> ${pViolation.to} (instability: ${formatPercentage(
+    pViolation.metrics.from.instability,
   )} -> ${formatPercentage(pViolation.metrics.to.instability)})`;
 }
 
@@ -82,13 +75,11 @@ function formatViolation(pViolation) {
   let lFormattedViolators = _formatViolation(
     pViolation,
     lViolationType2Formatter,
-    formatDependencyViolation
+    formatDependencyViolation,
   );
   return `##vso[task.logissue type=${formatSeverity(
-    pViolation.rule.severity
-  )};sourcepath=${pViolation.from};code=${
-    pViolation.rule.name
-  };]${lFormattedViolators}${EOL}`;
+    pViolation.rule.severity,
+  )};sourcepath=${pViolation.from};code=${pViolation.rule.name};]${lFormattedViolators}${EOL}`;
 }
 
 /**
@@ -122,9 +113,7 @@ function sumMeta(pMeta) {
  * @returns {string}
  */
 function formatIgnoreWarning(pNumberOfIgnored) {
-  return (pNumberOfIgnored ?? 0) > 0
-    ? ` - ${pNumberOfIgnored} violations ignored `
-    : "";
+  return (pNumberOfIgnored ?? 0) > 0 ? ` - ${pNumberOfIgnored} violations ignored ` : "";
 }
 
 /**
@@ -137,12 +126,10 @@ function formatResultMessage(pSummary) {
   } dependencies cruised`;
 
   if (sumMeta(pSummary) > 0) {
-    return `${sumMeta(pSummary)} dependency violations (${formatMeta(
-      pSummary
-    )}). ${lStatSummary}`;
+    return `${sumMeta(pSummary)} dependency violations (${formatMeta(pSummary)}). ${lStatSummary}`;
   } else {
     return `no dependency violations found${formatIgnoreWarning(
-      pSummary.ignore
+      pSummary.ignore,
     )} (${lStatSummary})`;
   }
 }
@@ -153,7 +140,7 @@ function formatResultMessage(pSummary) {
  */
 function formatSummary(pSummary) {
   return `##vso[task.complete result=${formatResultStatus(
-    pSummary.error
+    pSummary.error,
   )};]${formatResultMessage(pSummary)}${EOL}`;
 }
 
@@ -171,14 +158,11 @@ function formatSummary(pSummary) {
 // eslint-disable-next-line unicorn/prevent-abbreviations
 export default function azureDevOps(pResults) {
   const lViolations = (pResults?.summary?.violations ?? []).filter(
-    (pViolation) => pViolation.rule.severity !== "ignore"
+    (pViolation) => pViolation.rule.severity !== "ignore",
   );
 
   return {
-    output: lViolations
-      .map(formatViolation)
-      .join("")
-      .concat(formatSummary(pResults.summary)),
+    output: lViolations.map(formatViolation).join("").concat(formatSummary(pResults.summary)),
     exitCode: pResults.summary.error,
   };
 }

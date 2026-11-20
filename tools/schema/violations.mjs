@@ -26,14 +26,12 @@ export default {
         cycle: {
           type: "array",
           items: { type: "string" },
-          description:
-            "The circular path if the violation is about circularity",
+          description: "The circular path if the violation is about circularity",
         },
         via: {
           type: "array",
           items: { type: "string" },
-          description:
-            "The path from the from to the to if the violation is transitive",
+          description: "The path from the from to the to if the violation is transitive",
         },
         metrics: {
           type: "object",

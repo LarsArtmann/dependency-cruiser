@@ -1,23 +1,11 @@
 import { join } from "node:path/posix";
 import has from "lodash/has.js";
-import {
-  isRelativeModuleName,
-  isExternalModule,
-  isAliassy,
-} from "./module-classifiers.mjs";
-import {
-  dependencyIsDeprecated,
-  getPackageRoot,
-} from "./external-module-helpers.mjs";
+import { isRelativeModuleName, isExternalModule, isAliassy } from "./module-classifiers.mjs";
+import { dependencyIsDeprecated, getPackageRoot } from "./external-module-helpers.mjs";
 
-function dependencyKeyHasModuleName(
-  pPackageDependencies,
-  pModuleName,
-  pPrefix
-) {
+function dependencyKeyHasModuleName(pPackageDependencies, pModuleName, pPrefix) {
   return (pKey) =>
-    pKey.includes("ependencies") &&
-    has(pPackageDependencies[pKey], join(pPrefix, pModuleName));
+    pKey.includes("ependencies") && has(pPackageDependencies[pKey], join(pPrefix, pModuleName));
 }
 
 const NPM2DEP_TYPE = new Map([
@@ -27,48 +15,27 @@ const NPM2DEP_TYPE = new Map([
   ["peerDependencies", "npm-peer"],
 ]);
 
-function findModuleInPackageDependencies(
-  pPackageDependencies,
-  pModuleName,
-  pPrefix
-) {
+function findModuleInPackageDependencies(pPackageDependencies, pModuleName, pPrefix) {
   return Object.keys(pPackageDependencies)
-    .filter(
-      dependencyKeyHasModuleName(pPackageDependencies, pModuleName, pPrefix)
-    )
+    .filter(dependencyKeyHasModuleName(pPackageDependencies, pModuleName, pPrefix))
     .map((pKey) => NPM2DEP_TYPE.get(pKey) || "npm-no-pkg");
 }
 
 function needToLookAtTypesToo(pResolverModulePaths) {
-  return (pResolverModulePaths || ["node_modules", "node_modules/@types"]).some(
-    (pPath) => pPath.includes("@types")
+  return (pResolverModulePaths || ["node_modules", "node_modules/@types"]).some((pPath) =>
+    pPath.includes("@types"),
   );
 }
 
-function determineManifestDependencyTypes(
-  pModuleName,
-  pPackageDependencies,
-  pResolverModulePaths
-) {
+function determineManifestDependencyTypes(pModuleName, pPackageDependencies, pResolverModulePaths) {
   /** @type {import("../../../types/shared-types.js").DependencyType[]} */
   let lReturnValue = ["npm-unknown"];
 
   if (pPackageDependencies) {
-    lReturnValue = findModuleInPackageDependencies(
-      pPackageDependencies,
-      pModuleName,
-      ""
-    );
+    lReturnValue = findModuleInPackageDependencies(pPackageDependencies, pModuleName, "");
 
-    if (
-      lReturnValue.length === 0 &&
-      needToLookAtTypesToo(pResolverModulePaths)
-    ) {
-      lReturnValue = findModuleInPackageDependencies(
-        pPackageDependencies,
-        pModuleName,
-        "@types"
-      );
+    if (lReturnValue.length === 0 && needToLookAtTypesToo(pResolverModulePaths)) {
+      lReturnValue = findModuleInPackageDependencies(pPackageDependencies, pModuleName, "@types");
     }
     lReturnValue = lReturnValue.length === 0 ? ["npm-no-pkg"] : lReturnValue;
   }
@@ -106,13 +73,13 @@ function determineNodeModuleDependencyTypes(
   pModuleName,
   pPackageDeps,
   pFileDirectory,
-  pResolveOptions
+  pResolveOptions,
 ) {
   /** @type {import("../../../types/shared-types.js").DependencyType[]} */
   let lReturnValue = determineManifestDependencyTypes(
     getPackageRoot(pModuleName),
     pPackageDeps,
-    pResolveOptions.modules
+    pResolveOptions.modules,
   );
   if (
     pResolveOptions.resolveDeprecations &&
@@ -142,19 +109,17 @@ function determineExternalModuleDependencyTypes(
   pPackageDeps,
   pFileDirectory,
   pResolveOptions,
-  pBaseDirectory
+  pBaseDirectory,
 ) {
   /** @type {import("../../../types/shared-types.js").DependencyType[]} */
   let lReturnValue = [];
 
-  if (
-    isExternalModule(pDependency.resolved, ["node_modules"], pBaseDirectory)
-  ) {
+  if (isExternalModule(pDependency.resolved, ["node_modules"], pBaseDirectory)) {
     lReturnValue = determineNodeModuleDependencyTypes(
       pModuleName,
       pPackageDeps,
       pFileDirectory,
-      pResolveOptions
+      pResolveOptions,
     );
   } else {
     lReturnValue = ["localmodule"];
@@ -180,7 +145,7 @@ export default function determineDependencyTypes(
   pManifest,
   pFileDirectory,
   pResolveOptions,
-  pBaseDirectory
+  pBaseDirectory,
 ) {
   /** @type {import("../../../types/shared-types.js").DependencyType[]}*/
   let lReturnValue = ["undetermined"];
@@ -197,20 +162,14 @@ export default function determineDependencyTypes(
     lReturnValue = ["core"];
   } else if (isRelativeModuleName(pModuleName)) {
     lReturnValue = ["local"];
-  } else if (
-    isExternalModule(
-      pDependency.resolved,
-      lResolveOptions.modules,
-      pBaseDirectory
-    )
-  ) {
+  } else if (isExternalModule(pDependency.resolved, lResolveOptions.modules, pBaseDirectory)) {
     lReturnValue = determineExternalModuleDependencyTypes(
       pDependency,
       pModuleName,
       pManifest,
       pFileDirectory,
       lResolveOptions,
-      pBaseDirectory
+      pBaseDirectory,
     );
   } else if (isAliassy(pModuleName, pDependency.resolved, lResolveOptions)) {
     lReturnValue = ["aliased"];

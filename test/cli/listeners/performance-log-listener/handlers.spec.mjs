@@ -41,10 +41,7 @@ describe("[U] cli/listeners/performance-log/handlers - getProgressLine", () => {
     };
     const lPreviousTime = lUpdatableStateMock.previousMessage;
 
-    match(
-      getProgressLine("next message", lUpdatableStateMock, 10, MAX_LEVEL),
-      /previous message/,
-    );
+    match(getProgressLine("next message", lUpdatableStateMock, 10, MAX_LEVEL), /previous message/);
     equal(lUpdatableStateMock.previousMessage, "next message");
     notStrictEqual(lUpdatableStateMock.previousTime, lPreviousTime);
   });

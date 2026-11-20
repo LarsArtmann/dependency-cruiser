@@ -9,10 +9,7 @@ import {
 import normalizeResolveOptions from "../../../src/main/resolve-options/normalize.mjs";
 import { normalizeCruiseOptions } from "../../../src/main/options/normalize.mjs";
 
-const BASIC_RESOLVE_OPTIONS = await normalizeResolveOptions(
-  {},
-  normalizeCruiseOptions({}),
-);
+const BASIC_RESOLVE_OPTIONS = await normalizeResolveOptions({}, normalizeCruiseOptions({}));
 const RESOLVE_OPTIONS_HEEDING_EXPORTS = await normalizeResolveOptions(
   { exportsFields: ["exports"], conditionNames: ["require", "imports"] },
   normalizeCruiseOptions({}),
@@ -22,14 +19,7 @@ describe("[U] extract/resolve/externalModuleHelpers.getPackageJson", () => {
     clearCaches();
   });
   it("returns null if the module does not exist", () => {
-    equal(
-      getPackageJson(
-        "./module-does-not-exist",
-        process.cwd(),
-        BASIC_RESOLVE_OPTIONS,
-      ),
-      null,
-    );
+    equal(getPackageJson("./module-does-not-exist", process.cwd(), BASIC_RESOLVE_OPTIONS), null);
   });
 
   it("returns null if there's no package.json for the module (no basePath specified)", () => {
@@ -55,11 +45,7 @@ describe("[U] extract/resolve/externalModuleHelpers.getPackageJson", () => {
   });
 
   it("returns a package.json when there is one (root)", () => {
-    let lPackageJson = getPackageJson(
-      "acorn",
-      process.cwd(),
-      BASIC_RESOLVE_OPTIONS,
-    );
+    let lPackageJson = getPackageJson("acorn", process.cwd(), BASIC_RESOLVE_OPTIONS);
 
     ok(lPackageJson);
     equal(lPackageJson.hasOwnProperty("name"), true);
@@ -135,30 +121,19 @@ describe("[U] extract/resolve/externalModuleHelpers.getPackageRoot", () => {
 
 describe("[U] extract/resolve/externalModuleHelpers.getLicense", () => {
   it("returns '' if the module does not exist", () => {
-    equal(
-      getLicense("this-module-does-not-exist", ".", BASIC_RESOLVE_OPTIONS),
-      "",
-    );
+    equal(getLicense("this-module-does-not-exist", ".", BASIC_RESOLVE_OPTIONS), "");
   });
 
   it("returns '' if the module does exist but has no associated package.json", () => {
     equal(
-      getLicense(
-        "./test/extract/resolve/fixtures/no-package-json",
-        ".",
-        BASIC_RESOLVE_OPTIONS,
-      ),
+      getLicense("./test/extract/resolve/fixtures/no-package-json", ".", BASIC_RESOLVE_OPTIONS),
       "",
     );
   });
 
   it("returns '' if the module does exist, has a package.json, but no license field", () => {
     equal(
-      getLicense(
-        "no-license",
-        "./test/extract/resolve/fixtures/licenses/",
-        BASIC_RESOLVE_OPTIONS,
-      ),
+      getLicense("no-license", "./test/extract/resolve/fixtures/licenses/", BASIC_RESOLVE_OPTIONS),
       "",
     );
   });
@@ -210,14 +185,7 @@ describe("[U] extract/resolve/externalModuleHelpers.getLicense", () => {
 
 describe("[U] extract/resolve/externalModuleHelpers.dependencyIsDeprecated", () => {
   it("returns false if the module does not exist", () => {
-    equal(
-      dependencyIsDeprecated(
-        "this-module-does-not-exist",
-        ".",
-        BASIC_RESOLVE_OPTIONS,
-      ),
-      false,
-    );
+    equal(dependencyIsDeprecated("this-module-does-not-exist", ".", BASIC_RESOLVE_OPTIONS), false);
   });
 });
 

@@ -6,10 +6,7 @@ import TWO_MODULES_FIXTURE from "./__mocks__/two-module.mjs";
 
 describe("[U] enrich/derive/orphan/isOrphan", () => {
   it("flags a single module dependency graph as orphan", () => {
-    equal(
-      isOrphan({ source: "./lonely.js", dependencies: [] }, ONE_MODULE_FIXTURE),
-      true,
-    );
+    equal(isOrphan({ source: "./lonely.js", dependencies: [] }, ONE_MODULE_FIXTURE), true);
   });
 
   it("dismisses modules with at least one dependency", () => {

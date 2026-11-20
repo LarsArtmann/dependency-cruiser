@@ -11,23 +11,16 @@ function extractRecursive(
   pVisited,
   pDepth,
   pResolveOptions,
-  pTranspileOptions
+  pTranspileOptions,
 ) {
   pVisited.add(pFileName);
   const lDependencies =
     pCruiseOptions.maxDepth <= 0 || pDepth < pCruiseOptions.maxDepth
-      ? getDependencies(
-          pFileName,
-          pCruiseOptions,
-          pResolveOptions,
-          pTranspileOptions
-        )
+      ? getDependencies(pFileName, pCruiseOptions, pResolveOptions, pTranspileOptions)
       : [];
 
   return lDependencies
-    .filter(
-      ({ followable, matchesDoNotFollow }) => followable && !matchesDoNotFollow
-    )
+    .filter(({ followable, matchesDoNotFollow }) => followable && !matchesDoNotFollow)
     .reduce(
       (pAll, { resolved }) => {
         if (!pVisited.has(resolved)) {
@@ -38,8 +31,8 @@ function extractRecursive(
               pVisited,
               pDepth + 1,
               pResolveOptions,
-              pTranspileOptions
-            )
+              pTranspileOptions,
+            ),
           );
         }
         return pAll;
@@ -49,7 +42,7 @@ function extractRecursive(
           source: pFileName,
           dependencies: lDependencies,
         },
-      ]
+      ],
     );
 }
 
@@ -57,15 +50,12 @@ function extractFileDirectoryArray(
   pFileDirectoryArray,
   pCruiseOptions,
   pResolveOptions,
-  pTranspileOptions
+  pTranspileOptions,
 ) {
   let lVisited = new Set();
 
   bus.info("reading files: gathering initial sources");
-  const lInitialSources = gatherInitialSources(
-    pFileDirectoryArray,
-    pCruiseOptions
-  );
+  const lInitialSources = gatherInitialSources(pFileDirectoryArray, pCruiseOptions);
 
   bus.info("reading files: visiting dependencies");
   return lInitialSources.reduce((pDependencies, pFilename) => {
@@ -78,8 +68,8 @@ function extractFileDirectoryArray(
           lVisited,
           0,
           pResolveOptions,
-          pTranspileOptions
-        )
+          pTranspileOptions,
+        ),
       );
     }
     return pDependencies;
@@ -113,7 +103,7 @@ function complete(pAll, pFromListItem) {
       pFromListItem.dependencies
         .filter(isNotFollowable)
         .filter(notInFromListAlready(pAll))
-        .map(toDependencyToSource)
+        .map(toDependencyToSource),
     );
 }
 
@@ -122,7 +112,7 @@ function filterExcludedDynamicDependencies(pModule, pExclude) {
   return {
     ...pModule,
     dependencies: pModule.dependencies.filter(
-      ({ dynamic }) => !has(pExclude, "dynamic") || pExclude.dynamic !== dynamic
+      ({ dynamic }) => !has(pExclude, "dynamic") || pExclude.dynamic !== dynamic,
     ),
   };
 }
@@ -141,7 +131,7 @@ export default function extract(
   pFileDirectoryArray,
   pCruiseOptions,
   pResolveOptions,
-  pTranspileOptions
+  pTranspileOptions,
 ) {
   clearCaches();
 
@@ -149,12 +139,10 @@ export default function extract(
     pFileDirectoryArray,
     pCruiseOptions,
     pResolveOptions,
-    pTranspileOptions
+    pTranspileOptions,
   )
     .reduce(complete, [])
-    .map((pModule) =>
-      filterExcludedDynamicDependencies(pModule, pCruiseOptions.exclude)
-    );
+    .map((pModule) => filterExcludedDynamicDependencies(pModule, pCruiseOptions.exclude));
   pResolveOptions.fileSystem.purge();
   clearCaches();
   return lReturnValue;

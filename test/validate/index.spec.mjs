@@ -71,11 +71,7 @@ describe("[I] validate/index dependency - generic tests", () => {
     });
 
     deepEqual(
-      validate.dependency(
-        lRuleSet,
-        { source: "koos koets" },
-        { resolved: "robby van de kerkhof" },
-      ),
+      validate.dependency(lRuleSet, { source: "koos koets" }, { resolved: "robby van de kerkhof" }),
       {
         valid: false,
         rules: [{ severity: "warn", name: "not-in-allowed" }],
@@ -99,11 +95,7 @@ describe("[I] validate/index dependency - generic tests", () => {
     });
 
     deepEqual(
-      validate.dependency(
-        lRuleSet,
-        { source: "koos koets" },
-        { resolved: "robby van de kerkhof" },
-      ),
+      validate.dependency(lRuleSet, { source: "koos koets" }, { resolved: "robby van de kerkhof" }),
       {
         valid: false,
         rules: [{ severity: "error", name: "not-in-allowed" }],
@@ -124,11 +116,7 @@ describe("[I] validate/index dependency - generic tests", () => {
     });
 
     deepEqual(
-      validate.dependency(
-        lRuleSet,
-        { source: "koos koets" },
-        { resolved: "robby van de kerkhof" },
-      ),
+      validate.dependency(lRuleSet, { source: "koos koets" }, { resolved: "robby van de kerkhof" }),
       {
         valid: false,
         rules: [{ severity: "warn", name: "unnamed" }],

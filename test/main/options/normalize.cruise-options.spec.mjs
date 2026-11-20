@@ -89,23 +89,16 @@ describe("[U] main/options/normalize - cruise options", () => {
   });
 
   it("collapse: normalizes a single digit for collapse to a folder depth regex (digit in a string)", () => {
-    equal(
-      normalizeCruiseOptions({ collapse: "2" }).collapse,
-      "node_modules/[^/]+|^[^/]+/[^/]+/",
-    );
+    equal(normalizeCruiseOptions({ collapse: "2" }).collapse, "node_modules/[^/]+|^[^/]+/[^/]+/");
   });
 
   it("collapse: leaves non-single digits alone", () => {
-    equal(
-      normalizeCruiseOptions({ collapse: "22" }, ["collapse"]).collapse,
-      "22",
-    );
+    equal(normalizeCruiseOptions({ collapse: "22" }, ["collapse"]).collapse, "22");
   });
 
   it("collapse: leaves a normal string/ regex like alone", () => {
     equal(
-      normalizeCruiseOptions({ collapse: "^packages/[^/]+" }, ["collapse"])
-        .collapse,
+      normalizeCruiseOptions({ collapse: "^packages/[^/]+" }, ["collapse"]).collapse,
       "^packages/[^/]+",
     );
   });
@@ -148,13 +141,10 @@ describe("[I] normalize cache options", () => {
     });
   });
   it("normalizes cache options into an object - string", () => {
-    deepEqual(
-      normalizeCruiseOptions({ cache: "some/alternate/folder" }).cache,
-      {
-        folder: "some/alternate/folder",
-        strategy: "metadata",
-      },
-    );
+    deepEqual(normalizeCruiseOptions({ cache: "some/alternate/folder" }).cache, {
+      folder: "some/alternate/folder",
+      strategy: "metadata",
+    });
   });
   it("normalizes cache options into an object - empty object", () => {
     deepEqual(normalizeCruiseOptions({ cache: {} }).cache, {
@@ -164,13 +154,10 @@ describe("[I] normalize cache options", () => {
   });
 
   it("normalizes cache options into an object - partial object (strategy only)", () => {
-    deepEqual(
-      normalizeCruiseOptions({ cache: { strategy: "content" } }).cache,
-      {
-        folder: "node_modules/.cache/dependency-cruiser",
-        strategy: "content",
-      },
-    );
+    deepEqual(normalizeCruiseOptions({ cache: { strategy: "content" } }).cache, {
+      folder: "node_modules/.cache/dependency-cruiser",
+      strategy: "content",
+    });
   });
   it("normalizes cache options into an object - partial object (folder only)", () => {
     deepEqual(

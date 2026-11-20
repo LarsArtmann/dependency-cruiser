@@ -12,12 +12,7 @@ import { resolve } from "./resolve.mjs";
 // b.t.w. code is duplicated in resolve-amd.mjs
 const REALLY_BUILTIN_MODULES = builtinModules.concat(["test", "node:test"]);
 
-function addResolutionAttributes(
-  pBaseDirectory,
-  pModuleName,
-  pFileDirectory,
-  pResolveOptions,
-) {
+function addResolutionAttributes(pBaseDirectory, pModuleName, pFileDirectory, pResolveOptions) {
   let lReturnValue = {};
 
   if (REALLY_BUILTIN_MODULES.includes(pModuleName)) {
@@ -25,15 +20,9 @@ function addResolutionAttributes(
   } else {
     try {
       lReturnValue.resolved = pathToPosix(
-        relative(
-          pBaseDirectory,
-          resolve(pModuleName, pFileDirectory, pResolveOptions),
-        ),
+        relative(pBaseDirectory, resolve(pModuleName, pFileDirectory, pResolveOptions)),
       );
-      lReturnValue.followable = isFollowable(
-        lReturnValue.resolved,
-        pResolveOptions,
-      );
+      lReturnValue.followable = isFollowable(lReturnValue.resolved, pResolveOptions);
     } catch (pError) {
       lReturnValue.couldNotResolve = true;
     }

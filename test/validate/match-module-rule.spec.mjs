@@ -12,15 +12,9 @@ describe("[I] validate/match-module-rule - match", () => {
     equal(matchModuleRule.match({})(ORPHAN_RULE), false);
   });
   it("does not match anything when passed an orphan rule and there's an explicit non-orphan module", () => {
-    equal(
-      matchModuleRule.match({ from: { orphan: false } })(ORPHAN_RULE),
-      false,
-    );
+    equal(matchModuleRule.match({ from: { orphan: false } })(ORPHAN_RULE), false);
   });
   it("matches when passed an orphan rule and there's an explicit non-orphan module", () => {
-    equal(
-      matchModuleRule.match({ from: { orphan: true } })(ORPHAN_RULE),
-      false,
-    );
+    equal(matchModuleRule.match({ from: { orphan: true } })(ORPHAN_RULE), false);
   });
 });

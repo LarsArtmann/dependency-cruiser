@@ -17,10 +17,7 @@ function getVersion(pModuleName) {
   // (yo, you're import-ing 'json'!), but that's _experimental_, printing scary
   // messages to stderr so: ¯\_(ツ)_/¯
   // eslint-disable-next-line import/no-dynamic-require, security/detect-non-literal-require
-  const lManifest = require(path.join(
-    extractRootModuleName(pModuleName),
-    "package.json"
-  ));
+  const lManifest = require(path.join(extractRootModuleName(pModuleName), "package.json"));
   return lManifest.version;
 }
 
@@ -29,11 +26,7 @@ export default function tryImportAvailable(pModuleName, pSemanticVersion) {
     if (pSemanticVersion) {
       const lVersion = getVersion(pModuleName);
       const lCoerced = coerce(lVersion);
-      if (
-        lVersion &&
-        lCoerced &&
-        !satisfies(lCoerced.version, pSemanticVersion)
-      ) {
+      if (lVersion && lCoerced && !satisfies(lCoerced.version, pSemanticVersion)) {
         return false;
       }
     }

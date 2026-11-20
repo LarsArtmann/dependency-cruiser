@@ -10,12 +10,12 @@ module.exports = {
               attributes: {
                 style: "filled",
                 fillcolor: "dodgerblue",
-                fontcolor: "white"
-              }
-            }
-          ]
-        }
-      }
-    }
-  }
+                fontcolor: "white",
+              },
+            },
+          ],
+        },
+      },
+    },
+  },
 };

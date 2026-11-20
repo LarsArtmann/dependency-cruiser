@@ -3,8 +3,7 @@ import { validateLocation } from "../../../src/cli/init-config/validators.mjs";
 
 describe("[U] cli/init-config/inquirer-validators - validateLocation", () => {
   const WORKING_DIR = process.cwd();
-  const lFixturesDirectory =
-    "test/cli/__fixtures__/init-config/validate-location";
+  const lFixturesDirectory = "test/cli/__fixtures__/init-config/validate-location";
 
   afterEach("tear down", () => {
     process.chdir(WORKING_DIR);
@@ -43,18 +42,13 @@ describe("[U] cli/init-config/inquirer-validators - validateLocation", () => {
   it("returns an error message when provided with a c.s.l. of existing + non-existing folders", () => {
     process.chdir(lFixturesDirectory);
     equal(
-      validateLocation(
-        "existing-folder, non-existing-folder, another-existing-folder",
-      ),
+      validateLocation("existing-folder, non-existing-folder, another-existing-folder"),
       "'non-existing-folder' doesn't seem to exist - please try again",
     );
   });
 
   it("returns true when provided with an array of existing folders", () => {
     process.chdir(lFixturesDirectory);
-    equal(
-      validateLocation(["existing-folder", "another-existing-folder"]),
-      true,
-    );
+    equal(validateLocation(["existing-folder", "another-existing-folder"]), true);
   });
 });

@@ -2,8 +2,7 @@ import { deepEqual } from "node:assert/strict";
 import uniqWith from "lodash/uniqWith.js";
 import isSameViolation from "../../src/enrich/summarize/is-same-violation.mjs";
 
-const deDuplicateViolations = (pViolations) =>
-  uniqWith(pViolations, isSameViolation);
+const deDuplicateViolations = (pViolations) => uniqWith(pViolations, isSameViolation);
 describe("[U] enrich/de-duplicate-violations", () => {
   it("no violations => no violations", () => {
     deepEqual(deDuplicateViolations([]), []);

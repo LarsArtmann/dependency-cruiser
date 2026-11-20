@@ -102,10 +102,7 @@ describe("[I] cli/init-config/index", () => {
   it("init experimental-scripts creates a .dependency-cruiser config + updates package.json with scripts", async () => {
     process.chdir("test/cli/init-config/__fixtures__/update-manifest");
 
-    const lConfigResultFileName = `./${join(
-      "__fixtures__/update-manifest",
-      RULES_FILE_JS,
-    )}`;
+    const lConfigResultFileName = `./${join("__fixtures__/update-manifest", RULES_FILE_JS)}`;
 
     const lManifestFilename = "package.json";
     writeFileSync(lManifestFilename, "{}");
@@ -125,9 +122,7 @@ describe("[I] cli/init-config/index", () => {
   });
 
   it("init experimental-scripts updates package.json with scripts, and leaves an existing dc config alone", async () => {
-    process.chdir(
-      "test/cli/init-config/__fixtures__/update-manifest-dc-config-exists",
-    );
+    process.chdir("test/cli/init-config/__fixtures__/update-manifest-dc-config-exists");
 
     const lConfigResultFileName = `./${join(
       "__fixtures__/update-manifest-dc-config-exists",

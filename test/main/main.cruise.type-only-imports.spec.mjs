@@ -7,9 +7,7 @@ import normBaseDirectory from "./norm-base-directory.utl.mjs";
 
 const requireJSON = createRequireJSON(import.meta.url);
 
-const output = normBaseDirectory(
-  requireJSON("./__mocks__/type-only-imports/output.json"),
-);
+const output = normBaseDirectory(requireJSON("./__mocks__/type-only-imports/output.json"));
 const outputWithRules = normBaseDirectory(
   requireJSON("./__mocks__/type-only-imports/output-with-rules.json"),
 );

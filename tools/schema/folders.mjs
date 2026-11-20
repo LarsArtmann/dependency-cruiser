@@ -91,8 +91,7 @@ export default {
         },
         moduleCount: {
           type: "number",
-          description:
-            "The total number of modules detected in this folder and its sub-folders",
+          description: "The total number of modules detected in this folder and its sub-folders",
         },
         afferentCouplings: {
           type: "number",

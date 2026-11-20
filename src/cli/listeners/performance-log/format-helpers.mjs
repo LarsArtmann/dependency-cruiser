@@ -1,4 +1,3 @@
- 
 import chalk from "chalk";
 import { INFO } from "../../../utl/bus.mjs";
 
@@ -31,16 +30,13 @@ const gSizeFormat = new Intl.NumberFormat(LOCALE, {
   maximumFractionDigits: 0,
 }).format;
 
-const pad = (pString) =>
-  pString.padStart(MAX_EXPECTED_METRIC_LENGTH).concat(" ");
+const pad = (pString) => pString.padStart(MAX_EXPECTED_METRIC_LENGTH).concat(" ");
 
 export function formatDividerLine() {
   const lNumberColumnDivider = "-".repeat(MAX_EXPECTED_METRIC_LENGTH);
   const lMessageColumnHDivider = "-".repeat(MAX_EXPECTED_MESSAGE_LENGTH);
 
-  return `${`${lNumberColumnDivider} `.repeat(
-    NUMBER_OF_COLUMNS - 1
-  )}${lMessageColumnHDivider}\n`;
+  return `${`${lNumberColumnDivider} `.repeat(NUMBER_OF_COLUMNS - 1)}${lMessageColumnHDivider}\n`;
 }
 
 export function formatHeader() {
@@ -54,7 +50,7 @@ export function formatHeader() {
         pad("⏱  system") +
         pad("⏱  user") +
         pad("⏱  real")
-      }after step...\n`
+      }after step...\n`,
     )
     .concat(formatDividerLine());
 }
@@ -63,28 +59,19 @@ function formatMessage(pMessage, pLevel) {
   return pLevel >= INFO ? chalk.dim(pMessage) : pMessage;
 }
 
-export function formatTime(
-  pNumber,
-  pConversionMultiplier = MS_PER_SECOND,
-  pLevel
-) {
+export function formatTime(pNumber, pConversionMultiplier = MS_PER_SECOND, pLevel) {
   return formatMessage(
     gTimeFormat(pConversionMultiplier * pNumber)
       .padStart(MAX_EXPECTED_METRIC_LENGTH)
       .concat(" "),
-    pLevel
+    pLevel,
   );
 }
 
 export function formatMemory(pBytes, pLevel) {
-  const lReturnValue = gSizeFormat(pBytes / K).padStart(
-    MAX_EXPECTED_METRIC_LENGTH
-  );
+  const lReturnValue = gSizeFormat(pBytes / K).padStart(MAX_EXPECTED_METRIC_LENGTH);
 
-  return formatMessage(
-    (pBytes < 0 ? chalk.blue(lReturnValue) : lReturnValue).concat(" "),
-    pLevel
-  );
+  return formatMessage((pBytes < 0 ? chalk.blue(lReturnValue) : lReturnValue).concat(" "), pLevel);
 }
 
 export function formatPerfLine({

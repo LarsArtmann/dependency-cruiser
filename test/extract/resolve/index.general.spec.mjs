@@ -255,12 +255,7 @@ describe("[I] extract/resolve/index - general", () => {
           {
             modules: [
               "node_modules",
-              join(
-                __dirname,
-                "__mocks__",
-                "localmodulesfix",
-                "localmoduleshere",
-              ),
+              join(__dirname, "__mocks__", "localmodulesfix", "localmoduleshere"),
             ],
             bustTheCache: true,
           },

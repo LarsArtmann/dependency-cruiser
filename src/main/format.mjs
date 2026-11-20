@@ -9,9 +9,7 @@ function validateResultAgainstSchema(pResult) {
   const ajv = new Ajv();
 
   if (!ajv.validate(cruiseResultSchema, pResult)) {
-    throw new Error(
-      `The supplied dependency-cruiser result is not valid: ${ajv.errorsText()}.\n`
-    );
+    throw new Error(`The supplied dependency-cruiser result is not valid: ${ajv.errorsText()}.\n`);
   }
 }
 /** @type {import("../../types/dependency-cruiser.js").format} */

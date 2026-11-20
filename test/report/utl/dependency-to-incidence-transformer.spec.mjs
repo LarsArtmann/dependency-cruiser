@@ -19,9 +19,6 @@ describe("[U] dependencyToIncidenceTransformer", () => {
   });
 
   it("reports multiple rule violations per dependency at the incidence with a hint there's more", () => {
-    deepEqual(
-      transform(MORE_VIOLATIONS_DEPS_INPUT),
-      MORE_VIOLATIONS_DEPS_FIXTURE,
-    );
+    deepEqual(transform(MORE_VIOLATIONS_DEPS_INPUT), MORE_VIOLATIONS_DEPS_FIXTURE);
   });
 });

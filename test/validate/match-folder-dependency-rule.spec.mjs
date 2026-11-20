@@ -16,16 +16,10 @@ describe("[I] validate/match-folder-dependency-rule - match SDP", () => {
     equal(matchFolderRule.match({}, {})(lSdpRule), false);
   });
   it("rule with a restriction on the to doesn't match when the criterium is not met (data there)", () => {
-    equal(
-      matchFolderRule.match({ instability: 1 }, { instability: 0 })(lSdpRule),
-      false,
-    );
+    equal(matchFolderRule.match({ instability: 1 }, { instability: 0 })(lSdpRule), false);
   });
   it("rule with a restriction on the to matches when the criterium is met (data there)", () => {
-    equal(
-      matchFolderRule.match({ instability: 0 }, { instability: 1 })(lSdpRule),
-      true,
-    );
+    equal(matchFolderRule.match({ instability: 0 }, { instability: 1 })(lSdpRule), true);
   });
 });
 
@@ -47,16 +41,10 @@ describe("[I] validate/match-folder-dependency-rule - match from path", () => {
   const lPathRule = { scope: "folder", from: { path: "src/" }, to: {} };
 
   it("does not match folders not in the from path of the rule", () => {
-    equal(
-      matchFolderRule.match({ name: "test/shouldnotmatch" }, {})(lPathRule),
-      false,
-    );
+    equal(matchFolderRule.match({ name: "test/shouldnotmatch" }, {})(lPathRule), false);
   });
   it("does match folders in the from path of the rule", () => {
-    equal(
-      matchFolderRule.match({ name: "src/shouldmatch" }, {})(lPathRule),
-      true,
-    );
+    equal(matchFolderRule.match({ name: "src/shouldmatch" }, {})(lPathRule), true);
   });
 });
 
@@ -64,16 +52,10 @@ describe("[I] validate/match-folder-dependency-rule - match from pathNot", () =>
   const lPathNotRule = { scope: "folder", from: { pathNot: "src/" }, to: {} };
 
   it("does not match folders in the from pathNot of the rule", () => {
-    equal(
-      matchFolderRule.match({ name: "src/shouldnotmatch" }, {})(lPathNotRule),
-      false,
-    );
+    equal(matchFolderRule.match({ name: "src/shouldnotmatch" }, {})(lPathNotRule), false);
   });
   it("does match folders in the from pathNot of the rule", () => {
-    equal(
-      matchFolderRule.match({ name: "test/shouldmatch" }, {})(lPathNotRule),
-      true,
-    );
+    equal(matchFolderRule.match({ name: "test/shouldmatch" }, {})(lPathNotRule), true);
   });
 });
 
@@ -88,10 +70,7 @@ describe("[I] validate/match-folder-dependency-rule - match to path", () => {
   };
 
   it("does not match folders not in the from path of the rule", () => {
-    equal(
-      matchFolderRule.match({}, { name: "test/shouldnotmatch" })(lPathRule),
-      false,
-    );
+    equal(matchFolderRule.match({}, { name: "test/shouldnotmatch" })(lPathRule), false);
   });
   it("does not match folders not in the from path of the rule (group matching variant)", () => {
     equal(
@@ -103,10 +82,7 @@ describe("[I] validate/match-folder-dependency-rule - match to path", () => {
     );
   });
   it("does match folders in the from path of the rule", () => {
-    equal(
-      matchFolderRule.match({}, { name: "src/shouldmatch" })(lPathRule),
-      true,
-    );
+    equal(matchFolderRule.match({}, { name: "src/shouldmatch" })(lPathRule), true);
   });
   it("does match folders in the from path of the rule (group matching variant - matching one, not the other)", () => {
     equal(
@@ -132,15 +108,9 @@ describe("[I] validate/match-folder-dependency-rule - match to pathNot", () => {
   const lPathNotRule = { scope: "folder", from: {}, to: { pathNot: "src/" } };
 
   it("does not match folders in the from pathNot of the rule", () => {
-    equal(
-      matchFolderRule.match({}, { name: "src/shouldnotmatch" })(lPathNotRule),
-      false,
-    );
+    equal(matchFolderRule.match({}, { name: "src/shouldnotmatch" })(lPathNotRule), false);
   });
   it("does match folders in the from pathNot of the rule", () => {
-    equal(
-      matchFolderRule.match({}, { name: "test/shouldmatch" })(lPathNotRule),
-      true,
-    );
+    equal(matchFolderRule.match({}, { name: "test/shouldmatch" })(lPathNotRule), true);
   });
 });

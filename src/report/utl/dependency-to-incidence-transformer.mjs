@@ -9,7 +9,7 @@ function compareOnSource(pOne, pTwo) {
 function determineIncidenceType(pFromListEntry) {
   return (pModule) => {
     let lDependency = pModule.dependencies.find(
-      (pDependency) => pDependency.resolved === pFromListEntry.source
+      (pDependency) => pDependency.resolved === pFromListEntry.source,
     );
 
     if (lDependency) {
@@ -20,9 +20,7 @@ function determineIncidenceType(pFromListEntry) {
         : {
             incidence: lDependency.rules[0].severity,
             rule: `${lDependency.rules[0].name}${
-              lDependency.rules.length > 1
-                ? ` (+${lDependency.rules.length - 1} others)`
-                : ""
+              lDependency.rules.length > 1 ? ` (+${lDependency.rules.length - 1} others)` : ""
             }`,
           };
     }

@@ -35,22 +35,19 @@ const SHAREABLE_OPTIONS = [
 function makeOptionsPresentable(pOptions) {
   return SHAREABLE_OPTIONS.filter(
     (pShareableOptionKey) =>
-      has(pOptions, pShareableOptionKey) && pOptions[pShareableOptionKey] !== 0
+      has(pOptions, pShareableOptionKey) && pOptions[pShareableOptionKey] !== 0,
   )
     .filter(
       (pShareableOptionKey) =>
-        pShareableOptionKey !== "doNotFollow" ||
-        Object.keys(pOptions.doNotFollow).length > 0
+        pShareableOptionKey !== "doNotFollow" || Object.keys(pOptions.doNotFollow).length > 0,
     )
     .filter(
       (pShareableOptionKey) =>
-        pShareableOptionKey !== "exclude" ||
-        Object.keys(pOptions.exclude).length > 0
+        pShareableOptionKey !== "exclude" || Object.keys(pOptions.exclude).length > 0,
     )
     .filter(
       (pShareableOptionKey) =>
-        pShareableOptionKey !== "knownViolations" ||
-        pOptions.knownViolations.length > 0
+        pShareableOptionKey !== "knownViolations" || pOptions.knownViolations.length > 0,
     )
     .reduce((pAll, pShareableOptionKey) => {
       pAll[pShareableOptionKey] = pOptions[pShareableOptionKey];

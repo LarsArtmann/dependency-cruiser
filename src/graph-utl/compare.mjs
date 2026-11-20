@@ -11,9 +11,7 @@ function severity2number(pSeverity) {
 }
 
 export function severities(pFirstSeverity, pSecondSeverity) {
-  return Math.sign(
-    severity2number(pFirstSeverity) - severity2number(pSecondSeverity)
-  );
+  return Math.sign(severity2number(pFirstSeverity) - severity2number(pSecondSeverity));
 }
 
 export function violations(pFirstViolation, pSecondViolation) {

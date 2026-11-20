@@ -2,13 +2,13 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const HEADER_FILE = fileURLToPath(
-  new URL("svg-in-html-snippets/header.snippet.html", import.meta.url)
+  new URL("svg-in-html-snippets/header.snippet.html", import.meta.url),
 );
 const SCRIPT_FILE = fileURLToPath(
-  new URL("svg-in-html-snippets/script.snippet.js", import.meta.url)
+  new URL("svg-in-html-snippets/script.snippet.js", import.meta.url),
 );
 const FOOTER_FILE = fileURLToPath(
-  new URL("svg-in-html-snippets/footer.snippet.html", import.meta.url)
+  new URL("svg-in-html-snippets/footer.snippet.html", import.meta.url),
 );
 
 /**
@@ -45,7 +45,7 @@ export default async function wrap(pInStream, pOutStream) {
       /* c8 ignore start */
       (pError) => {
         process.stderr.write(`${pError}\n`);
-      }
+      },
       /* c8 ignore stop */
     )
     .on("data", (pChunk) => {

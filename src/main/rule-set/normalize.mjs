@@ -10,9 +10,7 @@ const DEFAULT_SCOPE = "module";
 function normalizeSeverity(pSeverity) {
   const lSeverity = pSeverity ? pSeverity : DEFAULT_SEVERITY;
 
-  return lSeverity.match(VALID_SEVERITIES)
-    ? lSeverity
-    : DEFAULT_SEVERITY;
+  return lSeverity.match(VALID_SEVERITIES) ? lSeverity : DEFAULT_SEVERITY;
 }
 /**
  *

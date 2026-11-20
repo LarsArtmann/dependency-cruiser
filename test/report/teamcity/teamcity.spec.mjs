@@ -16,22 +16,14 @@ function removePerSessionAttributes(pString) {
 }
 
 function readFixture(pRelativePath) {
-  return readFileSync(
-    fileURLToPath(new URL(pRelativePath, import.meta.url)),
-    "utf8",
-  );
+  return readFileSync(fileURLToPath(new URL(pRelativePath, import.meta.url)), "utf8");
 }
 describe("[I] report/teamcity", () => {
   it("says everything fine when everything is fine", () => {
-    const lFixture = readFixture(
-      "__mocks__/everything-fine-teamcity-format.txt",
-    );
+    const lFixture = readFixture("__mocks__/everything-fine-teamcity-format.txt");
     const lResult = render(okdeps);
 
-    equal(
-      removePerSessionAttributes(lResult.output),
-      removePerSessionAttributes(lFixture),
-    );
+    equal(removePerSessionAttributes(lResult.output), removePerSessionAttributes(lFixture));
     equal(lResult.exitCode, 0);
   });
 
@@ -39,28 +31,17 @@ describe("[I] report/teamcity", () => {
     const lFixture = readFixture("__mocks__/module-errors-teamcity-format.txt");
     const lResult = render(moduleErrs);
 
-    equal(
-      removePerSessionAttributes(lResult.output),
-      removePerSessionAttributes(lFixture),
-    );
-    equal(
-      removePerSessionAttributes(lResult.output),
-      removePerSessionAttributes(lFixture),
-    );
+    equal(removePerSessionAttributes(lResult.output), removePerSessionAttributes(lFixture));
+    equal(removePerSessionAttributes(lResult.output), removePerSessionAttributes(lFixture));
     // eslint-disable-next-line no-magic-numbers
     equal(lResult.exitCode, 5);
   });
 
   it("renders 'required' violations", () => {
-    const lFixture = readFixture(
-      "__mocks__/required-errors-teamcity-format.txt",
-    );
+    const lFixture = readFixture("__mocks__/required-errors-teamcity-format.txt");
     const lResult = render(requiredErrs);
 
-    equal(
-      removePerSessionAttributes(lResult.output),
-      removePerSessionAttributes(lFixture),
-    );
+    equal(removePerSessionAttributes(lResult.output), removePerSessionAttributes(lFixture));
     // eslint-disable-next-line no-magic-numbers
     equal(lResult.exitCode, 5);
   });
@@ -69,10 +50,7 @@ describe("[I] report/teamcity", () => {
     const lFixture = readFixture("__mocks__/circular-deps-teamcity-format.txt");
     const lResult = render(circulars);
 
-    equal(
-      removePerSessionAttributes(lResult.output),
-      removePerSessionAttributes(lFixture),
-    );
+    equal(removePerSessionAttributes(lResult.output), removePerSessionAttributes(lFixture));
     // eslint-disable-next-line no-magic-numbers
     equal(lResult.exitCode, 3);
   });
@@ -81,10 +59,7 @@ describe("[I] report/teamcity", () => {
     const lFixture = readFixture("__mocks__/via-deps-teamcity-format.txt");
     const lResult = render(vias);
 
-    equal(
-      removePerSessionAttributes(lResult.output),
-      removePerSessionAttributes(lFixture),
-    );
+    equal(removePerSessionAttributes(lResult.output), removePerSessionAttributes(lFixture));
     // eslint-disable-next-line no-magic-numbers
     equal(lResult.exitCode, 4);
   });
@@ -93,38 +68,25 @@ describe("[I] report/teamcity", () => {
     const lFixture = readFixture("__mocks__/instabilities-teamcity-format.txt");
     const lResult = render(instabilities);
 
-    equal(
-      removePerSessionAttributes(lResult.output),
-      removePerSessionAttributes(lFixture),
-    );
+    equal(removePerSessionAttributes(lResult.output), removePerSessionAttributes(lFixture));
 
     equal(lResult.exitCode, 0);
   });
 
   it("renders unsupported error levels (like 'ignore') as 'info'", () => {
-    const lFixture = readFixture(
-      "__mocks__/unsupported-severity-teamcity-format.txt",
-    );
+    const lFixture = readFixture("__mocks__/unsupported-severity-teamcity-format.txt");
     const lResult = render(unsupportedErrorLevels);
 
-    equal(
-      removePerSessionAttributes(lResult.output),
-      removePerSessionAttributes(lFixture),
-    );
+    equal(removePerSessionAttributes(lResult.output), removePerSessionAttributes(lFixture));
     // eslint-disable-next-line no-magic-numbers
     equal(lResult.exitCode, 5);
   });
 
   it("renders known errors in a single warning", () => {
-    const lFixture = readFixture(
-      "__mocks__/known-violations-teamcity-format.txt",
-    );
+    const lFixture = readFixture("__mocks__/known-violations-teamcity-format.txt");
     const lResult = render(knownViolations);
 
-    equal(
-      removePerSessionAttributes(lResult.output),
-      removePerSessionAttributes(lFixture),
-    );
+    equal(removePerSessionAttributes(lResult.output), removePerSessionAttributes(lFixture));
     equal(lResult.exitCode, 0);
   });
 });

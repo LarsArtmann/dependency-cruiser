@@ -7,10 +7,9 @@ describe("[U] extract/helpers - detectPreCompilationNess", () => {
   });
 
   it("deps in the first not in the second get the isPreCompilationOnly attribute", () => {
-    deepEqual(
-      detectPreCompilationNess([{ module: "foo", moduleSystem: "es6" }], []),
-      [{ module: "foo", moduleSystem: "es6", preCompilationOnly: true }],
-    );
+    deepEqual(detectPreCompilationNess([{ module: "foo", moduleSystem: "es6" }], []), [
+      { module: "foo", moduleSystem: "es6", preCompilationOnly: true },
+    ]);
   });
 
   it("deps in the first and in the second get the isPreCompilationOnly attribute with value false", () => {
@@ -34,9 +33,6 @@ describe("[U] extract/helpers - detectPreCompilationNess", () => {
   });
 
   it("deps only in the second list vanish", () => {
-    deepEqual(
-      detectPreCompilationNess([], [{ module: "foo", moduleSystem: "es6" }]),
-      [],
-    );
+    deepEqual(detectPreCompilationNess([], [{ module: "foo", moduleSystem: "es6" }]), []);
   });
 });
